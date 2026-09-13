@@ -2019,16 +2019,6 @@ section:has(> .corner-media) > h2 {
 .file-chip[hidden] { display: none; }
 .sector-picker .file-chip { margin-left: .8em; }
 
-/* A dead branch produces nothing for the next demo. Marked on the strip so
-   the speaker can cut it first when the clock slips - and so it never gets
-   announced as dead BEFORE it runs, which would waste it. */
-.prompt-strip button.is-dead { border-style: dotted; border-color: rgba(201, 75, 75, .5); }
-.prompt-strip button.is-dead .p-label::after {
-  color: var(--ait-red);
-  content: " \2717";
-  font-weight: 800;
-}
-
 /* Editable prompt (2026-09-03). The prompt box carries its own material and can
    be corrected in place during the dry run; the edit is remembered per prompt,
    per sector, per language, and the reset arrow puts the original back. */

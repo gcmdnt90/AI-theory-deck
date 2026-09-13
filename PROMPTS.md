@@ -74,7 +74,7 @@ Any key in the selected sector's `client` block can be used as `{{KEY}}`.
 
 | Placeholder | Numismatics sector |
 |---|---|
-| `{{name}}` | Casa d'Aste Artemide |
+| `{{name}}` | *(empty on every sector — see below)* |
 | `{{sector}}` | numismatic auction house |
 | `{{location}}` | San Marino |
 | `{{language}}` | Italian |
@@ -87,6 +87,24 @@ Any key in the selected sector's `client` block can be used as `{{KEY}}`.
 | `{{REFERENCE_FIELD}}` | catalogue reference |
 | `{{FORBIDDEN_OUTPUT}}` | price estimates and automatic attributions |
 | `{{FLAG}}` | `[DA VERIFICARE]` |
+
+**`{{name}}` is deliberately empty on every sector, and must stay empty.** The
+`client` block is the substitution map, so a real client's name written there
+reaches the projected slide and the published `index.html`. It did: «Casa
+d'Aste Artemide» sat in the numismatics block from the first delivery until
+2026-09-12, and although no prompt happened to use `{{name}}`, the name was
+inlined into every build of the deck. A client's name belongs in
+`engagements/`, never here. Banco enforces the same rule in code
+(`demos.CONFIDENTIAL_CLIENT_FIELDS`).
+
+The same holds for people, and the bar is higher than "not real": **no person
+appears in the demo material at all.** The operators who sign the synthetic
+sheets are codes — `REV-02`, `COL-01` — not names and not initials. A plausible
+local surname on a projected sheet is indistinguishable from a real one, and in
+a small country it will sometimes be the surname of somebody in the room;
+initials only narrow that, they do not close it. A code is what an anonymised
+internal export actually carries, so the document keeps its shape and names
+nobody.
 
 `{{FLAG}}` stays in the **client's** language even on the English deck: it is
 the token their staff will actually type into their own documents. The
@@ -169,6 +187,25 @@ A missing key leaves a raw `{{KEY}}` visible on the projected slide. That is
 deliberate — a placeholder you can see beats an invented business fact.
 
 Synthetic demo documents for the new sector: see `demo-data/README.md`.
+
+### What adding a sector actually costs
+
+Measured on the two sectors added on 2026-09-08 and the one added on
+2026-09-12. It is **not** a JSON block:
+
+| | |
+|---|---|
+| `demo-data-kit/config/<settore>.json` | the invented scale, 11 mandatory fields, 6 house rules, the poison |
+| `demo-data-kit/generators/settori/<settore>.py` | ~350 lines: record shape, classifier, sheet layout, demo snippets |
+| `generate_chain.py` | a `CHAIN` block, plus any new column in `d4()`'s `labels` and `keys` |
+| `demo-prompts.json` | a `sectors[]` entry **and ~28 `variants[]` texts × 2 languages** |
+| `RICERCA-DATI.md` | the document-shape research, with sources, and what could not be verified |
+
+The variants are the part that is always underestimated. Every prompt carries
+`variants[<sector id>]`, and a missing variant does not degrade to something
+neutral — the widget falls back to the shared `text`, which is
+numismatics-flavoured. A new sector without variants does not read slightly
+off; it reads like the wrong client's lesson.
 
 ## Adding a demo to a new module
 

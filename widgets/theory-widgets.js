@@ -728,7 +728,7 @@
         <div class="prompt-strip" role="group" aria-label="Prompt database">
           ${prompts.map((p) => `
             <button type="button" data-prompt-id="${p.id}"
-                    class="${p.status === "library" ? "is-library" : ""}${p.branch === "dead" ? " is-dead" : ""}"
+                    class="${p.status === "library" ? "is-library" : ""}"
                     aria-pressed="false"><span class="p-label"></span></button>`).join("")}
         </div>
         <div class="demo-files" data-demo-files hidden></div>
