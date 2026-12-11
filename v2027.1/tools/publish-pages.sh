@@ -32,7 +32,7 @@ else
   git worktree add --quiet --detach "$work"
   git -C "$work" checkout --quiet --orphan "$BRANCH"
 fi
-git -C "$work" rm -rq --ignore-unmatch . >/dev/null
+git -C "$work" read-tree --empty
 find "$work" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
 
 git archive "$legacy_sha" | tar -x -C "$work"
