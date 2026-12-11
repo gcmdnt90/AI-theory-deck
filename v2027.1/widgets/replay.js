@@ -50,8 +50,12 @@
     error: "Error", file: "File"
   };
   const lang = IT ? "it" : "en";
+  let defaultSector = null;
+  try { defaultSector = JSON.parse(document.getElementById("demo-prompts").textContent).default_sector; } catch (e) {}
   const sector = () => {
-    try { return localStorage.getItem("deck-sector"); } catch (e) { return null; }
+    let s = null;
+    try { s = localStorage.getItem("deck-sector"); } catch (e) {}
+    return s || defaultSector;
   };
 
   const esc = (s) => String(s == null ? "" : s)
