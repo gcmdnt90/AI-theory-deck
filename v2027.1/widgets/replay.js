@@ -99,8 +99,7 @@
       : egress.map((h) => `<span class="rp-chip net">→ ${esc(h)}</span>`).join("");
     const reg = r.registrazione || {};
     return `<div class="rp-pane">
-      <div class="rp-head"><span class="rp-app">${esc(APP[r.provider] || r.app)}</span><span class="rp-model">${esc(r.modello)}</span></div>
-      <div class="rp-chips">${chips}${net}</div>
+      <div class="rp-head"><span class="rp-app">${esc(APP[r.provider] || r.app)} <span class="rp-model">${esc(r.modello)}</span></span><span class="rp-chips">${chips}${net}</span></div>
       <div class="rp-flow"></div>
       <div class="rp-foot">${(r.uso && (r.uso.input || r.uso.output)) ? `${r.uso.input}+${r.uso.output} ${S.tokens} · ${r.latenza_s}s · ` : ""}${esc((reg.data || "").slice(0, 10))} · ${S.file} ${esc(reg.file || "")} · sha256 ${esc((reg.sha256 || "").slice(0, 12))}${r.errore ? `<br><span class="rp-err">${S.error}: ${esc(r.errore)}</span>` : ""}</div>
     </div>`;
@@ -142,55 +141,60 @@
     };
   }
 
+  // Word-by-word writing on setInterval, as in Uni3's simula.js. Not tied to
+  // requestAnimationFrame, which stops in a hidden tab and left answers stuck
+  // on "waiting". Every animated node gets _finish(), which shows the final
+  // state at once; pausing, skipping and changing scenario all call it.
   function animate(node, pane, later) {
     const m = node._m;
-    if (!m) return 400;
+    if (!m) return 300;
     node.classList.remove("rp-in"); void node.offsetWidth; node.classList.add("rp-in");
     const textEl = node.querySelector(".rp-text");
-    if (m.chi === "ia") {
-      const real = Math.max(0.3, +m.s || 1.5);
-      const wait = Math.min(2600, 500 + real * 180) / SPEED;
-      const type = Math.min(5500, 900 + m.testo.length * 2.2) / SPEED;
-      const full = textEl.innerHTML;
-      textEl.innerHTML = `<span class="rp-wait"><i></i><i></i><i></i> ${S.waiting} <b class="rp-clock">0.0 s</b></span>`;
-      const clock = textEl.querySelector(".rp-clock");
-      const net = pane && pane.querySelector(".rp-chip.net");
-      if (net) net.classList.add("rp-live");
-      const t0 = performance.now();
-      const tick = () => {
-        const k = Math.min(1, (performance.now() - t0) / wait);
-        if (clock) clock.textContent = (real * k).toFixed(1) + " s";
-        if (k < 1 && node.isConnected) requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
-      later(() => {
-        if (node._done) return;
-        if (net) net.classList.remove("rp-live");
-        const plain = m.testo; const t1 = performance.now();
-        textEl.classList.add("rp-typing");
-        const typeTick = () => {
-          const k = Math.min(1, (performance.now() - t1) / type);
-          textEl.textContent = plain.slice(0, Math.ceil(plain.length * k));
-          textEl.scrollTop = textEl.scrollHeight;
-          node.parentElement && (node.parentElement.scrollTop = node.parentElement.scrollHeight);
-          if (k < 1 && node.isConnected && !node._done) requestAnimationFrame(typeTick);
-          else node._finish();
-        };
-        requestAnimationFrame(typeTick);
-      }, wait);
-      node._finish = () => {
-        node._done = true;
-        textEl.innerHTML = full; textEl.classList.remove("rp-typing");
-        if (net) net.classList.remove("rp-live");
-        if (!node.querySelector(".rp-time"))
-          node.insertAdjacentHTML("beforeend", `<span class="rp-time" title="${S.realtime}">⏱ ${real.toFixed(1)} s</span>`);
-      };
-      return wait + type + 300;
-    }
-    if (m.chi === "strumento") { node.classList.add("rp-pulse"); return 900 / SPEED; }
-    if (m.chi === "fonte") { node.classList.add("rp-pulse"); return 1400 / SPEED; }
-    if (m.chi === "utente") return 1300 / SPEED;
-    return 800 / SPEED;
+    const flow = node.parentElement;
+    const toBottom = () => { if (flow) flow.scrollTop = flow.scrollHeight; };
+    if (m.chi !== "ia") { toBottom(); return (m.chi === "utente" ? 1100 : m.chi === "strumento" ? 700 : 900) / SPEED; }
+
+    const real = Math.max(0.3, +m.s || 1.5);
+    const wait = Math.min(2400, 450 + real * 160) / SPEED;
+    const parts = m.testo.split(/(\s+)/);
+    const words = Math.ceil(parts.length / 2);
+    const typeMs = Math.min(6000, Math.max(700, words * 38)) / SPEED;
+    const per = Math.max(1, Math.ceil(words / (typeMs / 40)));
+    const full = textEl.innerHTML;
+    const net = pane && pane.querySelector(".rp-chip.net");
+    let clockT = null, typeT = null, done = false;
+    textEl.innerHTML = `<span class="rp-wait"><i></i><i></i><i></i> ${S.waiting} <b class="rp-clock">0.0 s</b></span>`;
+    if (net) net.classList.add("rp-live");
+    toBottom();
+    const t0 = Date.now();
+    const clock = textEl.querySelector(".rp-clock");
+    clockT = setInterval(() => {
+      const k = Math.min(1, (Date.now() - t0) / wait);
+      if (clock) clock.textContent = (real * k).toFixed(1) + " s";
+    }, 50);
+    node._finish = () => {
+      if (done) return; done = true;
+      clearInterval(clockT); clearInterval(typeT);
+      textEl.innerHTML = full; textEl.classList.remove("rp-typing");
+      if (net) net.classList.remove("rp-live");
+      node.insertAdjacentHTML("beforeend", `<span class="rp-time" title="${S.realtime}">⏱ ${real.toFixed(1)} s</span>`);
+      toBottom();
+    };
+    later(() => {
+      if (done) return;
+      clearInterval(clockT);
+      if (net) net.classList.remove("rp-live");
+      let i = 0;
+      textEl.textContent = ""; textEl.classList.add("rp-typing");
+      typeT = setInterval(() => {
+        if (i >= parts.length) { node._finish(); return; }
+        let chunk = "";
+        for (let w = 0; w < per && i < parts.length; w++, i += 2) chunk += parts[i] + (parts[i + 1] || "");
+        textEl.textContent += chunk;
+        toBottom();
+      }, 40);
+    }, wait);
+    return wait + typeMs + 250;
   }
 
   /* ---------- player ----------
@@ -250,10 +254,13 @@
       T.stop(); shown = 0; step(1);
     }
     let playing = false;
+    function finishVisible() {
+      steps.forEach((nodes) => nodes.forEach(([, node]) => { if (!node.hidden && node._finish) node._finish(); }));
+    }
     function setPlaying(v) {
       playing = v;
       const b = root.querySelector("[data-rp=play]"); if (b) b.textContent = v ? "❚❚ " + S.pause : "▶ " + S.play;
-      if (!v) T.stop();
+      if (!v) { T.stop(); finishVisible(); }
     }
     function step(n, o) {
       const animateIt = !(o && o.instant);
@@ -268,8 +275,7 @@
         const panes = Array.from(grid.querySelectorAll(".rp-pane"));
         steps[target - 1].forEach(([p, node]) => {
           if (animateIt) dur = Math.max(dur, animate(node, panes[p], T.later));
-          const flow = node.parentElement;
-          if (flow) flow.scrollTop = node.offsetTop - flow.offsetTop - 8;
+          else if (node.parentElement) node.parentElement.scrollTop = node.parentElement.scrollHeight;
         });
       }
       shown = target;
@@ -284,7 +290,7 @@
       next: () => { setPlaying(false); step(1); },
       prev: () => { setPlaying(false); step(-1); },
       toggle: () => { if (playing) setPlaying(false); else { setPlaying(true); if (shown >= steps.length) build(); else step(1); } },
-      destroy: () => { setPlaying(false); host.innerHTML = ""; },
+      destroy: () => { setPlaying(false); finishVisible(); host.innerHTML = ""; },
       get scIndex() { return list.indexOf(sc); }
     };
 
