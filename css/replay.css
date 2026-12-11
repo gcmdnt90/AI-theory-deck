@@ -73,3 +73,19 @@
 @keyframes rp-slide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .rp-in, .rp-pulse, .rp-wait i, .rp-chip.net.rp-live { animation: none !important; } }
 .rp-cut { display: block; font-size: 11px; color: var(--ait-red, #c94b4b); margin-top: .2rem; }
+
+/* Inline player: the simulation is the default content of a demo slide */
+.rp-inline { display: none; }
+.demo-slide.has-sim .rp-inline { display: block; margin: .3em 0 .4em; }
+.demo-slide.has-sim .demo-panel,
+.demo-slide.has-sim .demo-requires,
+.demo-slide.has-sim .demo-rungs,
+.demo-slide.has-sim .demo-limits { display: none !important; }
+.rp-inline .rp-box { height: 470px; border: 1px solid var(--ait-line, #d9e1ea); box-shadow: none; border-radius: 10px; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; text-align: left; }
+.rp-inline .rp-top { padding: .35rem .6rem; gap: .35rem; font-size: 13px; }
+.rp-inline .rp-top button { font-size: 12px; padding: .15em .55em; }
+.rp-inline .rp-grid { padding: .5rem; gap: .5rem; }
+.rp-inline .rp-flow { font-size: 12.5px; }
+.rp-inline .rp-text { max-height: 14em; }
+.rp-inline .rp-tabs button { max-width: 22em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rp-toolerr { border-left-color: var(--ait-red, #c94b4b) !important; background: #fcefef !important; }
