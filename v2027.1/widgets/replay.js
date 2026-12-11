@@ -4,7 +4,7 @@
  * into widgets/data/replays.js as window.DECK_REPLAYS. Nothing here writes or
  * edits model text: the viewer only paces what was recorded and always shows
  * where it came from (provider, model, date, parameters sent and dropped,
- * recording file and hash). ADR-0003: replay, never simulation.
+ * recording file and hash). ADR-0003: replay of real runs only; nothing is generated here.
  */
 (function () {
   "use strict";
@@ -36,7 +36,12 @@
            risultato: "Risultato dello strumento", fonte: "Contesto recuperato", sistema: "Istruzioni",
            nota: "Nota del sistema" },
     sent: "inviato", dropped: "non applicato", tokens: "token", local: "nessuna rete",
-    error: "Errore", file: "File"
+    error: "Errore", file: "File", full: "Schermo intero", showPrompt: "Prompt", showSim: "Simulazione",
+    simTag: "Simulazione da interazioni reali registrate con Banco",
+    toolerr: "lo strumento risponde con un errore", nofile: "File inesistente: ",
+    notes: [[/^reasoning tokens not returned by the API: (\d+)/, "Il fornitore non mostra il ragionamento: $1 token nascosti"],
+            [/^memory now holds: /, "Memoria salvata: "], [/^files written by the agent: /, "File scritti dall'agente: "],
+            [/^step limit reached/, "Limite di passi raggiunto"]]
   } : {
     open: "Recording", close: "Close", next: "Next", all: "Show all", restart: "Restart",
     play: "Play", pause: "Pause", speed: "speed", waiting: "waiting for the answer",
@@ -47,7 +52,12 @@
            risultato: "Tool result", fonte: "Retrieved context", sistema: "Instructions",
            nota: "System note" },
     sent: "sent", dropped: "not applied", tokens: "tokens", local: "no network",
-    error: "Error", file: "File"
+    error: "Error", file: "File", full: "Full screen", showPrompt: "Prompt", showSim: "Simulation",
+    simTag: "Simulation from real interactions recorded with Banco",
+    toolerr: "the tool answers with an error", nofile: "No such file: ",
+    notes: [[/^reasoning tokens not returned by the API: (\d+)/, "The provider does not show its reasoning: $1 hidden tokens"],
+            [/^memory now holds: /, "Memory now holds: "], [/^files written by the agent: /, "Files written by the agent: "],
+            [/^step limit reached/, "Step limit reached"]]
   };
   const lang = IT ? "it" : "en";
   let defaultSector = null;
@@ -78,23 +88,6 @@
       .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
   }
 
-  /* ---------- overlay ---------- */
-  let overlay = null;
-  function close() {
-    if (!overlay) return;
-    stopAll(); overlay.remove(); overlay = null;
-    document.removeEventListener("keydown", onKey, true);
-  }
-  function onKey(e) {
-    if (!overlay) return;
-    if (e.key === "Escape") { close(); }
-    else if (e.key === " " || e.key === "ArrowRight" || e.key === "PageDown") { overlay._next(); }
-    else if (e.key === "ArrowLeft" || e.key === "PageUp") { overlay._prev(); }
-    else if (e.key === "p" || e.key === "P" || e.key === "Enter") { overlay._toggle(); }
-    else return;
-    e.preventDefault(); e.stopPropagation();
-  }
-
   const APP = IT ? { ollama: "Modello locale (Ollama)", anthropic: "Claude (API)", openai: "OpenAI (API)", google: "Gemini (API)" }
                  : { ollama: "Local model (Ollama)", anthropic: "Claude (API)", openai: "OpenAI (API)", google: "Gemini (API)" };
   const chipText = (t) => IT ? t : String(t).replace(/ sì$/, " yes");
@@ -118,7 +111,15 @@
   const TOOL_ICON = { list_files: "📁", read_file: "📄", write_file: "✏️", save_memory: "🧠" };
   function msgNode(m) {
     const d = document.createElement("div");
-    d.className = "rp-msg rp-" + (m.chi || "ia");
+    if (m.chi === "nota") {
+      let t = m.testo; S.notes.forEach(([re, to]) => { t = t.replace(re, to); }); m = Object.assign({}, m, { testo: t });
+    }
+    if (m.chi === "risultato" && /^error:/.test(m.testo)) {
+      m = Object.assign({}, m, { testo: m.testo.replace(/^error: no such file: /, S.nofile).replace(/^error: /, ""),
+                                 etichetta: (m.etichetta || "") + " — " + S.toolerr });
+      d.classList.add("rp-toolerr");
+    }
+    d.className += " rp-msg rp-" + (m.chi || "ia");
     const icon = (m.chi === "strumento" || m.chi === "risultato") && TOOL_ICON[m.etichetta]
       ? TOOL_ICON[m.etichetta] : (ICON[m.chi] || "");
     const label = (S.who[m.chi] || m.chi) + (m.etichetta ? " · " + m.etichetta : "");
@@ -133,11 +134,15 @@
    * real latency of that call (a counter shows the real seconds), then types out.
    * Compressed for the room; the speed control scales everything. */
   let SPEED = 1;
-  const timers = new Set();
-  const later = (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; };
-  function stopAll() { timers.forEach(clearTimeout); timers.clear(); }
+  function timerSet() {
+    const timers = new Set();
+    return {
+      later: (fn, ms) => { const t = setTimeout(() => { timers.delete(t); fn(); }, ms); timers.add(t); return t; },
+      stop: () => { timers.forEach(clearTimeout); timers.clear(); }
+    };
+  }
 
-  function animate(node, pane) {
+  function animate(node, pane, later) {
     const m = node._m;
     if (!m) return 400;
     node.classList.remove("rp-in"); void node.offsetWidth; node.classList.add("rp-in");
@@ -188,37 +193,33 @@
     return 800 / SPEED;
   }
 
-  function open(beat) {
-    loadPart(partName(), () => openLoaded(beat));
-  }
-  function openLoaded(beat) {
-    const list = scenariosFor(beat);
-    if (!list.length) return;
-    close();
-    overlay = document.createElement("div");
-    overlay.className = "rp-overlay";
-    overlay.innerHTML = `<div class="rp-box">
+  /* ---------- player ----------
+   * One player = one set of recorded scenarios for a beat. It is mounted inline
+   * on the demo slide (the default content of the slide) or in a full-screen
+   * overlay. Arrow keys stay with the deck when inline. */
+  function mountPlayer(host, list, opts) {
+    opts = opts || {};
+    const T = timerSet();
+    host.innerHTML = `<div class="rp-box${opts.inline ? " rp-inline-box" : ""}">
       <div class="rp-top">
-        <span class="rp-badge">● ${S.badge}</span>
+        <span class="rp-badge" title="${S.simTag}">● ${S.badge}</span>
         <span class="rp-title"></span>
         <span class="rp-tabs"></span>
         <span class="rp-runs"></span>
         <span class="rp-spacer"></span>
-        <button type="button" data-rp="restart">${S.restart}</button>
+        <button type="button" data-rp="restart" title="${S.restart}">⟲</button>
         <button type="button" data-rp="all">${S.all}</button>
-        <label class="rp-speed">${S.speed} <select data-rp-speed><option value="0.5">0.5×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
+        <label class="rp-speed">${S.speed} <select data-rp-speed><option value="0.5">0.5×</option><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></label>
         <button type="button" data-rp="play" class="rp-primary">▶ ${S.play}</button>
         <button type="button" data-rp="next">${S.next} ▸</button>
-        <button type="button" data-rp="close" aria-label="${S.close}">✕</button>
+        ${opts.inline ? `<button type="button" data-rp="prompt">${S.showPrompt}</button><button type="button" data-rp="full" title="${S.full}">⤢</button>`
+                      : `<button type="button" data-rp="close" aria-label="${S.close}">✕</button>`}
       </div>
       <div class="rp-progress"><i></i></div>
       <div class="rp-grid"></div></div>`;
-    document.body.appendChild(overlay);
-    document.addEventListener("keydown", onKey, true);
-    overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
-
-    let sc = list[0], runIdx = 0, steps = [], shown = 0;
-    const grid = overlay.querySelector(".rp-grid");
+    const root = host.querySelector(".rp-box");
+    let sc = list[opts.scIndex || 0] || list[0], runIdx = 0, steps = [], shown = 0;
+    const grid = root.querySelector(".rp-grid");
 
     function build() {
       const run = sc.esecuzioni[runIdx];
@@ -246,20 +247,18 @@
         }
       }
       steps.forEach((nodes) => nodes.forEach(([p, n]) => { n.hidden = true; flows[p].appendChild(n); }));
-      stopAll(); shown = 0; step(1);
+      T.stop(); shown = 0; step(1);
     }
     let playing = false;
-    const playBtn = () => overlay.querySelector("[data-rp=play]");
-    const bar = () => overlay.querySelector(".rp-progress i");
     function setPlaying(v) {
       playing = v;
-      const b = playBtn(); if (b) b.textContent = v ? "❚❚ " + S.pause : "▶ " + S.play;
-      if (!v) stopAll();
+      const b = root.querySelector("[data-rp=play]"); if (b) b.textContent = v ? "❚❚ " + S.pause : "▶ " + S.play;
+      if (!v) T.stop();
     }
-    function step(n, opts) {
-      const animateIt = !(opts && opts.instant);
+    function step(n, o) {
+      const animateIt = !(o && o.instant);
       const target = Math.max(1, Math.min(steps.length, shown + n));
-      if (n < 0 || !animateIt) stopAll();
+      if (n < 0 || !animateIt) T.stop();
       steps.forEach((nodes, k) => nodes.forEach(([, node]) => {
         node.hidden = k >= target;
         if (k < target - 1 || !animateIt) { node._finish && node._finish(); }
@@ -268,76 +267,136 @@
       if (target > shown) {
         const panes = Array.from(grid.querySelectorAll(".rp-pane"));
         steps[target - 1].forEach(([p, node]) => {
-          if (animateIt) dur = Math.max(dur, animate(node, panes[p]));
-          node.scrollIntoView({ block: "nearest", behavior: "smooth" });
+          if (animateIt) dur = Math.max(dur, animate(node, panes[p], T.later));
+          const flow = node.parentElement;
+          if (flow) flow.scrollTop = node.offsetTop - flow.offsetTop - 8;
         });
       }
       shown = target;
-      const b = bar(); if (b) b.style.width = (100 * shown / steps.length) + "%";
+      const b = root.querySelector(".rp-progress i"); if (b) b.style.width = (100 * shown / steps.length) + "%";
       if (playing) {
         if (shown >= steps.length) setPlaying(false);
-        else later(() => { if (playing) step(1); }, dur + 350 / SPEED);
+        else T.later(() => { if (playing) step(1); }, dur + 350 / SPEED);
       }
       return dur;
     }
-    overlay._next = () => { setPlaying(false); step(1); };
-    overlay._prev = () => { setPlaying(false); step(-1); };
-    overlay._toggle = () => { if (playing) setPlaying(false); else { setPlaying(true); if (shown >= steps.length) { build(); } else step(1); } };
+    const api = {
+      next: () => { setPlaying(false); step(1); },
+      prev: () => { setPlaying(false); step(-1); },
+      toggle: () => { if (playing) setPlaying(false); else { setPlaying(true); if (shown >= steps.length) build(); else step(1); } },
+      destroy: () => { setPlaying(false); host.innerHTML = ""; },
+      get scIndex() { return list.indexOf(sc); }
+    };
 
-    const tabs = overlay.querySelector(".rp-tabs");
+    const tabs = root.querySelector(".rp-tabs");
     tabs.innerHTML = list.length > 1 ? list.map((s, i) =>
-      `<button type="button" data-sc="${i}" aria-pressed="${i === 0}">${esc((IT ? s.title_it : s.title) || s.title || s.scenario)}</button>`).join("") : "";
+      `<button type="button" data-sc="${i}" aria-pressed="${s === sc}">${esc((IT ? s.title_it : s.title) || s.title || s.scenario)}</button>`).join("") : "";
     tabs.addEventListener("click", (e) => {
       const b = e.target.closest("[data-sc]"); if (!b) return;
-      sc = list[+b.dataset.sc]; runIdx = 0;
+      setPlaying(false); sc = list[+b.dataset.sc]; runIdx = 0;
       tabs.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       runs(); build();
     });
-    const runsEl = overlay.querySelector(".rp-runs");
+    const runsEl = root.querySelector(".rp-runs");
     function runs() {
       const n = sc.esecuzioni.length;
       runsEl.innerHTML = n > 1 ? sc.esecuzioni.map((r, i) =>
-        `<button type="button" data-run="${i}" aria-pressed="${i === runIdx}">${S.run} ${i + 1}</button>`).join("")
-        : `<span class="rp-one">${S.run} 1 ${S.of} 1</span>`;
+        `<button type="button" data-run="${i}" aria-pressed="${i === runIdx}">${S.run} ${i + 1}</button>`).join("") : "";
     }
     runsEl.addEventListener("click", (e) => {
       const b = e.target.closest("[data-run]"); if (!b) return;
-      runIdx = +b.dataset.run; runs(); build();
+      setPlaying(false); runIdx = +b.dataset.run; runs(); build();
     });
-    overlay.querySelector(".rp-top").addEventListener("click", (e) => {
+    root.querySelector(".rp-top").addEventListener("click", (e) => {
       const a = e.target.closest("[data-rp]"); if (!a) return;
-      ({ next: overlay._next, all: () => { setPlaying(false); step(steps.length, { instant: true }); },
-         restart: () => { setPlaying(false); build(); }, play: overlay._toggle, close })[a.dataset.rp]();
+      const act = a.dataset.rp;
+      if (act === "next") api.next();
+      else if (act === "all") { setPlaying(false); step(steps.length, { instant: true }); }
+      else if (act === "restart") { setPlaying(false); build(); }
+      else if (act === "play") api.toggle();
+      else if (act === "full") { setPlaying(false); openOverlay(list, api.scIndex); }
+      else if (act === "prompt") opts.onPrompt && opts.onPrompt();
+      else if (act === "close") opts.onClose && opts.onClose();
     });
-    overlay.querySelector("[data-rp-speed]").value = String(SPEED);
-    overlay.querySelector("[data-rp-speed]").addEventListener("change", (e) => { SPEED = +e.target.value; });
-    if (list.length === 1) overlay.querySelector(".rp-title").textContent =
+    const speedSel = root.querySelector("[data-rp-speed]");
+    speedSel.value = String(SPEED);
+    speedSel.addEventListener("change", (e) => {
+      SPEED = +e.target.value;
+      document.querySelectorAll("[data-rp-speed]").forEach((x) => { x.value = String(SPEED); });
+    });
+    if (list.length === 1) root.querySelector(".rp-title").textContent =
       (IT ? list[0].title_it : list[0].title) || list[0].title || "";
     runs(); build();
+    return api;
   }
 
-  /* ---------- hook into demo slides ---------- */
+  /* ---------- full-screen overlay ---------- */
+  let overlay = null, overlayApi = null;
+  function closeOverlay() {
+    if (!overlay) return;
+    overlayApi && overlayApi.destroy(); overlay.remove(); overlay = null; overlayApi = null;
+    document.removeEventListener("keydown", onKey, true);
+  }
+  function onKey(e) {
+    if (!overlayApi) return;
+    if (e.key === "Escape") closeOverlay();
+    else if (e.key === " " || e.key === "ArrowRight" || e.key === "PageDown") overlayApi.next();
+    else if (e.key === "ArrowLeft" || e.key === "PageUp") overlayApi.prev();
+    else if (e.key === "p" || e.key === "P" || e.key === "Enter") overlayApi.toggle();
+    else return;
+    e.preventDefault(); e.stopPropagation();
+  }
+  function openOverlay(list, scIndex) {
+    closeOverlay();
+    overlay = document.createElement("div");
+    overlay.className = "rp-overlay";
+    document.body.appendChild(overlay);
+    overlayApi = mountPlayer(overlay, list, { scIndex, onClose: closeOverlay });
+    document.addEventListener("keydown", onKey, true);
+    overlay.addEventListener("click", (e) => { if (e.target === overlay) closeOverlay(); });
+  }
+
+  /* ---------- demo slides: the simulation is the default content ---------- */
   function attach(slide) {
-    const actions = slide.querySelector(".demo-panel-actions");
-    if (!actions || actions.querySelector("[data-replay]")) return;
-    const btn = document.createElement("button");
-    btn.type = "button"; btn.className = "demo-replay"; btn.dataset.replay = "";
-    actions.prepend(btn);
+    if (slide.querySelector(".rp-inline")) return;
+    const bar = slide.querySelector(".demo-bar");
+    if (!bar) return;
+    const host = document.createElement("div");
+    host.className = "rp-inline";
+    bar.after(host);
+    let api = null, shownBeat = null;
     const current = () => {
       const b = slide.querySelector(".prompt-strip button[aria-pressed='true']");
       return b && b.dataset.promptId;
     };
+    // A small switch back to the prompt panel, for a trainer who wants to copy it.
+    const back = document.createElement("button");
+    back.type = "button"; back.className = "demo-replay"; back.dataset.replay = ""; back.hidden = true;
+    back.textContent = "▶ " + S.showSim;
+    const actions = slide.querySelector(".demo-panel-actions");
+    if (actions) actions.prepend(back);
+    back.addEventListener("click", () => { slide.classList.add("has-sim"); });
     const refresh = () => {
       const beat = current() || "";
-      btn.hidden = !hasBeat(beat);
-      btn.textContent = "▶ " + S.open;
-      if (!btn.hidden) loadPart(partName(), () => {
-        const n = scenariosFor(beat).length;
-        btn.textContent = "▶ " + S.open + (n > 1 ? ` (${n})` : "");
+      if (!hasBeat(beat)) {
+        if (api) { api.destroy(); api = null; }
+        shownBeat = null; slide.classList.remove("has-sim"); back.hidden = true;
+        return;
+      }
+      back.hidden = false;
+      loadPart(partName(), () => {
+        const list = scenariosFor(beat);
+        const key = partName() + "|" + beat;
+        if (!list.length) return;
+        if (key !== shownBeat) {
+          if (api) api.destroy();
+          api = mountPlayer(host, list, { inline: true, onPrompt: () => slide.classList.remove("has-sim") });
+          shownBeat = key;
+        }
+        slide.classList.add("has-sim");
       });
     };
     slide._replayRefresh = refresh;
-    btn.addEventListener("click", () => open(current()));
     new MutationObserver(refresh).observe(slide.querySelector(".prompt-strip") || slide,
       { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });
     refresh();
