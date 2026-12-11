@@ -1,0 +1,150 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-03-architectures.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">02</span>
+    <p class="kicker">Module 2 &middot; <span class="level-tag lv-micro">micro</span> <span class="mod-clock" data-clock-for="m2"></span></p>
+    <h1>Inside the model</h1>
+    <p class="lede">What it is, how it is made, and what &ldquo;reasoning&rdquo; means.</p>
+    <aside class="notes">
+      <p>The single most useful conceptual correction in the course. Almost every "can AI do X?" question is really a question about which side of this boundary X sits on.</p>
+    </aside>
+  </section>
+
+  <section data-min="3" data-background-color="#f4f8fb" data-variant-slide="2.1-boundary-sorter">
+    <h2>Three levels, one machine</h2>
+    <div class="cols fit-two">
+      <div class="col visual-frame media-fit levels-frame">
+        <img src="assets/img/m01-levels-machine-v2.png" alt="Three-layer machine cutaway: probabilistic token substrate, learned concept layer, and human judgement layer">
+      </div>
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-amber);">
+          <h4><span class="chip safe">macro</span> Judgement</h4>
+          <p>The person who controls what surrounds the model and who checks the output.</p>
+          <p class="ask">&rarr; &ldquo;who answers if it is wrong?&rdquo;</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4><span class="chip around">meso</span> The system</h4>
+          <p>Memory, tools, skills, connectors.</p>
+          <p class="ask">&rarr; &ldquo;why doesn't it know our price list?&rdquo;</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4><span class="chip inside">micro</span> The base</h4>
+          <p>Probabilities over the next piece of text. Always on.</p>
+          <p class="ask">&rarr; &ldquo;why does it miscount letters?&rdquo;</p>
+        </div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-amber);">
+      <h4>Inside is the processor. Around is everything else &mdash; and the person using it works on the surroundings and on the output.</h4>
+      <p>You cannot retrain a frontier model, and you do not need to. The scaffolding is built today, and it can be undone.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">The test: does it change the model itself, or only what the model is given?</div>
+    <div class="instr boundary-sorter" data-variant="new" data-instrument="boundary-sorter" data-provenance="struct">
+      <p class="instr-q">The test: what changes &mdash; the model, what it is given, or what is done with its output?</p>
+      <div class="bs-row" data-bs-row></div>
+    </div>
+    <aside class="notes">
+      <p>The deck's spine: the slide to defend if time runs short, and the only place the inside/around idea is stated. It used to be said twice, ten minutes apart, with two pictures and two vocabularies &mdash; that was the repetition the room felt. Said once here, everything later just refers back to it.</p>
+      <p>Cristianini's mesoscopic level: micro = neurons, meso = the abstract ideas the model built by itself, macro = behaviour read almost psychologically. The flank needs covering: this is a claim about the right <em>level</em> of description (Marr 1982), not that the model became a mind. "It's just statistics over words" is true at micro and useless at meso, which is where the listener's actual work happens.</p>
+      <p>The amber card is the commercial argument, and the good news for an SME: a frontier model is not something you retrain, and you do not need to. Everything that will make this useful in the business sits around it &mdash; and around is cheap, fast and reversible. Said explicitly, it reframes the day from "expensive AI project" to "configuration".</p>
+      <p>The takeaway is the test used for the rest of the day: did this change the model itself, or only what the model was given? The three arrows are the index of the remaining course: macro &rarr; module 5, meso &rarr; modules 3 and 4, micro &rarr; module 1 and the rest of this one. It is also the course map: every module cover carries its level next to its number, and a question that arrives out of place can be sent to the level it belongs to. This module closes the left half; the rest of the day is the right half.</p>
+      <p data-variant="new"><strong>Widget.</strong> Seven beats as a carousel, one verdict each, in the three colours of the three levels (micro &ldquo;changes the model&rdquo;, meso &ldquo;changes what it is given&rdquo;, macro &ldquo;changes the user's judgement&rdquo;): three meso, two macro, two micro, shuffled. The next card can already be read on the right before the click: that is the moment to ask the room. The two cyan ones are switching model and fine-tuning: the first picks another set of weights, the second changes them. Temperature is the trap: it does not touch the weights, it changes how the next token is drawn &mdash; the callback to module 1. The two macro cards touch neither the model nor its context directly: one is the judgement <em>before</em> the prompt (which documents to put around the model), the other the check <em>after</em> (on the output). It is the level module 5 returns to. Any card can also be clicked.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="2.2-scale-jump">
+    <h2>How a model is made</h2>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/m03-training-pipeline.png" alt="Three-stage light infographic for pretraining, supervised fine-tuning and preference tuning">
+      </div>
+      <div class="visual-frame instr scale-jump" data-variant="new" data-instrument="scale-jump" data-provenance="pub">
+        <div data-sj></div>
+      </div>
+      <div class="vertical-captions">
+        <p class="cap-eyebrow">Yesterday &mdash; the only one we know in full</p>
+        <div class="mini-card"><strong>1. Reads text</strong><span>Predicts the next word across enormous amounts of writing.</span><span class="fig">300 billion tokens</span></div>
+        <div class="mini-card"><strong>2. Learns to follow instructions</strong><span>Examples teach it to carry out a task, not just continue text.</span><span class="fig">~13,000 hand-written examples</span></div>
+        <div class="mini-card"><strong>3. Tuned by human feedback</strong><span>People judge the answers; the model is pushed towards the preferred ones.</span><span class="fig">~33,000 comparisons, ~40 people</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-violet);" data-variant="old">
+      <h4>Today</h4>
+      <p>Llama 3: <strong>~15 trillion tokens</strong> at step 1, fifty times InstructGPT &mdash; and a growing share of the examples in steps 2 and 3 is generated by <strong>other models</strong>, not written by people.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">Knowledge comes from step 1. Assistant behaviour comes from steps 2 and 3.</div>
+    <div class="takeaway" data-variant="new">Today part of the data is written by other models: synthetic for <strong>40%</strong> of Phi-4's pre-training tokens and <strong>over 98%</strong> of Nemotron-4 340B's alignment data (2024).</div>
+    <aside class="notes">
+      <p>The common belief in the room: "the model is one trained thing that knows facts". It gets corrected here &mdash; and it is worth self-correcting too, because the three numbers belong to <em>one</em> specific model: InstructGPT, 2022, the ancestor of ChatGPT, built on top of GPT-3. It is the only case in the family with a complete public account of all three steps. For other models they change by orders of magnitude: the shape of the pipeline holds, the figures do not.</p>
+      <p>The "Today" strip is the honest line of the module: it says that what is being learned has an expiry date. If time is short it can stay on screen without comment.</p>
+      <p>Two hooks worth keeping in a pocket. Step 3 pushes the model towards what the raters liked: that is where sycophancy comes from, not from any wish to please &mdash; and module 5 picks it up. The synthetic data of step 2 is the same thing behind the invented sheets used in today's demos.</p>
+      <p><strong>Sources.</strong> Brown (2020) for GPT-3; Ouyang (2022) for the three numbers; Llama 3 (2024) for the "Today" strip; Christiano (2017) for human feedback.</p>
+      <p data-variant="new"><strong>Synthetic data.</strong> The bottom line replaces the "Today" strip and covers both uses: training on generated text (pre-training: Phi-4, Table 5, 40% of tokens are synthetic, ~290 billion unique tokens repeated over several epochs) and aligning with generated examples (Nemotron-4 340B: &ldquo;over 98% of data used in our model alignment process is synthetically generated&rdquo;). These are two cases declared by their makers, not an industry average: they show the practice exists and is massive, not how much it weighs in every model. Sources: Abdin et al. (2024), <em>Phi-4 Technical Report</em>, arXiv:2412.08905; NVIDIA (2024), <em>Nemotron-4 340B Technical Report</em>, arXiv:2406.11704.</p>
+      <p data-variant="new"><strong>Widget.</strong> Two beats: the 300-billion bar fills the axis, then the axis rescales to Llama 3 and the same bar becomes a sliver. One axis, one unit: examples and comparisons stay on the cards because they are different units and OpenAI never published a token count for them.</p>
+    </aside>
+  </section>
+
+  <section data-min="3" data-variant-slide="2.3-prompted-half" data-requires="media:assets/video/m2-reasoning-trained-en.mp4 media:assets/video/m2-reasoning-prompted-en.mp4">
+    <h2>&quot;Reasoning&quot;: trained or prompted</h2>
+    <div class="cols" data-variant="old" data-mixed="hide">
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4><span class="chip inside">inside</span> Trained</h4>
+          <p>Trained with reinforcement learning to deliberate before answering: self-checking and second thoughts <strong>emerge from the training</strong>, not from an instruction.</p>
+          <p class="ask">&rarr; the &ldquo;thinking&rdquo; versions of ChatGPT, Claude, Gemini and Copilot; DeepSeek-R1 is the one with a public account</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4><span class="chip around">around</span> Prompted</h4>
+          <p>It is asked for in the prompt: &ldquo;list the criteria first, then decide&rdquo;.</p>
+          <p class="ask">&rarr; free, on any model, including the free ones</p>
+        </div>
+      </div>
+      <div class="col visual-frame">
+        <div class="reason-widget" data-reason-widget>
+          <div class="mode-buttons">
+            <button type="button" data-mode="trained" aria-pressed="true">Trained</button>
+            <button type="button" data-mode="prompted" aria-pressed="false">Prompted</button>
+          </div>
+          <div class="reason-diagram" data-reason-diagram></div>
+          <p class="reason-copy" data-reason-copy></p>
+        </div>
+      </div>
+    </div>
+    <div class="instr prompted-half" data-variant="new" data-instrument="prompted-half" data-provenance="ill">
+      <div class="ph-grid">
+        <figure class="ph-media" data-ph-slot="trained" data-src="assets/video/m2-reasoning-trained-en.mp4"></figure>
+        <figure class="ph-media" data-ph-slot="prompted" data-src="assets/video/m2-reasoning-prompted-en.mp4"></figure>
+        <div class="signal-card" data-ph-card="trained" style="--card-accent:var(--ait-cyan);">
+          <h4><span class="chip inside">inside</span> Trained</h4>
+          <p>Trained with reinforcement learning to deliberate before answering: self-checking and second thoughts <strong>emerge from the training</strong>, not from an instruction.</p>
+          <p class="ask">&rarr; the &ldquo;thinking&rdquo; versions of ChatGPT, Claude, Gemini and Copilot; DeepSeek-R1 is the one with a public account</p>
+        </div>
+        <div class="signal-card" data-ph-card="prompted" style="--card-accent:var(--ait-violet);">
+          <h4><span class="chip around">around</span> Prompted</h4>
+          <p>It is asked for in the prompt: &ldquo;list the criteria first, then decide&rdquo;.</p>
+          <p class="ask">&rarr; free, on any model, including the free ones</p>
+        </div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-amber);">
+      <p>The switch injects no prompt: <strong>it turns on a mode of the model</strong> &mdash; and today the model itself decides how much to think. Written instructions, task lists and loops do exist, but they are scaffolding: module 4.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">The visible steps are produced text, not the minutes of how it got there.</div>
+    <p class="footnote">What scrolls past on screen is a model-generated summary, not the internal trace (OpenAI).</p>
+    <aside class="notes">
+      <p>Two of the three things are reasoning, the third is not, and the room confuses all three.</p>
+      <p><strong>Prompted</strong> &mdash; asked for in the prompt, the model writes the steps as ordinary output, the model itself does not change.<br>
+      <strong>Scaffolding</strong> &mdash; system prompt, instruction and personality files re-read on every request, task lists, loops, tools. It is real, but it is modules 3 and 4, and it is not what makes a model a "reasoning" model.<br>
+      <strong>Trained</strong> &mdash; reinforcement learning: the capability sits in the weights. DeepSeek-R1 shows it publicly, with pure RL and no human-written reasoning traces: self-verification, checking and strategy switching emerge from training. OpenAI says the same of o1: "our large-scale reinforcement learning algorithm teaches the model how to think productively using its chain of thought".</p>
+      <p>What the button does, if asked: it injects no prompt, it turns on a technical mode. On Claude it was a thinking-token budget (<code>thinking</code> + <code>budget_tokens</code>, up to 4.6); from 4.7 that parameter was removed and replaced by adaptive thinking with an effort level, and the model decides for itself whether and how much to think. On ChatGPT, picking the "thinking" version routes to a different model. Version numbers age in weeks: they live here, not on screen, and should be checked against the deck's edition date.</p>
+      <p data-variant="old"><strong>Why the takeaway.</strong> Turpin et al. (2023) slipped a biasing cue into the input &mdash; for instance the correct answer always in the same position. Models were steered by it, got the answer wrong, and never named the cue in the chain: they built a plausible justification for the wrong answer, up to &minus;36% accuracy across 13 tasks. The cue is the measuring instrument, not advice for the audience, and does not go on screen.</p>
+      <p>This slide is the first deposit of the vigilance module 5 collects (the "fluency is not evidence of accuracy" item). Demo D2 lands it: the toggle is the trained kind, "list the criteria first" is the prompted kind.</p>
+      <p><strong>Sources.</strong> DeepSeek-R1 (2025); OpenAI, <em>Learning to reason with LLMs</em> (2024); Turpin et al. (2023); Wei et al. (2022); Nye et al. (2021).</p>
+      <p data-variant="new"><strong>Widget.</strong> Two illustrative animations side by side, each above its card &mdash; generated, not recorded from a real product, and the pill at the top says so: on the left the &ldquo;thinking&rdquo; switch turned on (trained), on the right the same task on a model with no reasoning mode and &ldquo;list the criteria first, then decide&rdquo; in the prompt (prompted). Two beats, one per side; each beat restarts its animation. Files: <code>assets/video/m2-reasoning-trained-en.mp4</code> and <code>-prompted-en.mp4</code> (IT: <code>-it</code>), generated on 2026-10-28 with the motion-broll engine, source in <code>assets/video/src/</code>. Same question in both; the thinking and the answer are grey lines only, no invented text. If they are missing, the published deck keeps the old slide. It deliberately does not compare two models on the same question: D2 does that minutes later.</p>
+      <p data-variant="new"><strong>If asked whether the visible steps are the real reasoning.</strong> No, and the footnote says so: what scrolls past is a generated summary. Turpin et al. (2023) slipped a biasing cue into the input; models were steered by it and never named the cue in the chain, up to &minus;36% accuracy across 13 tasks. The cue is the measuring instrument, not advice for the audience.</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m2"></section>
+
+</section>

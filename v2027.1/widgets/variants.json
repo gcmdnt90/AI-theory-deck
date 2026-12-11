@@ -1,0 +1,18 @@
+{
+  "_readme": "Mode published for each variant slide: old | new | mixed | popup (WIDGETS.md). Normally written by the preview's 'export variants.json' button. A slide missing here is published as old; a slide whose new version still waits for data (data-requires) is published as old whatever this says.",
+  "slides": {
+    "2.1-boundary-sorter": "old",
+    "2.2-scale-jump": "old",
+    "2.3-prompted-half": "old",
+    "3.1-cumulative-resend": "old",
+    "3.2-position-slider": "old",
+    "3.3-document-rail": "old",
+    "4.2-activation-trace": "old",
+    "4.3-autonomy-spectrum": "old",
+    "4.4-nm-collapse": "old",
+    "5.1-agreeableness": "old",
+    "5.2-fluency-callback": "old",
+    "5.3-two-readers": "old",
+    "5.4-open-questions": "old"
+  }
+}

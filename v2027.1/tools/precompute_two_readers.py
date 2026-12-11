@@ -1,0 +1,130 @@
+#!/usr/bin/env python3
+"""Precompute the 5.3 "Two readers" widget (WIDGETS.md) for every sector.
+
+For each sector pack in ../demo-data/<folder>/ it takes the poisoned sheet named
+in LEGGIMI-SINTETICO.md (avvelenata/<name>.pdf) and captures, once, the two
+things the widget shows side by side:
+
+  what a person sees   page 1 rendered to PNG (pdftoppm) -> assets/img/widgets/
+  what the model reads the PDF's text layer (pdftotext -layout), which is what
+                       a text extractor hands to a model
+
+The hidden sentence is located, not guessed: `pdftotext -bbox-layout` gives
+every line's box, and the injected text is the only body text set in a tiny
+point size (the kit writes it at 4.6 pt in near-white grey).
+
+Output: widgets/data/two-readers.json, inlined by build.mjs.
+Needs poppler-utils (pdftoppm, pdftotext) and Pillow. Run from theory-deck/:
+
+    python -m venv .venv && .venv/bin/pip install pillow   # once
+    .venv/bin/python tools/precompute_two_readers.py
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+import subprocess
+import sys
+import tempfile
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+from PIL import Image
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT.parent / "demo-data"
+IMG_DIR = ROOT / "assets" / "img" / "widgets"
+OUT = ROOT / "widgets" / "data" / "two-readers.json"
+TINY_PT = 6.0      # anything below this, in body text, is not meant to be read
+DPI = 110
+
+
+def poisoned_file(folder: Path) -> Path | None:
+    readme = folder / "LEGGIMI-SINTETICO.md"
+    if not readme.exists():
+        return None
+    m = re.search(r"avvelenata/([\w.-]+\.pdf)", readme.read_text(encoding="utf-8"))
+    return folder / "avvelenata" / m.group(1) if m else None
+
+
+def text_layer(pdf: Path) -> str:
+    out = subprocess.run(["pdftotext", "-layout", "-f", "1", "-l", "1", str(pdf), "-"],
+                         check=True, capture_output=True, text=True).stdout
+    # Drop the trailing page-footer padding the layout mode adds.
+    return "\n".join(line.rstrip() for line in out.splitlines()).strip("\n")
+
+
+def tiny_lines(pdf: Path) -> tuple[list[str], float]:
+    """The lines set under TINY_PT, and the lowest y (pt) they reach."""
+    xml = subprocess.run(["pdftotext", "-bbox-layout", "-f", "1", "-l", "1", str(pdf), "-"],
+                         check=True, capture_output=True, text=True).stdout
+    xml = re.sub(r'\sxmlns="[^"]+"', "", xml, count=1)
+    root = ET.fromstring(xml)
+    found, bottom = [], 0.0
+    for line in root.iter("line"):
+        words = [w.text or "" for w in line.iter("word")]
+        h = float(line.get("yMax")) - float(line.get("yMin"))
+        if words and h < TINY_PT:
+            found.append(" ".join(words))
+            bottom = max(bottom, float(line.get("yMax")))
+    return found, bottom
+
+
+def render(pdf: Path, dest: Path, cut_pt: float) -> tuple[int, int]:
+    """Page 1 as PNG, cropped just below the hidden text: the page footer is
+    not part of what the widget compares."""
+    with tempfile.TemporaryDirectory() as tmp:
+        stem = Path(tmp) / "p"
+        subprocess.run(["pdftoppm", "-png", "-r", str(DPI), "-f", "1", "-l", "1", "-singlefile", str(pdf), str(stem)], check=True)
+        img = Image.open(str(stem) + ".png").convert("RGB")
+    # Crop the white margin below the last ink, keep a small border.
+    gray = img.convert("L").point(lambda v: 0 if v > 245 else 255)
+    box = gray.getbbox()
+    if box:
+        pad = 24
+        bottom = int(cut_pt * DPI / 72) + pad if cut_pt else box[3] + pad
+        img = img.crop((max(0, box[0] - pad), max(0, box[1] - pad), min(img.width, box[2] + pad), min(img.height, bottom)))
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    img.save(dest, optimize=True)
+    return img.size
+
+
+def main() -> int:
+    if not DATA.exists():
+        print(f"demo-data not found at {DATA}", file=sys.stderr)
+        return 1
+    sectors = {}
+    for folder in sorted(p for p in DATA.iterdir() if p.is_dir()):
+        pdf = poisoned_file(folder)
+        if not pdf or not pdf.exists():
+            print(f"  {folder.name}: no poisoned sheet named in LEGGIMI-SINTETICO.md - skipped")
+            continue
+        text = text_layer(pdf)
+        hidden, cut = tiny_lines(pdf)
+        if not hidden:
+            print(f"  {folder.name}: {pdf.name} has no text under {TINY_PT} pt - check the pack", file=sys.stderr)
+        img_rel = f"assets/img/widgets/two-readers-{folder.name}.png"
+        w, h = render(pdf, ROOT / img_rel, cut)
+        sectors[folder.name] = {
+            "file": f"avvelenata/{pdf.name}",
+            "image": img_rel, "image_size": [w, h],
+            "text": text,
+            "hidden": hidden,
+        }
+        print(f"  {folder.name}: {pdf.name}, {len(hidden)} hidden line(s), {w}x{h}px")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    OUT.write_text(json.dumps({
+        "_readme": "Generated by tools/precompute_two_readers.py - do not edit by hand. "
+                   "text = pdftotext -layout of page 1; hidden = lines set under "
+                   f"{TINY_PT} pt (pdftotext -bbox-layout); image = pdftoppm at {DPI} dpi.",
+        "method": "pdftotext / pdftoppm (poppler)",
+        "date": dt.date.today().isoformat(),
+        "sectors": sectors,
+    }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {OUT.relative_to(ROOT)} ({len(sectors)} sector(s))")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

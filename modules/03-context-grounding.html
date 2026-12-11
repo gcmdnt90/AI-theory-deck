@@ -1,0 +1,101 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-04-context-memory.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">03</span>
+    <p class="kicker">Module 3 <span class="mod-clock" data-clock-for="m3"></span></p>
+    <h1>Where it gets what it does not know</h1>
+    <p class="lede">How the machine gets to know <em>a</em> business.</p>
+    <aside class="notes">
+      <p>The module with the most direct commercial value. The central distinction: context is what the model has in front of it right now, memory is what survives between one session and the next. Both sit "around".</p>
+    </aside>
+  </section>
+
+  <section data-min="2">
+    <h2>The context window</h2>
+    <p>Context is the model's desk: everything it can see while answering this one question.</p>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit">
+        <img src="assets/img/m04-context-ram.png" alt="RAM-like context window with colored token segments loaded into immediate memory slots">
+      </div>
+      <div class="vertical-captions">
+        <div class="mini-card"><strong>Rules</strong><span>The instructions sit at the front of the desk.</span><span class="fig">they stay only if they are written down: module 4</span></div>
+        <div class="mini-card"><strong>Conversation + documents</strong><span>They compete for the same finite space.</span><span class="fig">measured in tokens, the ones from earlier</span></div>
+        <div class="mini-card"><strong>Room to answer</strong><span>The reply needs space on the desk too.</span><span class="fig">full desk, shorter reply</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-violet);">
+      <p>Every question re-sends <strong>the whole</strong> conversation. When it no longer fits, the oldest part is summarised or cut &mdash; and it is worth paying attention to when that happens.</p>
+    </div>
+    <div class="takeaway">The desk is wiped after every question unless things are put back on it.</div>
+    <aside class="notes">
+      <p>The image of the wiped desk is the one to take away. On its own it explains why a new chat "forgets", why long threads get worse, and why the instruction file of module 4 matters.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-background-color="#f4f8fb">
+    <h2>The context problem</h2>
+    <div class="cols top">
+      <div class="col stack-sm">
+        <p>Declared windows went from <strong>~2,000 tokens</strong> (2020) to <strong>~1,000,000</strong> on some models: from a few pages to a few hundred.</p>
+        <p>But the declared window is not the usable one:</p>
+        <ul class="slide-list">
+          <li>what sits at the <strong>start</strong> and at the <strong>end</strong> is used better than what ends up buried in the middle;</li>
+          <li>at 32,000 tokens <strong>11 models out of 13</strong> fall below half the score they reach on short texts.</li>
+        <li>and when the window fills up, the oldest part is <strong>summarised or cut</strong> - automatically, lossily, and with no warning.</li>
+        </ul>
+        <p class="ask">&rarr; a few relevant documents beat &ldquo;paste everything in&rdquo;</p>
+        <div class="takeaway">What goes in, and in what order, still matters.</div>
+      </div>
+      <div class="col visual-frame media-fit">
+        <img src="assets/img/middle_sag.png" alt="&ldquo;Lost in the middle&rdquo; curve: lower accuracy for information placed halfway through the context">
+      </div>
+    </div>
+    <p class="footnote">Chart: Liu et al., &ldquo;Lost in the Middle&rdquo; (TACL 2024), gpt-3.5-turbo over 20 retrieved documents. The 32,000-token figure: NoLiMa (ICML 2025).</p>
+    <aside class="notes">
+      <p>The "we'll just paste everything in" reflex is worth heading off before it forms.</p>
+      <p>The third bullet is the ready answer to the question that always comes: the three-hour conversation where the chatbot "forgets" the beginning. It is not a fault and it is not a privacy choice: past a certain number of tokens the old part is compacted or cut, and granularity is lost. Every model has this limit; the size changes, the mechanism does not. Never say the system "learns" or "remembers": it puts text back on the desk, and that is all.</p>
+      <p>The numbers, if asked: GPT-3 sat at ~2,000 tokens, frontier models declare up to ~1,000,000, which is roughly 700-750 thousand words (a token is about three quarters of a word: <em>not</em> a million and a half).</p>
+      <p>The two lines on the slide say two different things and should stay distinct. The first is position: the chart is from 2023 on gpt-3.5-turbo, so it is not the last word. The second is recent and harder: in the NoLiMa benchmark (ICML 2025), at 32,000 tokens 11 models out of 13 drop below half their short-text score, and GPT-4o goes from 99.3% to 69.7%. It is the ready answer to "but the windows are enormous now": enormous yes, usable in full no.</p>
+      <p>The closing arrow is the bridge to retrieval: if a few relevant documents beat the pile, something has to choose them.</p>
+      <p><strong>Sources.</strong> Liu et al. (2023/24), <em>Lost in the Middle</em>, TACL; Modarressi et al. (2025), <em>NoLiMa</em>, ICML.</p>
+    </aside>
+  </section>
+
+  <section data-min="2">
+    <h2>Retrieval: find first, then write</h2>
+    <div class="cols fit-two">
+      <div class="col">
+        <div class="visual-frame media-fit">
+          <video src="assets/video/retrieval.mp4" autoplay loop muted playsinline data-autoplay></video>
+        </div>
+      </div>
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4>Once: it is indexed</h4>
+          <p>Documents are cut into pieces; each piece becomes a position on a map of meanings. They stay outside the model.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-green);">
+          <h4>Each question: it is searched</h4>
+          <p>The question becomes a position too. Only the nearest pieces come in: that is the anchoring, the <em>grounding</em>.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-red);">
+          <h4>When it fails</h4>
+          <p>If the question is worded far from the document's wording, the right pieces never come in. And an answer arrives anyway.</p>
+        </div>
+      </div>
+    </div>
+    <p class="chain">question &rarr; into numbers &rarr; search by meaning &rarr; most similar pieces &rarr; LLM &rarr; answer</p>
+    <div class="takeaway">The company's documents are not trained into the model: they are handed to it, one question at a time.</div>
+    <aside class="notes">
+      <p>The most useful diagram this audience will actually adopt. The video carries the point on its own: the wall of documents does not move, the empty slots stay empty, only a few pieces travel.</p>
+      <p>The first card is the step missing from every explanation heard elsewhere, and it is what takes apart the three commonest wrong ideas about "uploading the documents": it is not a Ctrl+F over the archive, it is not the model learning the document, it is not indexing by name and date. It is split, converted into numbers, and the index is saved: once, and outside the model. The map of meanings is the same one seen in module 1 at the "vectors" stop.</p>
+      <p>The second card is where the word gets named: anchoring the answer to a retrieved source is grounding, and it is the title of the demo that follows.</p>
+      <p>The third card is worth saying aloud, with the example: "how do I handle holidays?" finds nothing, "how do I request annual leave?" finds it at once. Same question, different words. Search works by closeness of meaning, not exact words; if the question lands far from how the document is written, the right passage does not come back &mdash; and nothing warns you. That is why the demo shows the retrieved passages instead of trusting the answer.</p>
+      <p>The two operational consequences to land: nothing is memorised, so updating a document changes the answers immediately with no retraining; and the model can only answer with what retrieval found, so the quality of retrieval <em>is</em> the quality of the answer.</p>
+      <p><strong>Sources.</strong> Lewis et al. (2020) RAG; Karpukhin et al. (2020) Dense Passage Retrieval; Mikolov et al. (2013).</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m3"></section>
+
+</section>

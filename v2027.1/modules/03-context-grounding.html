@@ -1,0 +1,168 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-04-context-memory.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">03</span>
+    <p class="kicker">Module 3 &middot; <span class="level-tag lv-meso">meso</span> <span class="mod-clock" data-clock-for="m3"></span></p>
+    <h1>What it receives</h1>
+    <p class="lede">How <em>a business</em> gets onto the model's desk.</p>
+    <aside class="notes">
+      <p>The module with the most direct commercial value. The central distinction: context is what the model has in front of it right now, memory is what survives between one session and the next. Both sit "around".</p>
+      <p><strong>First of the two meso modules.</strong> The axis: everything the model knows about the business reaches it as text in the context window, and in this module it is the <em>system</em> that puts it there, along a fixed path: the re-sent conversation, the standing rules, the project files, the retrieved pieces. In module 4 it is the <em>model</em> that decides what to fetch and what to do.</p>
+      <p>Arc: the window &rarr; how it degrades &rarr; where an instruction lives (persistence; compliance is module 4) &rarr; four moves on the context &rarr; retrieval, that is the &ldquo;select&rdquo; move made by a system &rarr; demo: the rule that survives, then the grounding ladder.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="3.1-cumulative-resend">
+    <h2>The context window</h2>
+    <p>Context is the model's desk: everything it can see while answering this one question.</p>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/m04-context-ram.png" alt="RAM-like context window with colored token segments loaded into immediate memory slots">
+      </div>
+      <div class="visual-frame instr cumulative-resend" data-variant="new" data-instrument="cumulative-resend" data-provenance="calc">
+        <div data-cr></div>
+      </div>
+      <div class="vertical-captions">
+        <div class="mini-card"><strong>Rules</strong><span>The instructions sit at the front of the desk.</span><span class="fig">they stay only if written outside the chat</span></div>
+        <div class="mini-card"><strong>Conversation + documents</strong><span>They compete for the same finite space.</span><span class="fig">measured in tokens, the ones from earlier</span></div>
+        <div class="mini-card"><strong>Room to answer</strong><span>The reply needs space on the desk too.</span><span class="fig">full desk, shorter reply</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-violet);">
+      <p>Every question re-sends <strong>the whole</strong> conversation. When it no longer fits, the oldest part is summarised or cut &mdash; and it is worth paying attention to <strong>when</strong> and <strong>how</strong> that happens.</p>
+    </div>
+    <div class="takeaway">The desk is wiped after every question unless things are put back on it.</div>
+    <aside class="notes">
+      <p>The image of the wiped desk is the one to take away. On its own it explains why a new chat "forgets", why long threads get worse, and why it matters where a rule is written.</p>
+      <p data-variant="new"><strong>Widget.</strong> Five beats: turns 1, 2, 3, 4, 10. Each bar is one request, split the way a context meter shows it: system prompt, tools, standing rules, earlier conversation, new message, reply. The first three parts come back identical on every request: they are the fixed price of every question. The red line is 4,096 tokens, gpt-3.5-turbo in 2023, where the window held question and reply together; it sits at that value of the axis, so when the chart grows it moves down with the bars but never moves relative to them. Turn 1 pastes the sector's house rules and some working documents, turn 4 one more file: the files are chosen per sector so that request 3 fits and request 4 does not. From there the hatched part is what gets cut: the oldest turns, that is, exactly the documents pasted at the start, while system prompt, tools and rules stay. System prompt and tools are text written for the widget; the rules are the sector's (m4-p2). Today's windows are far larger; the mechanism is the same, only the turn at which it happens changes.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-background-color="#f4f8fb" data-variant-slide="3.2-position-slider">
+    <h2>The context problem</h2>
+    <div class="cols top">
+      <div class="col stack-sm">
+        <p>Declared windows went from <strong>~2,000 tokens</strong> (2020) to <strong>~1,000,000</strong> on some models.</p>
+        <p>But the declared window is not the usable one:</p>
+        <ul class="slide-list">
+          <li>what sits at the <strong>start</strong> and at the <strong>end</strong> is used better than what ends up buried in the middle;</li>
+          <li>at 32,000 tokens <strong>11 models out of 13</strong> fall below half the score they reach on short texts.</li>
+        <li>and when the window fills up, the oldest part is <strong>summarised or cut</strong> - automatically, lossily, and with no warning.</li>
+        </ul>
+        <div class="takeaway">A few relevant documents beat &ldquo;paste everything in&rdquo;, and the &ldquo;age&rdquo; of the chat matters.</div>
+      </div>
+      <div class="col visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/middle_sag.png" alt="&ldquo;Lost in the middle&rdquo; curve: lower accuracy for information placed halfway through the context">
+      </div>
+      <div class="col visual-frame instr position-slider" data-variant="new" data-instrument="position-slider" data-provenance="pub">
+        <div data-ps></div>
+      </div>
+    </div>
+    <p class="footnote">Chart: Liu et al., &ldquo;Lost in the Middle&rdquo; (TACL 2024), gpt-3.5-turbo over 20 retrieved documents. The 32,000-token figure: NoLiMa (ICML 2025).</p>
+    <aside class="notes">
+      <p>The "we'll just paste everything in" reflex is worth heading off before it forms.</p>
+      <p>The third bullet is the ready answer to the question that always comes: the three-hour conversation where the chatbot "forgets" the beginning. It is not a fault and it is not a privacy choice: past a certain number of tokens the old part is compacted or cut, and granularity is lost. Every model has this limit; the size changes, the mechanism does not. Never say the system "learns" or "remembers": it puts text back on the desk, and that is all.</p>
+      <p>The numbers, if asked: GPT-3 sat at ~2,000 tokens, frontier models declare up to ~1,000,000, which is roughly 700-750 thousand words (a token is about three quarters of a word: <em>not</em> a million and a half).</p>
+      <p>The two lines on the slide say two different things and should stay distinct. The first is position: the chart is from 2023 on gpt-3.5-turbo, so it is not the last word. The second is recent and harder: in the NoLiMa benchmark (ICML 2025), at 32,000 tokens 11 models out of 13 drop below half their short-text score, and GPT-4o goes from 99.3% to 69.7%. It is the ready answer to "but the windows are enormous now": enormous yes, usable in full no.</p>
+      <p>The closing line has two halves. The first is the bridge to retrieval: if a few relevant documents beat the pile, something has to choose them. The second, the &ldquo;age&rdquo; of the chat, picks up the third bullet and adds one figure: Laban et al. (2025) compared the same requests given in one go or spread over several turns, over 200,000 simulated conversations on six tasks, and found an average drop of 39% in the multi-turn version &mdash; mostly from less reliable answers rather than lost ability: the model makes assumptions in early turns and then sticks to them. The practical consequence: when a long chat has taken a wrong turn, it is better to open a new one with a summary of what was decided. The same holds for rules: Li et al. (2024) measure drift from system instructions within eight turns. The &ldquo;Four moves on the context&rdquo; slide turns this into a habit.</p>
+      <p><strong>Sources.</strong> Liu et al. (2023/24), <em>Lost in the Middle</em>, TACL; Modarressi et al. (2025), <em>NoLiMa</em>, ICML; Laban et al. (2025), <em>LLMs Get Lost In Multi-Turn Conversation</em>, arXiv:2505.06120.</p>
+      <p data-variant="new"><strong>Widget.</strong> Three beats: first (75.8%), middle (53.8% &mdash; below the 56.1% of asking with no documents at all), last (63.2%). Only the five measured positions exist. The frame says gpt-3.5-turbo, 2023, 20 documents: it stays on screen.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" class="persist-slide">
+    <h2>Where an instruction lives</h2>
+    <p>A rule holds as long as the text containing it comes back onto the desk. That depends on <strong>where</strong> it is written and <strong>who</strong> writes it.</p>
+    <table class="persist-table">
+      <thead><tr><th>where</th><th>how long it lasts</th><th>who writes it</th><th>how it is lost</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prompt</strong></td><td>one request</td><td>the person using it</td><td>falls behind in the conversation</td></tr>
+        <tr><td><strong>Conversation</strong></td><td>while the chat is open</td><td>the person using it, and the model's replies</td><td>summarised or cut when the window is full</td></tr>
+        <tr class="is-fixed"><td><strong>Settings and project</strong><span class="fig">preferences &middot; project instructions</span></td><td>every request, within that scope</td><td>the person using it, outside the chat</td><td>not cut: re-sent every time</td></tr>
+        <tr class="is-m4"><td><strong>Memory</strong> <span class="mod-tag">mod. 4</span></td><td>from one chat to the next</td><td>the model, only with a tool and permission</td><td>the system decides whether to put it back on the desk</td></tr>
+        <tr class="is-m4"><td><strong>Shared files</strong> <span class="mod-tag">mod. 4</span><span class="fig">AGENTS.md &middot; CONTEXT.md</span></td><td>as long as the file exists</td><td>people; the agent, if permitted</td><td>enters only if the agent opens it</td></tr>
+      </tbody>
+    </table>
+    <div class="cols">
+      <div class="col signal-card" style="--card-accent:var(--ait-violet);">
+        <p><strong>Re-sent does not mean followed.</strong> A standing rule stays on the desk; whether it is followed is another question, and the answer lies outside the text: module 4.</p>
+      </div>
+      <div class="col signal-card" style="--card-accent:var(--ait-amber);">
+        <p>Without standing rules the prompt has to be written in full: <strong>context</strong>, <strong>objective</strong>, <strong>style/tone/audience</strong>, <strong>output format</strong>.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><strong>What it carries.</strong> Two operational facts. First: a rule given in chat is conversation like everything else, and when the window fills it is summarised or cut along with the rest; a rule written in the settings or in a project's instructions is re-sent with every request and is not compacted &mdash; it is the fixed band of the window chart, two slides back. Second: a rule given in chat does not become permanent by itself. Either a person writes it outside the chat, or the system has a memory tool and permission to use it; and even then it is the system that decides when to put it back on the desk. OpenAI puts it this way: &ldquo;ChatGPT decides which available information is relevant to a response&rdquo;.</p>
+      <p><strong>Persistence and compliance are two questions.</strong> The table answers the first: is the rule still on the desk? The violet card opens the second: even when present, a rule may not be followed &mdash; too many instructions at once, long conversations, conflicting rules, a request in the chat to ignore them. Here it is only named; the numbers and the incident are on the red card of &ldquo;System activation&rdquo;, in module 4, and in beat four of its demo. Keeping them apart avoids the loop &ldquo;write it in the settings, but the context loses it anyway&rdquo;: in the settings it is not lost, it can be ignored.</p>
+      <p><strong>The two grey rows</strong> are module 4: there the model decides whether to write to memory or open a file. They are read now because they complete the table, and explained later.</p>
+      <p>Product names, if asked, to be checked against the edition date: in ChatGPT &ldquo;Personalisation&rdquo; and the instructions of Projects and GPTs; in Claude &ldquo;Preferences&rdquo; and the Project instructions; in Gemini personal instructions and Gems; in Copilot personalisation and Notebooks. The mechanism is the same everywhere: a text field that is re-read.</p>
+      <p>The filenames in the last row are real files with names you type. <code>AGENTS.md</code> is an open convention, not a guaranteed mechanism: an instruction file in the folder that compatible agents read by themselves at start-up. Released in August 2025, adopted by more than 60,000 open-source projects and supported among others by Codex, Cursor, Gemini CLI, GitHub Copilot, Jules and VS Code; in December 2025 it moved to the Agentic AI Foundation (Linux Foundation), which also governs MCP. Some agents still have a proprietary name: <code>CLAUDE.md</code> for Claude Code (which also reads <code>AGENTS.md</code>), <code>GEMINI.md</code> by default for Gemini CLI, <code>.github/copilot-instructions.md</code> for Copilot. <code>CONTEXT.md</code> instead is any file in the folder, read only if the agent decides to open it. The difference shows in module 4, on the &ldquo;System activation&rdquo; slide: the folder is the place, but the model decides whether to open it.</p>
+      <p>The amber card: prompt engineering does not disappear, it changes place. It becomes the technique for working on a system with no standing rules. The four items are GovTech Singapore's CO-STAR, with style, tone and audience grouped; the initialism can be named, the content is that a complete request is written, not improvised.</p>
+      <p><strong>Position.</strong> From 2026-10-17 it replaces &ldquo;Two places to write the rules&rdquo; (the first slide of module 4 until 2026-10-03): the two places are the third and fifth rows. The narrative job is still to establish that a written artefact exists, outside the chat; in addition the second row anchors the <em>context</em> item and the violet card sets up the <em>rules</em> item.</p>
+      <p><strong>Sources.</strong> OpenAI, Memory FAQ (help.openai.com/en/articles/8590148); Anthropic, memory tool documentation (platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool): &ldquo;Claude requests file operations, and your application executes them&rdquo;.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-background-color="#f4f8fb" class="moves-slide">
+    <h2>Four moves on the context</h2>
+    <p>The space on the desk is finite and degrades: it is managed with four moves. The person using it makes them by hand; some systems make them automatically, and that is module 4.</p>
+    <div class="caption-row two">
+      <div class="mini-card"><strong>1. Write outside</strong><span>What must always hold goes into the settings or a file, not the chat.</span><span class="fig">automatically: memory</span></div>
+      <div class="mini-card"><strong>2. Select</strong><span>A few relevant documents, not the whole archive.</span><span class="fig">automatically: retrieval (next slide), skills, the files the agent opens</span></div>
+      <div class="mini-card"><strong>3. Compress</strong><span>Before starting again, a summary of what has been decided.</span><span class="fig">automatically: compaction, lossy and unannounced</span></div>
+      <div class="mini-card"><strong>4. Isolate</strong><span>One chat per topic. If a chat has gone down the wrong road, open a new one.</span><span class="fig">automatically: sub-agents, each with a clean desk</span></div>
+    </div>
+    <p class="footnote">The four moves (<em>write, select, compress, isolate</em>): LangChain, <em>Context Engineering</em> (2025). Compaction, notes outside the window, sub-agents: Anthropic, <em>Effective context engineering for AI agents</em> (2025).</p>
+    <aside class="notes">
+      <p>The slide that turns the numbers of the context problem into habits. Each move answers a figure already seen. <strong>Select</strong>: &ldquo;lost in the middle&rdquo; and NoLiMa, a few relevant documents beat the heap. <strong>Isolate</strong> and <strong>compress</strong>: the 39% drop in multi-turn conversations (Laban et al. 2025) and the drift from system instructions within eight turns (Li et al. 2024) &mdash; a long chat degrades both the documents and the rules. <strong>Write outside</strong>: the third row of &ldquo;Where an instruction lives&rdquo;.</p>
+      <p>The habit to send out of the room is the fourth, together with the third: when a conversation is long or has gone down the wrong road, ask for a summary of what has been decided, open a new chat and paste it in. Standing rules survive the switch; rules given in chat do not, which is why they get written outside.</p>
+      <p>Compressing by hand beats automatic compaction because you choose what to keep; the automatic kind summarises everything with the same weight, and does not warn.</p>
+      <p>The small line under each move is the bridge: in module 4 the system does the same four things by itself &mdash; it saves to memory with a tool, chooses which files to open or which skill to load, compacts, launches sub-agents with a separate context. The last one, for this room, is named and no more.</p>
+      <p><strong>Sources.</strong> LangChain blog, <em>Context Engineering</em>, 2 July 2025 (the four strategies; it picks up Karpathy's analogy between the context window and RAM); Anthropic Engineering, <em>Effective context engineering for AI agents</em>, 29 September 2025; Laban et al. (2025), arXiv:2505.06120; Li et al. (2024), arXiv:2402.10962.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="3.3-document-rail" data-requires="data:retrieval">
+    <h2>Retrieval: new information, outside the model</h2>
+    <div class="cols fit-two">
+      <div class="col" data-variant="old" data-mixed="hide">
+        <div class="visual-frame media-fit">
+          <video src="assets/video/m3-retrieval-en.mp4" autoplay loop muted playsinline data-autoplay></video>
+        </div>
+      </div>
+      <div class="col visual-frame instr document-rail" data-variant="new" data-instrument="document-rail" data-provenance="calc">
+        <div data-rail></div>
+      </div>
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4>Inside: what training left behind</h4>
+          <p>In the weights, frozen at a date. Uploading a file does not change it.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4>Outside: vectorised</h4>
+          <p>Files, documents, images &rarr; pieces &rarr; vectors: positions on a map of meanings, in an index outside the model. Done once.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-green);">
+          <h4>Each question: recalled</h4>
+          <p>The question becomes a vector too: the nearest pieces come up onto the desk. That is <em>grounding</em>.</p>
+        </div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-red);">
+      <p><strong>Similar words, different meaning:</strong> the wrong pieces come in, and the answer arrives anyway.</p>
+    </div>
+    <p class="footnote" data-variant="old" data-mixed="hide">Schematic animation: files, positions and distances are illustrative.</p>
+    <aside class="notes">
+      <p><strong>The thread.</strong> Module 2 showed where what the model knows comes from: the first step of training, and it is frozen there. This slide answers the question that follows: how new information gets in without retraining anything. It does not enter the weights; it is turned into vectors and kept outside, and with every question its nearest pieces are recalled. It is the previous slide's &ldquo;select&rdquo; move, made by a system.</p>
+      <p><strong>The video</strong> has four beats, one per card plus the red one. The model alone answers generically; the three files are split and each piece becomes a point on the map; the question becomes a point, the three nearest come up onto the desk beside the model and the answer carries its source; then a question that shares a word (&ldquo;fields&rdquo;) but is about something else lands near the same pieces, and the answer arrives anyway, with a source that has nothing to do with it. It is a schematic animation: the distances are not measured. The real numbers are in the demo, rung 3.</p>
+      <p>The violet card is the step missing from almost every explanation heard elsewhere, and it is what takes apart the three commonest wrong ideas about &ldquo;uploading the documents&rdquo;: it is not a Ctrl+F over the archive, it is not the model learning the document, it is not indexing by name and date. It is split, converted into numbers, and the index is saved: once, and outside the model. The map of meanings is the same one seen in module 1 at the &ldquo;vectors&rdquo; stop. Images get in either through an embedding model that puts text and images in the same space (CLIP, Radford et al. 2021) or after being transcribed into text; either way they become vectors.</p>
+      <p>The red card is worth saying aloud, in both directions. Similar words, different meaning: the video's hiring-form question, or demo beat B4 &mdash; retrieval brings the nearest pieces even when the topic is not in the documents. Same meaning, different words: &ldquo;how do I handle holidays?&rdquo; against &ldquo;how do I request annual leave?&rdquo;, if the document only uses the second form. Search works by closeness of meaning, not exact words, and in neither case does anything warn you. That is why the demo shows the retrieved passages instead of trusting the answer.</p>
+      <p>The two operational consequences to land: nothing is memorised in the model, so updating a document changes the answers immediately with no retraining; and the model can only answer with what retrieval found, so the quality of retrieval <em>is</em> the quality of the answer.</p>
+      <p><strong>Sources.</strong> Lewis et al. (2020) RAG; Karpukhin et al. (2020) Dense Passage Retrieval; Mikolov et al. (2013); Radford et al. (2021) CLIP.</p>
+      <p data-variant="new"><strong>Widget.</strong> Two buttons: the ladder question lights its three nearest pieces with their exact cosine scores; then the question with the wrong words pulls three pieces anyway, with scores that look respectable. No map: nothing here is a projection.</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m3"></section>
+
+</section>

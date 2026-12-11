@@ -1,0 +1,168 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-04-context-memory.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">03</span>
+    <p class="kicker">Modulo 3 &middot; <span class="level-tag lv-meso">meso</span> <span class="mod-clock" data-clock-for="m3"></span></p>
+    <h1>Ci&ograve; che riceve</h1>
+    <p class="lede">Come <em>un'azienda</em> arriva sulla scrivania del modello.</p>
+    <aside class="notes">
+      <p>Il modulo con il valore commerciale più diretto. La distinzione centrale: il contesto è ciò che il modello ha davanti adesso, la memoria è ciò che sopravvive fra una sessione e l'altra. Entrambe stanno «intorno».</p>
+      <p><strong>Primo dei due moduli meso.</strong> L'asse: tutto ci&ograve; che il modello sa dell'azienda gli arriva come testo nella finestra di contesto, e in questo modulo &egrave; il <em>sistema</em> a mettercelo, lungo un percorso fisso: la conversazione rispedita, le regole permanenti, i file del progetto, i pezzi recuperati. Nel modulo 4 &egrave; il <em>modello</em> a decidere che cosa andare a prendere e che cosa fare.</p>
+      <p>Arco: la finestra &rarr; come si degrada &rarr; dove vive un'istruzione (persistenza; il rispetto &egrave; il modulo 4) &rarr; quattro mosse sul contesto &rarr; il recupero, cio&egrave; la mossa &laquo;scegliere&raquo; fatta da un sistema &rarr; demo: la regola che sopravvive, poi la scala del grounding.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="3.1-cumulative-resend">
+    <h2>La finestra di contesto</h2>
+    <p>Il contesto &egrave; la scrivania del modello: tutto ci&ograve; che vede mentre risponde a questa domanda.</p>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/m04-context-ram.png" alt="Finestra di contesto simile a una RAM con segmenti di token caricati negli slot di memoria immediata">
+      </div>
+      <div class="visual-frame instr cumulative-resend" data-variant="new" data-instrument="cumulative-resend" data-provenance="calc">
+        <div data-cr></div>
+      </div>
+      <div class="vertical-captions">
+        <div class="mini-card"><strong>Regole</strong><span>Le istruzioni stanno davanti sulla scrivania.</span><span class="fig">ci restano solo se sono scritte fuori dalla chat</span></div>
+        <div class="mini-card"><strong>Conversazione + documenti</strong><span>Si contendono lo stesso spazio finito.</span><span class="fig">si misura in token, quelli esposti precedentemente</span></div>
+        <div class="mini-card"><strong>Spazio per rispondere</strong><span>Anche la risposta ha bisogno di posto sulla scrivania.</span><span class="fig">scrivania piena, risposta pi&ugrave; corta</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-violet);">
+      <p>Ogni domanda rispedisce <strong>tutta</strong> la conversazione. Quando non ci sta pi&ugrave;, la parte pi&ugrave; vecchia viene riassunta o tagliata &mdash; e bisogna prestare attenzione a <strong>quando</strong> e <strong>come</strong> accade.</p>
+    </div>
+    <div class="takeaway">La scrivania viene svuotata dopo ogni domanda, se non ci vengono rimesse le cose.</div>
+    <aside class="notes">
+      <p>L'immagine della scrivania svuotata è quella da portarsi via. Spiega da sola perché una chat nuova «dimentica», perché i thread lunghi peggiorano, e perché conta dove si scrive una regola.</p>
+      <p data-variant="new"><strong>Widget.</strong> Cinque battute: turni 1, 2, 3, 4, 10. Ogni barra &egrave; una richiesta, divisa come la mostra un misuratore di contesto: prompt di sistema, strumenti, regole permanenti, conversazione precedente, messaggio nuovo, risposta. Le prime tre parti tornano identiche a ogni richiesta: &egrave; il prezzo fisso di ogni domanda. La linea rossa &egrave; 4.096 token, gpt-3.5-turbo nel 2023, dove la finestra conteneva domanda e risposta insieme; sta a quel valore dell'asse, quindi quando il grafico si ingrandisce scende con le barre ma non si sposta rispetto a loro. Il turno 1 incolla le regole della casa e alcuni documenti di lavoro del settore, il turno 4 un altro file: i file sono scelti per settore in modo che la richiesta 3 ci stia e la 4 no. Da l&igrave; la parte tratteggiata &egrave; ci&ograve; che viene tagliato: i turni pi&ugrave; vecchi, cio&egrave; proprio i documenti incollati all'inizio, mentre prompt di sistema, strumenti e regole restano. Prompt di sistema e strumenti sono testo scritto per il widget; le regole sono quelle del settore (m4-p2). Le finestre di oggi sono molto pi&ugrave; grandi; il meccanismo &egrave; lo stesso, cambia il turno in cui accade.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-background-color="#f4f8fb" data-variant-slide="3.2-position-slider">
+    <h2>Il problema del contesto</h2>
+    <div class="cols top">
+      <div class="col stack-sm">
+        <p>Le finestre dichiarate sono passate da <strong>~2.000 token</strong> (2020) a <strong>~1.000.000</strong> su alcuni modelli.</p>
+        <p>Ma la finestra dichiarata non &egrave; quella utile:</p>
+        <ul class="slide-list">
+          <li>ci&ograve; che sta all'<strong>inizio</strong> e alla <strong>fine</strong> viene usato meglio di ci&ograve; che finisce sepolto in mezzo;</li>
+          <li>a 32.000 token <strong>11 modelli su 13</strong> scendono sotto met&agrave; del punteggio che ottengono sui testi brevi.</li>
+        <li>e quando la finestra si riempie, la parte pi&ugrave; vecchia viene <strong>riassunta o tagliata</strong>: in automatico, con perdita, e senza avviso.</li>
+        </ul>
+        <div class="takeaway">Pochi documenti pertinenti battono &laquo;incollo tutto&raquo; e &laquo;l'et&agrave;&raquo; della chat conta.</div>
+      </div>
+      <div class="col visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/middle_sag.png" alt="Curva &laquo;perso nel mezzo&raquo;: accuratezza pi&ugrave; bassa per le informazioni collocate a met&agrave; del contesto">
+      </div>
+      <div class="col visual-frame instr position-slider" data-variant="new" data-instrument="position-slider" data-provenance="pub">
+        <div data-ps></div>
+      </div>
+    </div>
+    <p class="footnote">Grafico: Liu et al., &laquo;Lost in the Middle&raquo; (TACL 2024), gpt-3.5-turbo su 20 documenti recuperati. Il dato sui 32.000 token: NoLiMa (ICML 2025).</p>
+    <aside class="notes">
+      <p>Il riflesso «tanto ci incollo dentro tutto» va anticipato prima che si formi.</p>
+      <p>Il terzo punto è la risposta pronta alla domanda che arriva sempre: la conversazione di tre ore in cui il chatbot «dimentica» l'inizio. Non è un guasto e non è una scelta di privacy: oltre un certo numero di token la parte vecchia viene compattata o tagliata, e si perde granularità. Tutti i modelli hanno questo limite; cambia la dimensione, non il meccanismo. Da non dire mai: che il sistema «impara» o «si ricorda». Rimette del testo sulla scrivania, e basta.</p>
+      <p>I numeri, se li chiedono: GPT-3 stava a ~2.000 token, i modelli di frontiera dichiarano fino a ~1.000.000, che sono circa 700-750 mila parole (un token vale circa tre quarti di parola: <em>non</em> un milione e mezzo).</p>
+      <p>Le due righe della slide dicono due cose diverse e vanno tenute distinte. La prima è la posizione: il grafico è del 2023 su gpt-3.5-turbo, quindi non è l'ultima parola. La seconda è recente e più dura: nel benchmark NoLiMa (ICML 2025), a 32.000 token 11 modelli su 13 scendono sotto la metà del loro punteggio sui testi brevi, e GPT-4o passa da 99,3% a 69,7%. È la risposta pronta all'obiezione «ma ormai le finestre sono enormi»: enormi sì, utili per intero no.</p>
+      <p>La riga finale ha due met&agrave;. La prima &egrave; il ponte verso il recupero: se pochi documenti pertinenti battono l'ammasso, serve qualcosa che li scelga. La seconda, &laquo;l'et&agrave;&raquo; della chat, raccoglie il terzo punto e un dato in pi&ugrave;: Laban et al. (2025) hanno confrontato le stesse richieste date in un colpo solo o distribuite su pi&ugrave; turni, oltre 200.000 conversazioni simulate su sei compiti, e trovano un calo medio del 39% nella versione a pi&ugrave; turni &mdash; dovuto soprattutto a risposte meno affidabili, non a capacit&agrave; perse: il modello fa supposizioni nei primi turni e poi ci resta attaccato. La conseguenza pratica: quando una chat lunga ha preso una strada sbagliata, conviene aprirne una nuova con un riassunto delle cose decise. Vale anche per le regole: Li et al. (2024) misurano una deriva dalle istruzioni di sistema entro otto turni. La slide &laquo;Quattro mosse sul contesto&raquo; ne fa un'abitudine.</p>
+      <p><strong>Fonti.</strong> Liu et al. (2023/24), <em>Lost in the Middle</em>, TACL; Modarressi et al. (2025), <em>NoLiMa</em>, ICML; Laban et al. (2025), <em>LLMs Get Lost In Multi-Turn Conversation</em>, arXiv:2505.06120.</p>
+      <p data-variant="new"><strong>Widget.</strong> Tre battute: in testa (75,8%), a met&agrave; (53,8% &mdash; sotto il 56,1% di chi chiede senza alcun documento), in coda (63,2%). Esistono solo le cinque posizioni misurate. La cornice dice gpt-3.5-turbo, 2023, 20 documenti: resta a schermo.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" class="persist-slide">
+    <h2>Dove vive un'istruzione</h2>
+    <p>Una regola vale finch&eacute; il testo che la contiene torna sulla scrivania. Dipende da <strong>dove</strong> &egrave; scritta e da <strong>chi</strong> la scrive.</p>
+    <table class="persist-table">
+      <thead><tr><th>dove</th><th>quanto dura</th><th>chi la scrive</th><th>come si perde</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Prompt</strong></td><td>una richiesta</td><td>chi lo usa</td><td>resta indietro nella conversazione</td></tr>
+        <tr><td><strong>Conversazione</strong></td><td>finch&eacute; la chat &egrave; aperta</td><td>chi lo usa, e le risposte del modello</td><td>riassunta o tagliata quando la finestra &egrave; piena</td></tr>
+        <tr class="is-fixed"><td><strong>Impostazioni e progetto</strong><span class="fig">preferenze &middot; istruzioni di progetto</span></td><td>ogni richiesta, in quel perimetro</td><td>chi lo usa, fuori dalla chat</td><td>non viene tagliata: &egrave; rispedita ogni volta</td></tr>
+        <tr class="is-m4"><td><strong>Memoria</strong> <span class="mod-tag">mod. 4</span></td><td>da una chat all'altra</td><td>il modello, solo con uno strumento e il permesso</td><td>il sistema decide se rimetterla sulla scrivania</td></tr>
+        <tr class="is-m4"><td><strong>File condivisi</strong> <span class="mod-tag">mod. 4</span><span class="fig">AGENTS.md &middot; CONTEXT.md</span></td><td>finch&eacute; il file esiste</td><td>le persone; l'agente, se ha il permesso</td><td>entra solo se l'agente lo apre</td></tr>
+      </tbody>
+    </table>
+    <div class="cols">
+      <div class="col signal-card" style="--card-accent:var(--ait-violet);">
+        <p><strong>Rispedita non vuol dire rispettata.</strong> Una regola permanente resta sulla scrivania; se viene seguita &egrave; un'altra domanda, e la risposta sta fuori dal testo: modulo 4.</p>
+      </div>
+      <div class="col signal-card" style="--card-accent:var(--ait-amber);">
+        <p>Senza regole permanenti il prompt va scritto completo: <strong>contesto</strong>, <strong>obiettivo</strong>, <strong>stile/tono/destinatari</strong>, <strong>formato dell'output</strong>.</p>
+      </div>
+    </div>
+    <aside class="notes">
+      <p><strong>Che cosa porta.</strong> Due fatti operativi. Il primo: una regola detta in chat &egrave; conversazione come il resto, e quando la finestra si riempie viene riassunta o tagliata con tutto il resto; una regola scritta nelle impostazioni o nelle istruzioni di un progetto viene rispedita a ogni richiesta e non viene compattata &mdash; &egrave; la fascia fissa del grafico della finestra, due slide prima. Il secondo: una regola detta in chat non diventa permanente da sola. O la scrive una persona fuori dalla chat, o il sistema ha uno strumento di memoria e il permesso di usarlo; e anche allora &egrave; il sistema a decidere quando rimetterla sulla scrivania. OpenAI lo scrive cos&igrave;: &laquo;ChatGPT decides which available information is relevant to a response&raquo;.</p>
+      <p><strong>Persistenza e rispetto sono due domande.</strong> La tabella risponde alla prima: la regola &egrave; ancora sulla scrivania? La card viola apre la seconda: anche presente, una regola pu&ograve; non essere seguita &mdash; troppe istruzioni insieme, conversazioni lunghe, regole in conflitto, una richiesta in chat di ignorarle. Qui si nomina e basta; i numeri e il caso stanno sulla card rossa di &laquo;Attivazione del sistema&raquo;, nel modulo 4, e nella quarta battuta della sua demo. Tenerle separate evita il giro a vuoto &laquo;scrivila nelle impostazioni, ma tanto il contesto la perde&raquo;: nelle impostazioni non si perde, pu&ograve; essere ignorata.</p>
+      <p><strong>Le due righe in grigio</strong> sono il modulo 4: l&igrave; &egrave; il modello a decidere se scrivere in memoria o se aprire un file. Si leggono adesso perch&eacute; completano la tabella, si spiegano dopo.</p>
+      <p>Nomi dei prodotti, se li chiedono, da controllare alla data di edizione: in ChatGPT &laquo;Personalizzazione&raquo; e le istruzioni dei Progetti e dei GPT; in Claude le &laquo;Preferenze&raquo; e le istruzioni del Progetto; in Gemini le istruzioni personali e le Gem; in Copilot la personalizzazione e i Notebook. Il meccanismo &egrave; lo stesso ovunque: un campo di testo che viene riletto.</p>
+      <p>I nomi di file nell'ultima riga sono veri file con un nome che si scrive. <code>AGENTS.md</code> &egrave; una convenzione aperta, non un meccanismo garantito: un file d'istruzioni nella cartella che gli agenti compatibili leggono da soli all'avvio. Pubblicato ad agosto 2025, adottato da oltre 60.000 progetti open source e supportato fra gli altri da Codex, Cursor, Gemini CLI, GitHub Copilot, Jules e VS Code; a dicembre 2025 &egrave; passato alla Agentic AI Foundation (Linux Foundation), la stessa che governa MCP. Alcuni agenti hanno ancora un nome proprietario: <code>CLAUDE.md</code> per Claude Code (che legge anche <code>AGENTS.md</code>), <code>GEMINI.md</code> di default per Gemini CLI, <code>.github/copilot-instructions.md</code> per Copilot. <code>CONTEXT.md</code> invece &egrave; un file qualsiasi della cartella, letto solo se l'agente decide di aprirlo. La differenza si vede nel modulo 4, nella slide &laquo;Attivazione del sistema&raquo;: la cartella &egrave; il posto, ma &egrave; il modello a decidere se aprirla.</p>
+      <p>La card ambra: il prompt engineering non sparisce, cambia posto. Diventa la tecnica di chi lavora su un sistema senza regole permanenti. Le quattro voci sono CO-STAR di GovTech Singapore, con stile, tono e destinatari raggruppati; la sigla si pu&ograve; nominare, il contenuto &egrave; che una richiesta completa si scrive, non si improvvisa.</p>
+      <p><strong>Posizione.</strong> Dal 2026-10-17 sostituisce &laquo;Due posti dove scrivere le regole&raquo; (prima slide del modulo 4 fino al 2026-10-03): i due posti sono la terza e la quinta riga. Il compito narrativo resta stabilire che esiste un artefatto scritto, fuori dalla chat; in pi&ugrave; la seconda riga &egrave; l'ancora dell'item <em>context</em> e la card viola prepara l'item <em>rules</em>.</p>
+      <p><strong>Fonti.</strong> OpenAI, Memory FAQ (help.openai.com/en/articles/8590148); Anthropic, documentazione del memory tool (platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool): &laquo;Claude requests file operations, and your application executes them&raquo;.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-background-color="#f4f8fb" class="moves-slide">
+    <h2>Quattro mosse sul contesto</h2>
+    <p>Lo spazio sulla scrivania &egrave; finito e si degrada: si gestisce con quattro mosse. Chi lo usa le fa a mano; alcuni sistemi le fanno in automatico, ed &egrave; il modulo 4.</p>
+    <div class="caption-row two">
+      <div class="mini-card"><strong>1. Scrivere fuori</strong><span>Ci&ograve; che deve valere sempre va nelle impostazioni o in un file, non in chat.</span><span class="fig">in automatico: la memoria</span></div>
+      <div class="mini-card"><strong>2. Scegliere</strong><span>Pochi documenti pertinenti, non l'archivio intero.</span><span class="fig">in automatico: il recupero (slide dopo), le skill, i file che l'agente apre</span></div>
+      <div class="mini-card"><strong>3. Comprimere</strong><span>Prima di ripartire, un riassunto di ci&ograve; che &egrave; stato deciso.</span><span class="fig">in automatico: la compattazione, con perdita e senza avviso</span></div>
+      <div class="mini-card"><strong>4. Separare</strong><span>Una chat per argomento. Se una chat ha preso una strada sbagliata, se ne apre una nuova.</span><span class="fig">in automatico: sotto-agenti, ognuno con una scrivania pulita</span></div>
+    </div>
+    <p class="footnote">Le quattro mosse (<em>write, select, compress, isolate</em>): LangChain, <em>Context Engineering</em> (2025). Compattazione, note fuori dalla finestra, sotto-agenti: Anthropic, <em>Effective context engineering for AI agents</em> (2025).</p>
+    <aside class="notes">
+      <p>La slide che trasforma in abitudini i numeri del problema del contesto. Ogni mossa risponde a un dato gi&agrave; visto. <strong>Scegliere</strong>: &laquo;perso nel mezzo&raquo; e NoLiMa, pochi documenti pertinenti battono l'ammasso. <strong>Separare</strong> e <strong>comprimere</strong>: il calo del 39% nelle conversazioni a pi&ugrave; turni (Laban et al. 2025) e la deriva dalle istruzioni di sistema entro otto turni (Li et al. 2024) &mdash; una chat lunga peggiora sia i documenti sia le regole. <strong>Scrivere fuori</strong>: la terza riga di &laquo;Dove vive un'istruzione&raquo;.</p>
+      <p>L'abitudine da far uscire dalla sala &egrave; la quarta, insieme alla terza: quando una conversazione &egrave; lunga o ha preso una strada sbagliata, si chiede un riassunto di ci&ograve; che &egrave; stato deciso, si apre una chat nuova e lo si incolla. Le regole permanenti sopravvivono al cambio; quelle dette in chat no, ed &egrave; il motivo per cui vanno scritte fuori.</p>
+      <p>Comprimere a mano batte la compattazione automatica perch&eacute; si sceglie che cosa tenere; quella automatica riassume tutto con lo stesso peso, e non avvisa.</p>
+      <p>La riga piccola sotto ogni mossa &egrave; il ponte: nel modulo 4 il sistema fa le stesse quattro cose da solo &mdash; salva in memoria con uno strumento, sceglie quali file aprire o quale skill caricare, compatta, lancia sotto-agenti con un contesto separato. L'ultimo, per questa sala, si nomina e basta.</p>
+      <p><strong>Fonti.</strong> LangChain blog, <em>Context Engineering</em>, 2 luglio 2025 (le quattro strategie; riprende l'analogia di Karpathy fra finestra di contesto e RAM); Anthropic Engineering, <em>Effective context engineering for AI agents</em>, 29 settembre 2025; Laban et al. (2025), arXiv:2505.06120; Li et al. (2024), arXiv:2402.10962.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="3.3-document-rail" data-requires="data:retrieval">
+    <h2>Recupero: informazioni nuove, fuori dal modello</h2>
+    <div class="cols fit-two">
+      <div class="col" data-variant="old" data-mixed="hide">
+        <div class="visual-frame media-fit">
+          <video src="assets/video/m3-retrieval-it.mp4" autoplay loop muted playsinline data-autoplay></video>
+        </div>
+      </div>
+      <div class="col visual-frame instr document-rail" data-variant="new" data-instrument="document-rail" data-provenance="calc">
+        <div data-rail></div>
+      </div>
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4>Dentro: ci&ograve; che resta dall'addestramento</h4>
+          <p>Nei pesi, fermo a una data. Caricare un file non lo cambia.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4>Fuori: si vettorializza</h4>
+          <p>File, documenti, immagini &rarr; pezzi &rarr; vettori: posizioni su una mappa di significati, in un indice fuori dal modello. Una volta sola.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-green);">
+          <h4>A ogni domanda: si richiama</h4>
+          <p>Anche la domanda diventa un vettore: i pezzi pi&ugrave; vicini salgono sulla scrivania. &Egrave; il <em>grounding</em>.</p>
+        </div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-red);">
+      <p><strong>Parole simili, significato diverso:</strong> arrivano i pezzi sbagliati, e la risposta arriva lo stesso.</p>
+    </div>
+    <p class="footnote" data-variant="old" data-mixed="hide">Animazione schematica: file, posizioni e distanze sono illustrativi.</p>
+    <aside class="notes">
+      <p><strong>Il filo.</strong> Il modulo 2 ha mostrato da dove viene ci&ograve; che il modello sa: dal primo passo dell'addestramento, ed &egrave; fermo l&igrave;. Questa slide risponde alla domanda che ne segue: come entra un'informazione nuova senza riaddestrare nulla. Non entra nei pesi; viene trasformata in vettori e tenuta fuori, e a ogni domanda se ne richiamano i pezzi pi&ugrave; vicini. &Egrave; la mossa &laquo;scegliere&raquo; della slide prima, fatta da un sistema.</p>
+      <p><strong>Il video</strong> ha quattro tempi, uno per card pi&ugrave; quello rosso. Il modello da solo risponde in modo generico; i tre file vengono spezzati e ogni pezzo diventa un punto sulla mappa; la domanda diventa un punto, i tre pi&ugrave; vicini salgono sulla scrivania accanto al modello e la risposta porta la fonte; poi una domanda che condivide una parola (&laquo;campi&raquo;) ma parla d'altro cade vicino agli stessi pezzi, e la risposta arriva lo stesso, con una fonte che non c'entra. &Egrave; animazione schematica: le distanze non sono misurate. I numeri veri stanno nella demo, gradino 3.</p>
+      <p>La card viola &egrave; il passaggio che manca in quasi tutte le spiegazioni sentite in giro, ed &egrave; quello che smonta le tre idee sbagliate pi&ugrave; comuni su &laquo;caricare i documenti&raquo;: non &egrave; un Ctrl+F sull'archivio, non &egrave; il modello che impara il documento, non &egrave; un'indicizzazione per nome e data. Si spezza, si converte in numeri, si salva l'indice: una volta sola, e fuori dal modello. La mappa dei significati &egrave; la stessa vista nel modulo 1 alla fermata &laquo;vettori&raquo;. Le immagini entrano o attraverso un modello di embedding che mette testo e immagini nello stesso spazio (CLIP, Radford et al. 2021) o dopo essere state trascritte in testo; in entrambi i casi diventano vettori.</p>
+      <p>La card rossa va detta ad alta voce, nei due versi. Parole simili, significato diverso: la domanda sul modulo di assunzione del video, o la battuta B4 della demo &mdash; il recupero porta i pezzi pi&ugrave; vicini anche quando l'argomento non &egrave; nei documenti. Stesso significato, parole diverse: &laquo;come gestisco le ferie?&raquo; contro &laquo;come richiedo i congedi annuali?&raquo;, se il documento usa solo la seconda forma. La ricerca funziona per vicinanza di significato, non per parole esatte, e in nessuno dei due casi qualcuno avvisa. &Egrave; il motivo per cui nella demo si fanno vedere i passaggi recuperati invece di fidarsi della risposta.</p>
+      <p>Le due conseguenze operative da far atterrare: niente viene memorizzato nel modello, quindi si aggiorna un documento e le risposte cambiano subito, senza riaddestrare nulla; e il modello pu&ograve; rispondere solo con ci&ograve; che il recupero ha trovato, quindi la qualit&agrave; del recupero <em>&egrave;</em> la qualit&agrave; della risposta.</p>
+      <p><strong>Fonti.</strong> Lewis et al. (2020) RAG; Karpukhin et al. (2020) Dense Passage Retrieval; Mikolov et al. (2013); Radford et al. (2021) CLIP.</p>
+      <p data-variant="new"><strong>Widget.</strong> Due pulsanti: la domanda della scala accende i tre pezzi pi&ugrave; vicini con il loro coseno esatto; poi la domanda con le parole sbagliate recupera comunque tre pezzi, con punteggi dall'aria rispettabile. Nessuna mappa: qui niente &egrave; una proiezione.</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m3"></section>
+
+</section>

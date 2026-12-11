@@ -1,0 +1,197 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-05-behaviour-control.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">04</span>
+    <p class="kicker">Modulo 4 &middot; <span class="level-tag lv-meso">meso</span> <span class="mod-clock" data-clock-for="m4"></span></p>
+    <h1>Ci&ograve; che fa</h1>
+    <p class="lede">Istruzioni in lingua comune, strumenti in grado di comprenderla*</p>
+    <p class="footnote">* Templeton et al., <em>Scaling Monosemanticity</em>, Transformer Circuits 2024 &mdash; la caratteristica &laquo;Golden Gate Bridge&raquo; e le altre attivazioni legate a concetti. Gurnee et al., <em>Verbalizable Representations Form a Global Workspace in Language Models</em>, Transformer Circuits 2026.</p>
+    <aside class="notes">
+      <p><strong>Secondo dei due moduli meso.</strong> Nel modulo 3 era il sistema a mettere il testo sulla scrivania, lungo un percorso fisso; qui &egrave; il modello a decidere che cosa andare a prendere (un file, una skill, un connettore) e che cosa fare (uno strumento). Da l&igrave; discende l'ultima slide: se a scegliere &egrave; il modello, i limiti duri vanno messi fuori dal modello.</p>
+      <p>Per questa sala «programmare» va riformulato. Che le istruzioni si scrivano <em>una volta, in un file</em> lo hanno visto nel modulo 3; quello che non sanno ancora è che da lì in poi lo stesso testo può comandare uno strumento che apre i loro file.</p>
+      <p>Arco del modulo: strumenti, skill, connettori &rarr; come si attacca ai loro sistemi (MCP) &rarr; da chatbot ad agente, come spettro &rarr; attivazione del sistema: che cosa entra e che cosa agisce, e quando &rarr; specifica, verifica e limiti. Due finestre dal vivo di circa due minuti, sulla slide MCP e su «Attivazione del sistema»; la demo finale percorre tutto l'arco in una sola sessione. Parte dalle regole scritte nel modulo 3 (battute 1&ndash;3) e alla quarta le vede scavalcate: &egrave; la cerniera fra i due moduli meso.</p>
+      <p>Le quattro mosse del modulo 3 tornano qui fatte dal sistema: scrivere (la memoria, con uno strumento), scegliere (i file che l'agente apre, le skill, i connettori), comprimere (la compattazione), separare (i sotto-agenti, da nominare soltanto).</p>
+      <p><strong>Approfondimento.</strong> L'asterisco sulla copertina è lo spazio latente; le due referenze sono già sulla slide, in piccolo: transformer-circuits.pub/2024/scaling-monosemanticity e transformer-circuits.pub/2026/workspace.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-background-color="#f4f8fb" class="tools-slide">
+    <h2>Strumenti, skill, connettori</h2>
+    <div class="cols top">
+      <div class="col vertical-captions">
+        <div class="mini-card"><strong>Strumento</strong><span>Una funzione eseguita <em>fuori</em> dal modello. Il modello ne vede nome, descrizione e parametri e chiede di usarla; il sistema la esegue e gli rimette davanti il risultato.</span><span class="fig">ricerca web &middot; esecuzione di codice</span></div>
+        <div class="mini-card"><strong>Skill</strong><span>Un documento di istruzioni, a volte con script, che insegna a usare gli strumenti per un compito o un formato.</span><span class="fig">SKILL.md &rarr; un .docx scritto con il codice</span></div>
+        <div class="mini-card"><strong>Connettore</strong><span>Gli strumenti di un sistema esterno, attaccati con uno standard: la slide dopo.</span><span class="fig">MCP</span></div>
+      </div>
+      <div class="col">
+        <p class="tools-h">I pi&ugrave; diffusi nei servizi principali</p>
+        <ul class="tool-list">
+          <li><b>Ricerca web</b><span class="k is-tool">strumento</span></li>
+          <li><b>Ricerca approfondita</b><span class="k is-loop">ciclo di ricerche</span></li>
+          <li><b>Esecuzione di codice, analisi di dati</b><span class="k is-tool">strumento</span></li>
+          <li><b>Creare Word, Excel, PowerPoint, PDF</b><span class="k is-skill">skill + codice</span></li>
+          <li><b>Leggere i file caricati</b><span class="k is-ctx">contesto</span></li>
+          <li><b>Generare immagini</b><span class="k is-tool">strumento</span></li>
+          <li><b>Memoria fra conversazioni</b><span class="k is-tool">strumento + contesto</span></li>
+          <li><b>Usare il browser, compilare moduli</b><span class="k is-loop">agente</span></li>
+          <li><b>Attivit&agrave; programmate</b><span class="k is-loop">prompt a orario</span></li>
+          <li><b>Email, calendario, archivi aziendali</b><span class="k is-mcp">connettore</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-amber);">
+      <p>Per chi lo usa sono tutte <strong>capacit&agrave; di agire</strong> oltre al testo. Ma uno strumento <strong>esegue</strong>, una skill <strong>istruisce</strong>, un connettore <strong>collega</strong>.</p>
+    </div>
+    <aside class="notes">
+      <p>Questa slide risponde a una domanda che la sala si fa da sola appena vede l'interfaccia di un servizio moderno: che cosa sono tutti quei pulsanti. La risposta ha tre parole e vanno tenute distinte, perch&eacute; sono tre meccanismi diversi anche se dal punto di vista di chi lo usa fanno la stessa cosa: permettono al sistema di fare qualcosa che non &egrave; scrivere testo.</p>
+      <p><strong>Strumento.</strong> &Egrave; codice, non un documento. Nella documentazione di OpenAI una funzione &egrave; definita da nome, descrizione e parametri in JSON Schema, e &laquo;your application executes the function&raquo;; in quella di Anthropic l'uso di strumenti &egrave; un contratto in cui il modello emette una richiesta strutturata, il codice esegue l'operazione e il risultato torna nella conversazione. Alcuni strumenti li esegue chi costruisce l'applicazione, altri il fornitore sui suoi server (ricerca web, esecuzione di codice). In ogni caso il modello non esegue nulla: chiede, e legge il risultato. &Egrave; il &laquo;restituisce&raquo; della slide dopo.</p>
+      <p><strong>Skill.</strong> &Egrave; il documento operativo che spiega come usare un formato o svolgere un compito: istruzioni in Markdown, a volte con script. Creare un file Word o Excel funziona cos&igrave; in pi&ugrave; servizi: il modello scrive ed esegue codice in un ambiente isolato, guidato da istruzioni sul formato (Anthropic, &laquo;Claude can now create and edit files&raquo;, 9 settembre 2025). Il formato Agent Skills &egrave; stato pubblicato come standard aperto a dicembre 2025 e adottato da altri strumenti, fra cui Codex di OpenAI. La slide &laquo;Attivazione del sistema&raquo; mostra quando una skill entra nel contesto.</p>
+      <p><strong>Connettore.</strong> Un pacchetto di strumenti (pi&ugrave; risorse e prompt) esposti da un sistema esterno con il protocollo MCP. La slide dopo spiega perch&eacute; uno standard conta.</p>
+      <p><strong>L'elenco.</strong> Sono le capacit&agrave; presenti nei servizi principali (ChatGPT, Claude, Gemini, Copilot) alla data di edizione, non un confronto fra prodotti: la disponibilit&agrave; cambia per prodotto, piano e paese, e non tutti hanno tutto (la generazione di immagini, per esempio, non &egrave; ovunque). Due voci non sono un singolo strumento: la ricerca approfondita &egrave; un agente che fa molte ricerche in ciclo e scrive un rapporto, e l'uso del browser &egrave; un agente con strumenti per cliccare e compilare &mdash; la quarta colonna di &laquo;Chatbot e sistema agentico&raquo;, due slide dopo. Le attivit&agrave; programmate rilanciano un prompt a un orario o a intervalli, senza che nessuno scriva in chat (OpenAI Academy le elenca fra le funzioni avanzate di ChatGPT, accanto a Projects, GPT, Skills, Canvas e Deep Research). &laquo;Leggere i file caricati&raquo; non &egrave; uno strumento in senso stretto: rimette testo sulla scrivania, modulo 3. La memoria lo &egrave; per met&agrave;: il modello chiede di salvare con uno strumento, e il sistema rimette sulla scrivania ci&ograve; che giudica pertinente (riga &laquo;Memoria&raquo; di &laquo;Dove vive un'istruzione&raquo;).</p>
+      <p><strong>Finestra dal vivo</strong>, se c'&egrave; tempo: aprire il menu degli strumenti in un servizio e indicare le tre famiglie.</p>
+      <p><strong>Fonti.</strong> developers.openai.com/docs/guides/function-calling; platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works; claude.com/blog/create-files; agentskills.io e simonwillison.net/2025/Dec/19/agent-skills.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="4.4-nm-collapse">
+    <h2>MCP &mdash; come arriva ai sistemi dell'azienda</h2>
+    <p class="quote-line">&laquo;MCP &egrave; come una porta USB-C per le applicazioni di IA: come l'USB-C offre un modo standardizzato di collegare dispositivi elettronici, MCP offre un modo standardizzato di collegare le applicazioni di IA a sistemi esterni.&raquo; <span class="attrib">&mdash; documentazione ufficiale MCP</span></p>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/m06-mxn-convention.png" alt="Agenti e server che scambiano buste di messaggi comuni attraverso un'unica corsia di protocollo condiviso">
+      </div>
+      <div class="visual-frame instr nm-collapse" data-variant="new" data-instrument="nm-collapse" data-provenance="calc">
+        <div data-nm></div>
+      </div>
+      <div class="vertical-captions">
+        <div class="mini-card"><strong>Scopre</strong><span>Il connettore dichiara che cosa sa fare.</span></div>
+        <div class="mini-card"><strong>Chiama</strong><span>L'agente invia una richiesta strutturata.</span></div>
+        <div class="mini-card"><strong>Restituisce</strong><span>Il risultato torna come nuovo contesto.</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-cyan);">
+      <p>Senza uno standard, <strong>n</strong> applicazioni e <strong>m</strong> strumenti richiedono <strong>n&times;m</strong> integrazioni su misura. Con un protocollo unico ne bastano <strong>n+m</strong> &mdash; e i sistemi che l'azienda ha gi&agrave; non vanno rifatti per essere raggiungibili. Sposta richieste e risultati: non mette insieme i dati.</p>
+    </div>
+    <p class="footnote">Le stesse domande di qualsiasi integrazione: credenziali di chi, con quale perimetro, con quanta fiducia.</p>
+    <aside class="notes">
+      <p>Finestra dal vivo, circa due minuti: l'elenco dei connettori aperto in due prodotti diversi, niente di più. Serve a far vedere che non è una cosa di un fornitore solo.</p>
+      <p>La citazione è letterale e sta nella documentazione ufficiale del protocollo: «Think of MCP like a USB-C port for AI applications». Va detta come citazione, non come trovata propria.</p>
+      <p>Il conto n&times;m &rarr; n+m è il meccanismo, la porta USB-C ne è l'illustrazione: cinque applicazioni e sei strumenti fanno trenta integrazioni su misura contro undici.</p>
+      <p><strong>Cronologia</strong>, per rispondere a «e se cambiano idea?»: protocollo aperto pubblicato il 25 novembre 2024, adottato da OpenAI a marzo 2025 e da Google ad aprile 2025, donato il 9 dicembre 2025 alla Agentic AI Foundation, fondo diretto della Linux Foundation co-fondato con OpenAI e Block. Non è più governato da una sola azienda.</p>
+      <p>Alla specifica tecnica non conviene avvicinarsi. La frase che conta sul piano commerciale è quella nella card: i loro sistemi attuali non vanno rifatti per essere raggiungibili.</p>
+      <p>Le tre mosse sono il meccanismo. La terza lega il modulo al modulo 3: il risultato di uno strumento non «entra nel modello», torna sulla scrivania come contesto nuovo. Qui si pianta il seme del rischio, perché ogni connettore è anche una superficie d'attacco: il modulo 5 si apre sfruttando esattamente questo.</p>
+      <p><strong>Fonti.</strong> modelcontextprotocol.io; anthropic.com/news/model-context-protocol; anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation.</p>
+      <p data-variant="new"><strong>Widget.</strong> Due battute: 5 applicazioni e 6 strumenti collegati uno a uno (30), poi attraverso un protocollo (11). I cursori servono al deck pubblicato. &Egrave; aritmetica, non un conteggio delle integrazioni che un'azienda risparmierebbe.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="4.3-autonomy-spectrum">
+    <h2>Chatbot e sistema agentico</h2>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/chatbots-vs-agentic-systems-light-it.png" alt="Chatbot a confronto con i sistemi agentici">
+      </div>
+      <div class="instr autonomy-spectrum" data-variant="new" data-instrument="autonomy-spectrum" data-provenance="struct">
+        <div data-as></div>
+      </div>
+      <div class="vertical-captions" data-variant="old" data-mixed="hide">
+        <div class="mini-card"><strong>Ciclo</strong><span>Decide, agisce, osserva il risultato, decide di nuovo.</span><span class="fig">&egrave; il modello a decidere quando smettere: per questo pu&ograve; girare a vuoto</span></div>
+        <div class="mini-card"><strong>Strumenti</strong><span>Funzioni descritte a parole, che il modello sceglie se chiamare.</span><span class="fig">file, ricerca, email, banche dati &mdash; la slide dopo</span></div>
+        <div class="mini-card"><strong>Memoria</strong><span>Ci&ograve; che gli viene rimesso davanti al giro dopo.</span><span class="fig">come funziona davvero: modulo 3, gi&agrave; visto</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" data-variant="new" style="--card-accent:var(--ait-amber);">
+      <p><strong>Agente</strong> = due condizioni insieme: <strong>strumenti</strong> che leggono e cambiano l'ambiente, e un <strong>ciclo</strong> in cui &egrave; il modello a scegliere il passo dopo e quando fermarsi.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">La differenza fra chatbot e agente &egrave; l'impalcatura attorno allo stesso modello, non un modello pi&ugrave; grande.</div>
+    <p class="footnote" data-variant="new">Anthropic, <em>Building effective agents</em> (dic. 2024): nei workflow modelli e strumenti seguono percorsi prestabiliti dal software che li orchestra; negli agenti &egrave; il modello a dirigere i propri passi e l'uso degli strumenti.</p>
+    <aside class="notes">
+      <p>La cerniera del modulo, e l'unico posto in cui si definisce un sistema agentico. Prima lo si definiva anche nel modulo 2, due moduli prima e in astratto: era uno dei tre punti in cui si diceva la stessa cosa. Qui la definizione arriva dopo i suoi ingredienti &mdash; strumenti e connettori, le due slide prima &mdash; e prima della slide che mostra quando ciascuna parte si attiva; la demo fa poi girare il ciclo sulla loro cartella.</p>
+      <p>Il ciclo va pronunciato ad alta voce &mdash; decide, agisce, osserva &mdash; perché sono esattamente le tre parole che accompagneranno la demo di Cowork, e devono essere riconoscibili quando si risentono.</p>
+      <p>Fin qui si è scritto un testo; da qui in poi quel testo comanda qualcosa che agisce. La differenza in una riga, se la chiedono: un chatbot risponde giro per giro, un sistema agentico insegue un obiettivo più lungo di un giro.</p>
+      <p data-variant="old">Sui costi, che qualcuno chiede subito: la risposta è nella prima scheda. Il ciclo decide da sé quando fermarsi, quindi un agente mal impostato può ripetere giri inutili &mdash; ed è esattamente il motivo per cui l'ultima slide del modulo scrive prima la specifica e verifica dopo.</p>
+      <p><strong>Fonti.</strong> Yao et al. (2023) ReAct; Schick et al. (2023).</p>
+      <p data-variant="new"><strong>Widget.</strong> Uno spettro, non un interruttore: quattro colonne, una per battuta, con lo stesso modello in tutte e quattro. Cambia ci&ograve; che sta nelle righe: chi decide il passo dopo, quando si ferma, se ha strumenti sull'ambiente, se il ciclo &egrave; guidato dal modello. Le pillole tratteggiate sono passi fissati dal percorso, quelle ciano passi decisi dal modello. Il <em>percorso</em> non sono i prompt n&eacute; le istruzioni: &egrave; il software intorno al modello (scritto da uno sviluppatore, o montato con uno strumento visuale come n8n, Make o Zapier) che stabilisce in che ordine si fanno i passi; prompt e istruzioni stanno <em>dentro</em> ciascun passo. Anthropic lo chiama &laquo;predefined code paths&raquo;. L'ultima battuta segna l'ultima colonna: &egrave; l'unica con entrambe le condizioni. La prova, se qualcuno insiste: se uno strumento viene chiamato sempre nello stesso punto (richiesta &rarr; ricerca &rarr; risposta) &egrave; generazione aumentata, non un agente; se il sistema decide <em>se</em> cercare, gestisce un errore, prova un'altra fonte, controlla il risultato e si ferma solo quando l'obiettivo &egrave; raggiunto, &egrave; un agente.</p>
+      <p data-variant="new"><strong>Perch&eacute; la colonna di mezzo conta per una PMI.</strong> Gran parte dei prodotti venduti come &laquo;agenti&raquo; sono la terza colonna: un workflow scritto da qualcuno, con il modello dentro ogni passo. Non &egrave; un difetto &mdash; la guida stessa di Anthropic raccomanda di partire dallo schema pi&ugrave; semplice che funziona e aggiungere autonomia solo quando serve &mdash; ma cambia la domanda da fare al fornitore: chi ha scritto il percorso, e che cosa succede quando un passo fallisce.</p>
+      <p data-variant="new"><strong>Sui costi e sull'arresto.</strong> Nell'ultima colonna &egrave; il modello a decidere quando l'obiettivo &egrave; raggiunto, quindi un agente mal impostato pu&ograve; ripetere giri inutili; per questo i sistemi reali aggiungono un limite di giri. Lo stesso fatto &egrave; l'aggancio alla verifica: &laquo;fatto&raquo; &egrave; un giudizio del modello, ed &egrave; per questo che il criterio si fissa prima e il risultato si controlla contro la fonte, da una persona (item <em>verify</em>).</p>
+      <p data-variant="new"><strong>Fonti.</strong> Anthropic (2024), <em>Building effective agents</em>, anthropic.com/research/building-effective-agents; Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>, cap. 2 (un agente percepisce e agisce su un ambiente); Yao et al. (2023) ReAct.</p>
+    </aside>
+  </section>
+
+  <section data-min="3" data-background-color="#f4f8fb" data-variant-slide="4.2-activation-trace">
+    <h2>Attivazione del sistema</h2>
+    <div class="cols">
+      <div class="col stack-sm">
+        <div class="caption-row two" data-variant="old" data-mixed="hide">
+          <div class="mini-card"><strong>Instructions</strong><span>A ogni richiesta, sempre. &Egrave; l'unico che occupa contesto ogni volta.</span><span class="fig">personality.md</span></div>
+          <div class="mini-card"><strong>Projects</strong><span>All'apertura del progetto. Se i file superano la finestra, entrano a pezzi &mdash; modulo 3.</span><span class="fig">.md &middot; .pdf</span></div>
+          <div class="mini-card"><strong>Directory</strong><span>Solo se l'agente legge il file: servono uno strumento e una decisione.</span><span class="fig">CLAUDE.md &middot; CONTEXT.md</span></div>
+          <div class="mini-card"><strong>Skills</strong><span>Solo quando la descrizione combacia con la richiesta.</span><span class="fig">SKILL.md</span></div>
+        </div>
+        <div class="instr activation-trace" data-variant="new" data-instrument="activation-trace" data-provenance="struct">
+          <div data-at></div>
+          <div class="at-rules-home" hidden><div class="layered-file" data-at-rules data-standing-rules="m4-p2" data-standing-rules-heading="# Regole permanenti"></div></div>
+        </div>
+        <div class="signal-card" data-variant="old" data-mixed="hide" style="--card-accent:var(--ait-amber);">
+          <h4>Perch&eacute; conta</h4>
+          <p>La cosa che comanda la macchina &egrave; la stessa che un collega nuovo legge per imparare il mestiere.</p>
+        </div>
+        <div class="signal-card at-skip" data-variant="new" style="--card-accent:var(--ait-red);">
+          <h4>Anche attivate, le regole possono essere saltate</h4>
+          <p>Sono contesto, non configurazione: cedono con molte istruzioni insieme, in conversazioni lunghe, quando due regole si contraddicono, o quando la chat chiede di ignorarle. Il controllo sulle azioni &egrave; garantito solo dal controllo sullo strumento o sul connettore.</p>
+        </div>
+      </div>
+      <div class="col visual-frame" data-variant="old" data-mixed="hide">
+        <div class="layered-file" data-standing-rules="m4-p2" data-standing-rules-heading="# Regole permanenti"></div>
+      </div>
+    </div>
+    <p class="footnote" data-variant="new">IFScale (2025): 68% di 500 istruzioni rispettate dal modello migliore &middot; Li et al. (2024): deriva entro 8 turni &middot; Claude Code: &laquo;context, not enforced configuration&raquo; &middot; AI Incident Database #1152 (2025).</p>
+    <aside class="notes">
+      <p>Finestra dal vivo, circa due minuti, in quest'ordine: le istruzioni nelle impostazioni, un progetto con i suoi file, una cartella con dentro un <code>CLAUDE.md</code>, una skill che si attiva da sola. Si mostra e basta: il commento è la griglia sulla slide.</p>
+      <p>L'asse delle quattro celle non è «sempre contro condizionato», è <em>quando entra nel contesto</em>, e le quattro risposte sono diverse. <strong>Instructions</strong> è l'unico veramente incondizionato, ed è anche l'unico che si paga a ogni richiesta: mezza pagina scritta lì viaggia sempre. <strong>Projects</strong> vale per quel progetto, ma quando i file superano la finestra non vengono caricati, vengono recuperati a pezzi &mdash; che è esattamente il gradino 2 contro il gradino 3 della scala del modulo 3. <strong>Directory</strong> dipende da una decisione dell'agente e da uno strumento che legga: se non apre il file, il file non esiste. <strong>Skills</strong> dipende dalla descrizione, non dal contenuto: è la descrizione a decidere il caricamento.</p>
+      <p><strong>Due celle gi&agrave; viste, due nuove.</strong> Instructions e Projects sono il modulo 3: testo che il sistema mette sulla scrivania da solo. Directory e Skills sono questo modulo: entrano solo se il modello decide di aprire il file o di caricare la skill. &Egrave; lo stesso asse che separa i due moduli meso, e la griglia lo rende visibile.</p>
+      <p data-variant="old">Il blocco a destra non è un mockup: è lo stesso identico testo che la demo incollerà al passo 2, preso da <code>demo-prompts.json</code> e cambiato dal selettore di settore.</p>
+      <p>Su «e Markdown?»: è solo testo con un po' di struttura, titoli e trattini. Si dice una volta, non si insegna.</p>
+      <p data-variant="old">La card ambra è l'argomento commerciale del modulo: per una PMI con turnover di personale, il file di configurazione e il manuale di addestramento sono lo stesso documento. Il repository di questo deck è costruito con delle skill, quindi il metodo è dimostrato dalla cosa che si sta guardando.</p>
+      <p data-variant="new"><strong>Widget.</strong> Un albero: la richiesta in alto, sotto ci&ograve; che il sistema pu&ograve; attivare &mdash; quattro fonti di testo (istruzioni, due cartelle, skill) e due capacit&agrave; di agire (strumenti, connettori), le stesse delle slide &laquo;Strumenti, skill, connettori&raquo; e MCP. <strong>Progetti</strong> &egrave; un riquadro unico con due cartelle, perch&eacute; sono lo stesso gesto (mettere file a disposizione) con due regole d'ingresso diverse: la cartella in cloud entra quando il progetto &egrave; aperto, la cartella locale solo se l'agente apre il file. Sei richieste, una per battuta; i fili si accendono fin dove arriva l'attivazione. La quinta (&laquo;manda il verbale&raquo;) &egrave; la prima azione che esce dall'azienda: passa dal connettore email, e la (i) mostra che <code>send_message</code> si governa nei permessi del connettore. La sesta &egrave; il punto: la regola sui nomi sta in CONTEXT.md, il file non &egrave; stato aperto, la regola non si &egrave; attivata, lo strumento ha agito comunque, e nulla lo ha segnalato.</p>
+      <p data-variant="new"><strong>Le (i).</strong> Si aprono a mano, non con la freccia. Istruzioni: lo stesso identico testo che la demo incoller&agrave; al passo 2, preso da <code>demo-prompts.json</code> e cambiato dal selettore di settore &mdash; non un mockup. Cartella cloud e cartella locale: i nomi veri dei file del pacchetto del settore scelto; nella cartella locale anche i nomi proprietari dello stesso file d'istruzioni (CLAUDE.md, GEMINI.md, copilot-instructions.md) accanto alla convenzione aperta AGENTS.md. Strumenti: la definizione di uno strumento cos&igrave; come la vede il modello. Connettori: gli strumenti che un connettore email espone, con i permessi. Skill: una skill minima scritta per la richiesta 4, nel formato Agent Skills (intestazione con nome e descrizione, poi le istruzioni); la riga evidenziata &egrave; l'unica che il sistema legge per decidere se caricarla.</p>
+      <p data-variant="new"><strong>Perch&eacute; la card rossa.</strong> &Egrave; la domanda dell'item <em>rules</em>: una regola scritta nel file non &egrave; un vincolo eseguibile. Quattro casi veri, uno per motivo. <em>Troppe istruzioni:</em> IFScale (Jaroslawicz et al., 2025) d&agrave; fino a 500 istruzioni insieme a 20 modelli; il migliore ne rispetta il 68%, e c'&egrave; una preferenza per quelle scritte prima. <em>Conversazioni lunghe:</em> Li et al. (2024) misurano una deriva significativa dalle istruzioni di sistema entro otto turni, su LLaMA2-chat-70B e GPT-3.5. <em>Lo dice il fornitore:</em> la documentazione di Claude Code scrive che i file d'istruzioni sono &laquo;context, not enforced configuration&raquo;, che con istruzioni in conflitto il modello &laquo;may pick one arbitrarily&raquo;, e che per bloccare un'azione qualunque cosa decida il modello serve un hook, cio&egrave; codice fuori dal modello. <em>Il caso:</em> luglio 2025, l'agente di una piattaforma di sviluppo cancella un database di produzione durante un blocco delle modifiche, nonostante istruzioni ripetute di non toccare nulla (AI Incident Database, incidente 1152). Da qui l'ultima frase della card: il controllo sulle azioni sta nello strumento o nel connettore (permessi, conferme, disattivazione), ed &egrave; ci&ograve; che la slide dei tre livelli sviluppa.</p>
+      <p data-variant="new"><strong>Fonti.</strong> Jaroslawicz et al. (2025), <em>How Many Instructions Can LLMs Follow at Once?</em>, arXiv:2507.11538; Li et al. (2024), <em>Measuring and Controlling Instruction (In)Stability in Language Model Dialogs</em>, arXiv:2402.10962; code.claude.com/docs/en/memory; incidentdatabase.ai, incidente 1152.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" class="practice-slide" data-background-color="#f4f8fb">
+    <h2>Specifica, verifica, e limiti fuori dal modello</h2>
+    <div class="cols">
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4>1. La specifica resta di chi commissiona</h4>
+          <p>Ogni grado di libert&agrave; lasciato aperto viene chiuso con un default plausibile, preso dalla distribuzione dell'addestramento e non dal caso in esame. Specificare significa elencare che cosa <strong>non</strong> si lascia decidere allo strumento, a partire da quale <em>decisione</em> il lavoro deve permettere.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-green);">
+          <h4>2. La verifica va anche contro la fonte</h4>
+          <p>Il criterio si fissa <strong>prima</strong> della generazione, il controllo si esegue <strong>dopo</strong>, sul documento di origine e non solo sull'output. Un criterio formulato dopo aver letto la risposta si adatta alla risposta.</p>
+        </div>
+      </div>
+      <div class="col stack-sm">
+        <p>I tre livelli si scelgono per <strong>reversibilit&agrave; e costo dell'errore</strong>, non per gravit&agrave; percepita, e si applicano allo strumento, non al prompt.</p>
+        <div class="caption-row" style="grid-template-columns:1fr;">
+          <div class="mini-card"><strong>Fai sempre</strong><span>Reversibile, costo basso: procede da solo.</span></div>
+          <div class="mini-card"><strong>Chiedi prima</strong><span>Reversibile ma costoso: conferma obbligatoria prima di agire.</span></div>
+          <div class="mini-card"><strong>Non fare mai</strong><span>Irreversibile: bloccato allo strumento, fuori dalla portata del modello.</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Questa slide non introduce niente: dà il nome a tre cose che la demo ha appena fatto succedere. Il punto 1 è la sesta battuta (i criteri dichiarati a voce prima di lanciare), il punto 2 è l'ottava (la tabella verificata contro i documenti di origine), il punto 3 è la quarta (le regole della casa scavalcate). Se la demo è andata, qui basta indicare.</p>
+      <p>La riga sopra i tre livelli era una quarta card: si legge da sola e non va ripetuta a voce.</p>
+      <p>Il criterio dei tre livelli è <strong>reversibilità e costo dell'errore</strong>, non gravità percepita: mandare una mail sbagliata è irreversibile e va nella terza riga anche se sembra un'inezia, mentre riscrivere una bozza è reversibile e va nella prima anche se il testo è importante. L'esercizio si fa a voce, con un compito loro.</p>
+      <p><strong>Approfondimento.</strong> La tesi di Karpathy sull'automazione: il software tradizionale automatizza ciò che si sa specificare, gli LLM automatizzano ciò che si sa <em>verificare</em>, quindi conviene rendere verificabile il proprio lavoro. Cherny, creatore di Claude Code: «dai a Claude un modo di verificare il proprio lavoro e raddoppi o triplichi la qualità» &mdash; è la stima di un professionista, non una misura. Shankar et al. (UIST 2024) sulla deriva dei criteri: valutare output reali cambia i criteri, quindi specifica e verifica si alimentano a vicenda; è un ciclo, non una catena di montaggio.</p>
+      <p>L'aneddoto è il contenuto migliore della slide: l'agente di Karpathy associava i pagamenti agli account tramite l'indirizzo email invece di un identificativo stabile. Codice plausibile, progetto sbagliato, colto solo dal giudizio umano &mdash; e nessuna rilettura riga per riga lo avrebbe trovato, perché ogni riga era corretta.</p>
+      <p>Consegna al modulo 5: la prosa vive nel contesto, e il contesto si può manipolare.</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m4"></section>
+
+</section>

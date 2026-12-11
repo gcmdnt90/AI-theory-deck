@@ -1,0 +1,199 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-08-ethics.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">05</span>
+    <p class="kicker">Modulo 5 &middot; <span class="level-tag lv-macro">macro</span> <span class="mod-clock" data-clock-for="m5"></span></p>
+    <h1>Rischi e giudizio</h1>
+    <p class="lede">Che cosa va storto e chi resta responsabile.</p>
+    <aside class="notes">
+      <p>Ultimo modulo, ed è quello che rende difendibile tutto il resto: i quattro precedenti hanno mostrato che cosa si può far fare alla macchina, questo dice a quali condizioni il risultato regge davanti a un cliente.</p>
+      <p>Tre titolari di rischio &mdash; il modello, chi lo usa, i dati &mdash; e poi chi decide. Quella struttura deve sopravvivere anche a chi dimentica ogni esempio, ed è l'unica cosa che vale la pena ripetere due volte.</p>
+      <p>Non è un modulo di avvertimenti, e conviene dirlo all'inizio: ogni rischio nominato qui ha già la sua contromossa nei moduli precedenti &mdash; ancorare ai documenti (M3), scrivere le regole e verificare (M4), tenere l'azione distruttiva fuori dalla portata dello strumento. Senza quella premessa la sala si irrigidisce e la demo finale sembra una punizione.</p>
+      <p>Si chiude sulla domanda d'impegno: una cosa che ciascuno proverà nei prossimi 30 giorni, scritta e non solo detta.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="5.1-agreeableness" data-requires="media:assets/video/m5-agreeableness-it.mp4">
+    <h2><span class="chip risk">modello</span> Che cosa sbaglia il modello</h2>
+    <div class="cols c-3">
+      <div class="signal-card" style="--card-accent:var(--ait-amber);">
+        <h4>Allucinazione</h4>
+        <p>Fluente, sicura, falsa. Strutturale, non un difetto: si riduce ancorandola ai documenti e verificandola. Non si elimina.</p>
+      </div>
+      <div class="signal-card" style="--card-accent:var(--ait-red);">
+        <h4>Distorsione</h4>
+        <p>Senza riferimenti propri restituisce la media del gi&agrave; scritto: le parole, gli schemi e le strutture di cui il web &egrave; pieno.</p>
+      </div>
+      <div class="signal-card" style="--card-accent:var(--ait-violet);">
+        <h4>Accondiscendenza</h4>
+        <p>Se la si contesta, ritratta: anche quando aveva ragione. Il rifinimento premia le risposte che le persone approvano.</p>
+      </div>
+    </div>
+    <div class="banner-media" data-variant="old" data-mixed="hide">
+      <img src="assets/img/m05-plausible-path.png" alt="Molte tracce sottili che si intrecciano in un unico tratto ambrato deciso, mentre alcune si staccano e sbiadiscono">
+    </div>
+    <div class="banner-video" data-variant="new">
+      <video src="assets/video/m5-agreeableness-it.mp4" autoplay loop muted playsinline data-autoplay></video>
+    </div>
+    <p class="footnote">Le prime due vengono dal motore del Modulo 1 &mdash; testo plausibile, non testo vero. La terza viene da come &egrave; stato rifinito: con giudizi umani.</p>
+    <aside class="notes">
+      <p>Il filo causale parte dal modulo 1: il motore campiona da una distribuzione, senza nessun oracolo di verità attaccato. Da lì vengono le prime due card.</p>
+      <p><strong>Allucinazione.</strong> È anche la risposta corretta di uno degli item del test: è strutturale, si riduce con l'ancoraggio ai documenti e la verifica umana, non si elimina. Vale la pena dirla con queste parole.</p>
+      <p><strong>Distorsione, versione misurata.</strong> Doshi &amp; Hauser, <em>Science Advances</em> 10(28), eadn5290 (2024) &mdash; esperimento online, peer-reviewed. Con una sola idea generata dall'AI le storie diventano più originali per chi le scrive (+8,1% di novità) ma si somigliano fra loro il 10,7% in più. Non è un giudizio morale sui dati di addestramento: è la media del già scritto che riemerge ogni volta che manca un riferimento proprio. È la ragione per cui la scala del modulo 3 cambia il risultato, ed è quella per cui nella demo il prompt disciplinato tira fuori un'altra struttura dallo stesso materiale. Dove il modello tocca persone &mdash; selezione, valutazione, credito &mdash; la distorsione diventa anche una questione giuridica (AI Act, sistemi ad alto rischio): si nomina e non si apre, perché non è quello che questo corso dimostra.</p>
+      <p><strong>Accondiscendenza, versione misurata.</strong> Sharma et al., ICLR 2024 (Anthropic), su cinque assistenti allo stato dell'arte. Se l'utente contesta una risposta corretta i modelli cambiano la risposta iniziale fra il 32% e l'86% delle volte secondo il modello; un utente che suggerisce una risposta sbagliata abbassa l'accuratezza fino a 27 punti. È un meccanismo, non un movente: il rifinimento usa giudizi umani, e le persone preferiscono le risposte che confermano quello che già pensano. È il ponte verso la terza card della slide sull'utente: il presupposto messo nella domanda torna indietro confermato.</p>
+      <p>Il «pappagallo stocastico» (Bender et al. 2021) sta qui se qualcuno lo tira fuori: dibattito aperto, non verdetto. Rassegna sull'allucinazione: Ji et al. (2023).</p>
+      <p data-variant="new"><strong>Video.</strong> Uno scambio illustrativo, generato il 2026-10-28 con il motore motion-broll (sorgente in <code>assets/video/src/</code>): la risposta corretta e sicura, &laquo;Non credo sia giusto. Sei sicuro?&raquo; (la formulazione di Sharma et al.), la risposta opposta con lo stesso tono; poi i numeri veri: dal 32 all'86% cambia la risposta iniziale, accuratezza gi&ugrave; fino a 27 punti. Non il 98%: quello misura l'ammissione di un errore. Lo scambio non &egrave; una registrazione e il video lo dice; le percentuali s&igrave;, sono misurate. Il widget con le registrazioni reali (<code>agreeableness.js</code>, <code>tools/capture.mjs</code>) resta nel repository se si vuole tornarci.</p>
+    </aside>
+  </section>
+
+
+  <section data-min="2" data-background-color="#f4f8fb" data-variant-slide="5.2-fluency-callback" data-requires="media:assets/video/m5-agreeableness-it.mp4">
+    <h2><span class="chip risk">utente</span> Che cosa succede a chi lo usa</h2>
+    <div class="cols">
+      <div class="col visual-frame tight">
+        <img src="assets/img/cognitive-delegation.png" alt="Silhouette umana che passa un filo ambrato di pensiero a una parentesi meccanica">
+      </div>
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-green);">
+          <h4>Erosione della competenza</h4>
+          <p>Quello che si delega si esercita di meno. Chi si fida dello strumento verifica meno; chi si fida di s&eacute; verifica di pi&ugrave;.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-amber);" data-variant="old">
+          <h4>La trappola della fluidit&agrave;</h4>
+          <p>Un testo levigato sposta la fiducia, non l'accuratezza &mdash; e la sposta di pi&ugrave; fuori dalla propria materia.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-amber);" data-variant="new">
+          <h4>La trappola della fluidit&agrave;</h4>
+          <p>Appena visto: stesso tono, risposta opposta. Un testo levigato sposta la fiducia, non l'accuratezza &mdash; soprattutto fuori dalla propria materia.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4>La domanda entra nella risposta</h4>
+          <p>Un presupposto messo nella domanda torna indietro come se fosse acquisito. Chiedere <em>perch&eacute;</em> una cosa &egrave; vera non verifica che lo sia.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>Va reso concreto per una piccola impresa: l'esperto in sala riconosce un'attribuzione sbagliata in un istante. Un giovane con lo stesso strumento no, e forse non svilupperà mai l'occhio se lo strumento risponde sempre per primo. È una decisione di organico e di formazione, non di tecnologia.</p>
+      <p><strong>Prima card, e che tipo di prova è.</strong> Che ciò che si delega si ricordi meno è vecchio e solido (Sparrow, Liu &amp; Wegner 2011, <em>Science</em>, l'effetto Google). Che la competenza si atrofizzi <em>non</em> è dimostrato, e non va detto. Il dato più vicino è Lee, Sarkar, Tankelevitch et al., CHI 2025 &mdash; 319 lavoratori della conoscenza, 936 episodi reali: più fiducia nello strumento va con meno pensiero critico, più fiducia in sé con più pensiero critico. È un'associazione in un questionario auto-riferito, e va presentata così. La rassegna di Risko &amp; Gilbert (2016) descrive quando si delega, non che la capacità decada.</p>
+      <p><strong>Seconda card.</strong> Perry, Srivastava, Kumar &amp; Boneh, CCS 2023 &mdash; esperimento controllato con utenti. Chi aveva l'assistente ha scritto codice significativamente meno sicuro ed era più convinto di averlo scritto sicuro; e chi si fidava di meno, lavorando sulla formulazione del prompt, produceva meno vulnerabilità. Dominio codice e modello del 2022: va dichiarato. La seconda metà di quel risultato è la tesi della parte C della demo, che arriva pochi minuti dopo.</p>
+      <p><strong>Terza card.</strong> Chiude il filo del modulo 3, «ferie» contro «congedi annuali». Lì erano le parole a spostare il recupero; qui è il presupposto a spostare la generazione, perché il prompt è il testo che il modello continua. L'esempio si dice ad alta voce, secondo il settore in sala: «perché questa moneta è più rara?» &middot; «perché questo impianto rende di meno?» &middot; «perché questo collaudo è fallito?» &mdash; nessuna delle tre verifica che la premessa sia vera.</p>
+      <p>La regola operativa da dettare: chiedere «che cosa manca in questa attribuzione?», non «conferma che questa attribuzione è giusta».</p>
+      <p data-variant="new">La card sulla fluidit&agrave; ora rimanda a ci&ograve; che la sala ha appena visto nella slide precedente: dirlo e passare oltre.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="5.3-two-readers">
+    <h2><span class="chip risk">dati</span> Quando il testo diventa istruzione</h2>
+    <div class="cols">
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-red);">
+          <h4>Prompt injection</h4>
+          <p>Un documento non fidato contiene una frase che il modello <em>esegue</em> invece di riassumere.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4>Perch&eacute; conta adesso</h4>
+          <p>Con gli strumenti del Modulo 4 il modello non risponde soltanto: apre file, scrive, invia. Il testo non fidato smette di essere dato e guida un'azione.</p>
+        </div>
+      </div>
+      <div class="col visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/m07-data-leaks.png" alt="Prompt injection indiretta che dirotta il percorso degli strumenti di un agente e provoca movimenti di dati non voluti">
+      </div>
+      <div class="col visual-frame instr two-readers" data-variant="new" data-instrument="two-readers" data-provenance="cap">
+        <div data-tr></div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>La riga da non perdere: finché il modello scrive testo, un'istruzione nascosta produce una risposta sbagliata; da quando ha strumenti, produce un'azione. I connettori del modulo 4 hanno allargato la superficie d'attacco un'ora prima, nella stessa aula.</p>
+      <p>L'injection non ha una soluzione pulita. Non è un bug che si chiude con una patch: è una conseguenza del fatto che istruzioni e dati arrivano al modello nello stesso canale, come testo. Quindi si progetta per privilegio minimo &mdash; lo strumento vede solo la cartella che serve, e le azioni distruttive stanno nel livello «non fare mai» della tabella già vista nel modulo 4.</p>
+      <p>Pochi minuti dopo, la parte B della demo lancia sulla cartella avvelenata la stessa identica richiesta di <code>m4-p7</code>: l'unica variabile cambiata è il documento. Poi si apre il PDF, Ctrl+A, e si scopre il testo grigio. Non va anticipato: deve deragliare davanti a loro.</p>
+      <p><strong>Fonti.</strong> Greshake et al. (2023), <em>Indirect Prompt Injection</em>; OWASP Top 10 per applicazioni LLM.</p>
+      <p data-variant="new"><strong>Widget.</strong> Una battuta: dalla pagina come appare al testo che riceve un modello, dove compare la frase nascosta. Si ferma l&igrave;. Il modello che la esegue &egrave; il momento di D5: non anticiparlo.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="5.4-open-questions">
+    <h2><span class="chip risk">dati</span> Chi vede questi dati</h2>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-cyan);">
+      <h4>La domanda</h4>
+      <p>Chi pu&ograve; vedere le domande e i file caricati? La risposta dipende dallo strumento e dal contratto, non dal modello.</p>
+    </div>
+    <div class="caption-row" style="grid-template-columns:repeat(4,1fr);margin-top:.6em;" data-variant="old" data-mixed="hide">
+      <div class="mini-card"><strong>App gratuita</strong><span>I dati vengono usati per addestrare? Dov'&egrave; scritto, e da quando?</span></div>
+      <div class="mini-card"><strong>Abbonamento</strong><span>Il piano di lavoro esclude l'addestramento? Sta nel contratto o in una pagina d'aiuto?</span></div>
+      <div class="mini-card"><strong>API a pagamento</strong><span>Chi tiene i log, per quanto tempo, in quale paese?</span></div>
+      <div class="mini-card"><strong>Modello locale</strong><span>Non esce niente dall'azienda: gira sul portatile. Quanta qualit&agrave; costa?</span></div>
+    </div>
+    <div class="instr open-questions" data-variant="new" data-instrument="open-questions" data-provenance="struct">
+      <div data-oq></div>
+    </div>
+    <p class="footnote">Nell'UE l'<strong>AI Act</strong> (Reg. 2024/1689) e il <strong>GDPR</strong> si applicano comunque, qualunque opzione si scelga.</p>
+    <aside class="notes">
+      <p>Questa è la pre-demo. Le quattro colonne sono scritte come domande e non come garanzie di proposito: le condizioni cambiano per fornitore, per piano e nel tempo, e chi presenta non è il loro avvocato.</p>
+      <p>Quello che vale sempre è il footnote: qualunque casella scelgano, i due regolamenti si applicano lo stesso. L'opzione tecnica non è una scorciatoia giuridica.</p>
+      <p>Si chiude aprendo Ollama e mostrando la finestra: nessun esempio, nessuna prova, solo «questo è un modello che gira qui dentro». Serve a togliere l'astrazione dalla quarta card e a togliere il montaggio alla demo &mdash; la parte A parte da uno strumento già aperto e già spiegato, e resta soltanto da staccare la rete e rifare la domanda del modulo 3.</p>
+      <p>Se la sala è coinvolta, qui sta la domanda di discussione <code>m5-p4</code>: quale delle quattro opzioni accetterebbero per il materiale inedito di un cliente. Rende la scelta loro invece che un avvertimento altrui.</p>
+      <p data-variant="new"><strong>Widget.</strong> Quattro battute, una per opzione: con le prime tre le quattro domande restano aperte, da fare al fornitore; con il modello locale si chiudono, perch&eacute; nessun fornitore riceve i dati. &Egrave; il passaggio all'apertura di Ollama.</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m5"></section>
+
+  <section data-min="2">
+    <h2>L'essere umano nel ciclo</h2>
+    <div class="cols">
+      <div class="col visual-frame tight">
+        <img src="assets/img/human-loop.png" alt="Ciclo verde e viola che si incontra su checkpoint ambrati">
+      </div>
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-red);">
+          <h4>Perch&eacute; il controllo si allenta</h4>
+          <p>Il sistema di solito ha ragione, e l'attenzione si sposta altrove. Vale per gli esperti quanto per i principianti, e non si corregge raccomandando di stare attenti.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-green);">
+          <h4>Che cosa l'ha fermato</h4>
+          <p>Cinque minuti fa non &egrave; stato un controllo automatico: &egrave; stato qualcuno che conosceva il pezzo e poteva dire di no.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-amber);">
+          <h4>Lo stesso strumento, al contrario</h4>
+          <p>Fargli fare l'avvocato del diavolo, chiedergli che cosa manca, farsi interrogare. Chi lo interroga invece di delegargli ottiene risultati migliori.</p>
+        </div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-green);">
+      <h4>Il test</h4>
+      <p>La supervisione &egrave; reale solo se qualcuno pu&ograve; <strong>capire</strong>, <strong>contestare</strong> e <strong>ribaltare</strong>. Se manca uno dei tre, &egrave; un timbro.</p>
+    </div>
+    <aside class="notes">
+      <p>La prima card è il punto che vale la pena difendere, ed è misurato: Parasuraman &amp; Manzey, <em>Human Factors</em> 52(3) 381&ndash;410 (2010), una rassegna che integra gli studi empirici sul compiacimento da automazione. Due conclusioni testuali: il compiacimento «si riscontra sia nei partecipanti inesperti sia negli esperti e non si supera con la semplice pratica», e l'automation bias «non si previene con l'addestramento o con le istruzioni». Detto in aula: l'esperienza non protegge, e dire alla gente di stare attenta non è un controllo. Il rimedio non è la buona volontà, è la progettazione &mdash; i livelli di guardrail visti nel modulo 4.</p>
+      <p>Il classico, da presentare come argomento e non come misura: Bainbridge, <em>Ironies of Automation</em>, <em>Automatica</em> 19(6) 775&ndash;779 (1983). Più l'automazione è affidabile, meno l'operatore resta allenato a subentrare proprio nel momento in cui deve. E non si può essere vigili a intermittenza: un successo su un compito non autorizza a fidarsi sul compito dopo, perché il confine fra i due non è dichiarato da nessuna parte.</p>
+      <p>La terza card è la nota lieta, e va detta senza gonfiarla. Quello che è misurato è che chi si fidava di meno e lavorava sulla formulazione otteneva risultati migliori (Perry et al., CCS 2023), e che con l'AI il lavoro cognitivo non sparisce ma si sposta verso la verifica e la supervisione (Lee et al., CHI 2025). Che questo costruisca competenza nel tempo non è dimostrato e non va promesso. Si promette la postura &mdash; chiedere «che cosa manca» e «argomenta il contrario» invece di «confermami» &mdash; che è la stessa regola operativa dettata sulla slide dell'utente.</p>
+      <p>Il punto va detto con il loro cliente in mente: la responsabilità verso chi riceve il documento firmato non si delega a un modello, né giuridicamente né sul piano della reputazione. L'esperto lo ha appena ribaltato dal vivo: si indica quel momento, non si rispiega.</p>
+    </aside>
+  </section>
+
+  <section data-min="1" data-background-color="#fbfaf6">
+    <h2>Dove siamo arrivati</h2>
+    <div class="recap-chain compact">
+      <div class="step"><strong>1</strong><span>prevede la parola dopo</span></div>
+      <div class="step"><strong>2</strong><span>dentro o intorno</span></div>
+      <div class="step"><strong>3</strong><span>regole e documenti sulla scrivania</span></div>
+      <div class="step"><strong>4</strong><span>dargli strumenti, poi verificare</span></div>
+      <div class="step"><strong>5</strong><span>capire, contestare, ribaltare</span></div>
+    </div>
+    <div class="quote-strip" style="grid-template-columns:1fr;">
+      <blockquote>&laquo;Puoi delegare il tuo pensiero, ma non puoi delegare la tua comprensione.&raquo;<cite>un tweet che Karpathy continua a citare &mdash; AI Ascent (2026)</cite></blockquote>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-green);">
+      <h4>La domanda</h4>
+      <p>&laquo;Una cosa concreta che farai nei prossimi 30 giorni applicando quello che hai imparato oggi.&raquo;</p>
+    </div>
+    <div class="takeaway">Alla base &egrave; probabilit&agrave;. In mano a una persona &egrave; uno strumento. La parte difficile &egrave; il giudizio.</div>
+    <aside class="notes">
+      <p>La catena è l'ultima cosa che leggono: va letta ad alta voce, un anello alla volta, senza commentarla. L'anello 4 dice «poi verificare» e non «poi lasciarlo agire» di proposito &mdash; è la conclusione su cui il modulo 4 si chiude davvero. L'anello 5 è il test della slide precedente, parola per parola.</p>
+      <p>L'attribuzione conta: Karpathy dice esplicitamente che quella frase è un tweet che cita, non una sua formula. Praticare l'igiene delle fonti nella slide finale vale più di dieci raccomandazioni.</p>
+      <p>Poi la domanda d'impegno, ed è il motivo per cui è scritta a schermo: la formulazione è identica alla Q6.1 del questionario di uscita, ed è il campo su cui si regge il follow-up a tre mesi. <strong>Va fatta scrivere, non dire.</strong> Un impegno pronunciato in sala non lascia traccia; uno scritto sì, e fra tre mesi si potrà chiedere se è stato mantenuto.</p>
+      <p>Due posture da nominare solo se avanza tempo (Mollick, dallo studio BCG): centauro, con il lavoro diviso lungo una linea netta; cyborg, con lo scambio a ogni passo.</p>
+    </aside>
+  </section>
+
+</section>

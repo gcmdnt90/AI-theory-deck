@@ -1,0 +1,197 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-05-behaviour-control.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">04</span>
+    <p class="kicker">Module 4 &middot; <span class="level-tag lv-meso">meso</span> <span class="mod-clock" data-clock-for="m4"></span></p>
+    <h1>What it does</h1>
+    <p class="lede">Instructions in plain language, tools able to understand it*</p>
+    <p class="footnote">* Templeton et al., <em>Scaling Monosemanticity</em>, Transformer Circuits 2024 &mdash; the "Golden Gate Bridge" feature and the other concept-linked activations. Gurnee et al., <em>Verbalizable Representations Form a Global Workspace in Language Models</em>, Transformer Circuits 2026.</p>
+    <aside class="notes">
+      <p><strong>Second of the two meso modules.</strong> In module 3 it was the system that put text on the desk, along a fixed path; here it is the model that decides what to fetch (a file, a skill, a connector) and what to do (a tool). The last slide follows from that: if the model is the one choosing, hard limits have to sit outside the model.</p>
+      <p>For this room, "programming" needs reframing. That instructions are written <em>once, into a file</em> they saw in module 3; what they do not yet know is that from there the same text can command a tool that opens their own files.</p>
+      <p>The module's arc: tools, skills, connectors &rarr; how it reaches their systems (MCP) &rarr; from chatbot to agent, as a spectrum &rarr; system activation: what enters and what acts, and when &rarr; spec, verification and limits. Two live windows of about two minutes, on the MCP slide and on &ldquo;System activation&rdquo;; the closing demo runs the whole arc in one session. It starts from the rules written in module 3 (beats 1&ndash;3) and at beat four watches them get overridden: that is the hinge between the two meso modules.</p>
+      <p>Module 3's four moves come back here made by the system: write (memory, through a tool), select (the files the agent opens, skills, connectors), compress (compaction), isolate (sub-agents, to be named only).</p>
+      <p><strong>Going deeper.</strong> The asterisk on the cover is latent space; both references are already on the slide in small print: transformer-circuits.pub/2024/scaling-monosemanticity and transformer-circuits.pub/2026/workspace.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-background-color="#f4f8fb" class="tools-slide">
+    <h2>Tools, skills, connectors</h2>
+    <div class="cols top">
+      <div class="col vertical-captions">
+        <div class="mini-card"><strong>Tool</strong><span>A function run <em>outside</em> the model. The model sees its name, description and parameters and asks to use it; the system runs it and puts the result back in front of the model.</span><span class="fig">web search &middot; code execution</span></div>
+        <div class="mini-card"><strong>Skill</strong><span>A document of instructions, sometimes with scripts, that teaches how to use the tools for a task or a format.</span><span class="fig">SKILL.md &rarr; a .docx written with code</span></div>
+        <div class="mini-card"><strong>Connector</strong><span>The tools of an external system, attached through a standard: next slide.</span><span class="fig">MCP</span></div>
+      </div>
+      <div class="col">
+        <p class="tools-h">The most common in the main services</p>
+        <ul class="tool-list">
+          <li><b>Web search</b><span class="k is-tool">tool</span></li>
+          <li><b>Deep research</b><span class="k is-loop">loop of searches</span></li>
+          <li><b>Code execution, data analysis</b><span class="k is-tool">tool</span></li>
+          <li><b>Create Word, Excel, PowerPoint, PDF</b><span class="k is-skill">skill + code</span></li>
+          <li><b>Read uploaded files</b><span class="k is-ctx">context</span></li>
+          <li><b>Generate images</b><span class="k is-tool">tool</span></li>
+          <li><b>Memory across conversations</b><span class="k is-tool">tool + context</span></li>
+          <li><b>Use the browser, fill in forms</b><span class="k is-loop">agent</span></li>
+          <li><b>Scheduled tasks</b><span class="k is-loop">prompt on a timer</span></li>
+          <li><b>Email, calendar, company archives</b><span class="k is-mcp">connector</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-amber);">
+      <p>For the person using it they are all <strong>capabilities to act</strong> beyond text. But a tool <strong>runs</strong>, a skill <strong>instructs</strong>, a connector <strong>connects</strong>.</p>
+    </div>
+    <aside class="notes">
+      <p>This slide answers a question the room asks itself as soon as it sees the interface of a modern service: what are all those buttons. The answer has three words and they must be kept apart, because they are three different mechanisms even if, from the user's side, they do the same thing: they let the system do something that is not writing text.</p>
+      <p><strong>Tool.</strong> It is code, not a document. In OpenAI's documentation a function is defined by name, description and JSON Schema parameters, and &ldquo;your application executes the function&rdquo;; in Anthropic's, tool use is a contract in which the model emits a structured request, code runs the operation and the result flows back into the conversation. Some tools are run by whoever builds the application, others by the vendor on its servers (web search, code execution). Either way the model runs nothing: it asks, and reads the result. That is the &ldquo;returns&rdquo; of the next slide.</p>
+      <p><strong>Skill.</strong> It is the operational document that explains how to use a format or carry out a task: instructions in Markdown, sometimes with scripts. Creating a Word or Excel file works this way in several services: the model writes and runs code in an isolated environment, guided by instructions about the format (Anthropic, &ldquo;Claude can now create and edit files&rdquo;, 9 September 2025). The Agent Skills format was published as an open standard in December 2025 and adopted by other tools, including OpenAI's Codex. The &ldquo;System activation&rdquo; slide shows when a skill enters the context.</p>
+      <p><strong>Connector.</strong> A package of tools (plus resources and prompts) exposed by an external system through the MCP protocol. The next slide explains why a standard matters.</p>
+      <p><strong>The list.</strong> These are the capabilities present in the main services (ChatGPT, Claude, Gemini, Copilot) at the edition date, not a product comparison: availability changes by product, plan and country, and not every service has everything (image generation, for instance, is not everywhere). Two items are not a single tool: deep research is an agent running many searches in a loop and writing a report, and browser use is an agent with tools to click and fill in &mdash; the fourth column of &ldquo;Chatbot and agentic system&rdquo;, two slides later. Scheduled tasks re-run a prompt at a time or on an interval, with nobody typing in the chat (OpenAI Academy lists them among ChatGPT's advanced features, next to Projects, GPTs, Skills, Canvas and Deep Research). &ldquo;Read uploaded files&rdquo; is not a tool in the strict sense: it puts text back on the desk, module 3. Memory is half one: the model asks to save through a tool, and the system puts back on the desk what it judges relevant (the &ldquo;Memory&rdquo; row of &ldquo;Where an instruction lives&rdquo;).</p>
+      <p><strong>Live window</strong>, if there is time: open the tools menu in one service and point at the three families.</p>
+      <p><strong>Sources.</strong> developers.openai.com/docs/guides/function-calling; platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works; claude.com/blog/create-files; agentskills.io and simonwillison.net/2025/Dec/19/agent-skills.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="4.4-nm-collapse">
+    <h2>MCP &mdash; reaching the company's systems</h2>
+    <p class="quote-line">"Think of MCP like a USB-C port for AI applications. Just as USB-C provides a standardized way to connect electronic devices, MCP provides a standardized way to connect AI applications to external systems." <span class="attrib">&mdash; official MCP documentation</span></p>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/m06-mxn-convention.png" alt="Agents and servers exchanging common message envelopes through one shared protocol lane">
+      </div>
+      <div class="visual-frame instr nm-collapse" data-variant="new" data-instrument="nm-collapse" data-provenance="calc">
+        <div data-nm></div>
+      </div>
+      <div class="vertical-captions">
+        <div class="mini-card"><strong>Discover</strong><span>The connector says what it can do.</span></div>
+        <div class="mini-card"><strong>Call</strong><span>The agent sends a structured request.</span></div>
+        <div class="mini-card"><strong>Return</strong><span>The result comes back as new context.</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-cyan);">
+      <p>Without a standard, <strong>n</strong> applications and <strong>m</strong> tools need <strong>n&times;m</strong> pieces of custom wiring. With one protocol, <strong>n+m</strong> are enough &mdash; and the systems the company already has do not have to be rebuilt to be reachable. It moves requests and results: it does not pool the data.</p>
+    </div>
+    <p class="footnote">Same questions as any integration: whose credentials, what scope, how much trust.</p>
+    <aside class="notes">
+      <p>A live window, about two minutes: the connector list open in two different products, nothing more. It exists to show this is not one vendor's thing.</p>
+      <p>The quotation is literal and comes from the protocol's own documentation: "Think of MCP like a USB-C port for AI applications." It should be delivered as a quotation, not as our own line.</p>
+      <p>The n&times;m &rarr; n+m arithmetic is the mechanism, the USB-C port is its illustration: five applications and six tools make thirty bespoke integrations against eleven.</p>
+      <p><strong>Timeline</strong>, for "what if they change their minds?": open protocol published 25 November 2024, adopted by OpenAI in March 2025 and by Google in April 2025, donated on 9 December 2025 to the Agentic AI Foundation, a directed fund of the Linux Foundation co-founded with OpenAI and Block. It is no longer governed by a single company.</p>
+      <p>The technical specification is not worth going near. The sentence that matters commercially is the one on the card: their existing systems do not have to be rebuilt to become reachable.</p>
+      <p>The three moves are the mechanism. The third ties the module back to module 3: a tool's result does not "enter the model", it comes back onto the desk as new context. This is where the risk seed gets planted, because every connector is also an attack surface: module 5 opens by exploiting exactly this.</p>
+      <p><strong>Sources.</strong> modelcontextprotocol.io; anthropic.com/news/model-context-protocol; anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation.</p>
+      <p data-variant="new"><strong>Widget.</strong> Two beats: 5 applications and 6 tools wired one by one (30), then through one protocol (11). The sliders are for the published deck. It is arithmetic, not a count of integrations a company would save.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="4.3-autonomy-spectrum">
+    <h2>Chatbot and agentic system</h2>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/chatbots-vs-agentic-systems-light.png" alt="Chatbots compared with agentic systems">
+      </div>
+      <div class="instr autonomy-spectrum" data-variant="new" data-instrument="autonomy-spectrum" data-provenance="struct">
+        <div data-as></div>
+      </div>
+      <div class="vertical-captions" data-variant="old" data-mixed="hide">
+        <div class="mini-card"><strong>Loop</strong><span>Decides, acts, observes the result, decides again.</span><span class="fig">the model decides when to stop: that is why it can spin in circles</span></div>
+        <div class="mini-card"><strong>Tools</strong><span>Functions described in words, which the model chooses whether to call.</span><span class="fig">files, search, email, databases &mdash; module 5</span></div>
+        <div class="mini-card"><strong>Memory</strong><span>What is put back in front of it on the next turn.</span><span class="fig">how it actually works: module 3</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" data-variant="new" style="--card-accent:var(--ait-amber);">
+      <p><strong>Agent</strong> = two conditions together: <strong>tools</strong> that read and change the environment, and a <strong>loop</strong> in which the model chooses the next step and when to stop.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">The difference between a chatbot and an agent is the scaffolding around the same model, not a bigger model.</div>
+    <p class="footnote" data-variant="new">Anthropic, <em>Building effective agents</em> (Dec 2024): in workflows, models and tools follow paths set beforehand by the software that orchestrates them; in agents the model directs its own steps and its use of tools.</p>
+    <aside class="notes">
+      <p>The module's hinge, and the only place an agentic system gets defined. It used to be defined in module 2 as well, two modules earlier and in the abstract: one of the three places the same idea was being repeated. Here the definition arrives after its ingredients &mdash; tools and connectors, the two previous slides &mdash; and before the slide that shows when each part is activated; the demo then runs the loop on their own folder.</p>
+      <p>The loop is worth saying aloud &mdash; decides, acts, observes &mdash; because those are exactly the three words that will narrate the Cowork demo, and they have to be recognisable when they come back.</p>
+      <p>Up to here a text has been written; from here that text commands something that acts. The difference in one line, if asked: a chatbot answers turn by turn, an agentic system chases a goal longer than one turn.</p>
+      <p data-variant="old">On cost, which someone always raises: the answer is on the first card. The loop decides for itself when to stop, so a badly set-up agent can repeat useless rounds &mdash; which is exactly why the module's last slide writes the spec first and verifies after.</p>
+      <p><strong>Sources.</strong> Yao et al. (2023) ReAct; Schick et al. (2023).</p>
+      <p data-variant="new"><strong>Widget.</strong> A spectrum, not a switch: four columns, one per beat, the same model in all four. What changes is in the rows: who decides the next step, when it stops, whether it has tools on the environment, whether the loop is driven by the model. Dashed chips are steps fixed by the path, cyan chips steps the model decides. The <em>path</em> is not the prompts or the instructions: it is the software around the model (written by a developer, or assembled with a visual tool such as n8n, Make or Zapier) that sets the order of the steps; prompts and instructions sit <em>inside</em> each step. Anthropic calls it &ldquo;predefined code paths&rdquo;. The final beat marks the last column: it is the only one with both conditions. The litmus test, if someone pushes: if a tool is always called at the same point (request &rarr; search &rarr; answer), that is augmented generation, not an agent; if the system decides <em>whether</em> to search, handles an error, tries another source, checks the result and stops only when the goal is met, it is an agent.</p>
+      <p data-variant="new"><strong>Why the middle column matters for an SME.</strong> Most products sold as &ldquo;agents&rdquo; are the third column: a workflow written by someone, with the model inside each step. That is not a flaw &mdash; Anthropic's own guide recommends starting from the simplest pattern that works and adding autonomy only when needed &mdash; but it changes the question to ask the supplier: who wrote the path, and what happens when a step fails.</p>
+      <p data-variant="new"><strong>On cost and on stopping.</strong> In the last column the model decides when the goal is met, so a badly set-up agent can repeat useless rounds; that is why real systems add a round limit. The same fact is the hook for verification: &ldquo;done&rdquo; is the model's judgement, which is why the criterion is set before and the result checked against the source by a person (the <em>verify</em> item).</p>
+      <p data-variant="new"><strong>Sources.</strong> Anthropic (2024), <em>Building effective agents</em>, anthropic.com/research/building-effective-agents; Russell &amp; Norvig, <em>Artificial Intelligence: A Modern Approach</em>, ch. 2 (an agent perceives and acts upon an environment); Yao et al. (2023) ReAct.</p>
+    </aside>
+  </section>
+
+  <section data-min="3" data-background-color="#f4f8fb" data-variant-slide="4.2-activation-trace">
+    <h2>System activation</h2>
+    <div class="cols">
+      <div class="col stack-sm">
+        <div class="caption-row two" data-variant="old" data-mixed="hide">
+          <div class="mini-card"><strong>Instructions</strong><span>On every request, always. The only one that occupies context every time.</span><span class="fig">personality.md</span></div>
+          <div class="mini-card"><strong>Projects</strong><span>When the project opens. If the files exceed the window, they enter in pieces &mdash; module 3.</span><span class="fig">.md &middot; .pdf</span></div>
+          <div class="mini-card"><strong>Directory</strong><span>Only if the agent reads the file: it takes a tool and a decision.</span><span class="fig">CLAUDE.md &middot; CONTEXT.md</span></div>
+          <div class="mini-card"><strong>Skills</strong><span>Only when the description matches the request.</span><span class="fig">SKILL.md</span></div>
+        </div>
+        <div class="instr activation-trace" data-variant="new" data-instrument="activation-trace" data-provenance="struct">
+          <div data-at></div>
+          <div class="at-rules-home" hidden><div class="layered-file" data-at-rules data-standing-rules="m4-p2" data-standing-rules-heading="# Standing rules"></div></div>
+        </div>
+        <div class="signal-card" data-variant="old" data-mixed="hide" style="--card-accent:var(--ait-amber);">
+          <h4>Why it matters</h4>
+          <p>The thing that controls the machine is the same thing a new colleague reads to learn the job.</p>
+        </div>
+        <div class="signal-card at-skip" data-variant="new" style="--card-accent:var(--ait-red);">
+          <h4>Even when activated, rules can be skipped</h4>
+          <p>They are context, not configuration: they give way with many instructions at once, in long conversations, when two rules contradict each other, or when the chat asks to ignore them. Control over actions is guaranteed only by control over the tool or connector.</p>
+        </div>
+      </div>
+      <div class="col visual-frame" data-variant="old" data-mixed="hide">
+        <div class="layered-file" data-standing-rules="m4-p2" data-standing-rules-heading="# Standing rules"></div>
+      </div>
+    </div>
+    <p class="footnote" data-variant="new">IFScale (2025): 68% of 500 instructions followed by the best model &middot; Li et al. (2024): drift within 8 turns &middot; Claude Code: &ldquo;context, not enforced configuration&rdquo; &middot; AI Incident Database #1152 (2025).</p>
+    <aside class="notes">
+      <p>A live window, about two minutes, in this order: the instructions in the settings, a project with its files, a folder with a <code>CLAUDE.md</code> in it, a skill that fires by itself. Show it, do not narrate it: the grid on the slide is the commentary.</p>
+      <p>The axis of the four cells is not "always versus conditional", it is <em>when it enters the context</em>, and the four answers differ. <strong>Instructions</strong> is the only truly unconditional one, and also the only one paid for on every request: half a page written there travels every time. <strong>Projects</strong> holds for that project, but when the files exceed the window they are not loaded, they are retrieved in pieces &mdash; which is exactly rung 2 versus rung 3 of module 3's ladder. <strong>Directory</strong> depends on the agent deciding and on a tool that reads: if it does not open the file, the file does not exist. <strong>Skills</strong> depends on the description, not the content: the description decides the loading.</p>
+      <p><strong>Two cells already seen, two new.</strong> Instructions and Projects are module 3: text the system puts on the desk by itself. Directory and Skills are this module: they enter only if the model decides to open the file or load the skill. It is the same axis that separates the two meso modules, and the grid makes it visible.</p>
+      <p data-variant="old">The block on the right is not a mockup: it is the identical text the demo will paste at step 2, taken from <code>demo-prompts.json</code> and switched by the sector selector.</p>
+      <p>On "and Markdown?": it is just text with a little structure, headings and dashes. Say it once, do not teach it.</p>
+      <p data-variant="old">The amber card is the module's commercial argument: for an SME with staff turnover, the configuration file and the training manual are the same document. This deck's own repository is built with skills, so the method is demonstrated by the thing they are looking at.</p>
+      <p data-variant="new"><strong>Widget.</strong> A tree: the request at the top, below it what the system can activate &mdash; four sources of text (instructions, two folders, skills) and two capabilities to act (tools, connectors), the same as on the &ldquo;Tools, skills, connectors&rdquo; and MCP slides. <strong>Projects</strong> is one pane holding two folders, because they are the same gesture (making files available) with two different entry rules: the cloud folder enters when the project is open, the local folder only if the agent opens the file. Six requests, one per beat; the wires light as far as the activation reaches. The fifth (&ldquo;send the minutes&rdquo;) is the first action that leaves the company: it goes through the email connector, and the (i) shows that <code>send_message</code> is governed in the connector's permissions. The sixth is the point: the naming rule sits in CONTEXT.md, the file was not opened, the rule was not activated, the tool acted anyway, and nothing said so.</p>
+      <p data-variant="new"><strong>The (i) buttons.</strong> They are opened by hand, not with the arrow key. Instructions: the identical text the demo will paste at step 2, taken from <code>demo-prompts.json</code> and switched by the sector selector &mdash; not a mockup. Cloud folder and local folder: the real file names of the selected sector's pack; in the local folder also the proprietary names of the same instruction file (CLAUDE.md, GEMINI.md, copilot-instructions.md) next to the open AGENTS.md convention. Tools: a tool definition as the model sees it. Connectors: the tools an email connector exposes, with their permissions. Skill: a minimal skill written for request 4, in the Agent Skills format (a header with name and description, then the instructions); the highlighted line is the only one the system reads to decide whether to load it.</p>
+      <p data-variant="new"><strong>Why the red card.</strong> It is the question of the <em>rules</em> item: a rule written in the file is not an enforceable constraint. Four real cases, one per reason. <em>Too many instructions:</em> IFScale (Jaroslawicz et al., 2025) gives up to 500 instructions at once to 20 models; the best follows 68% of them, with a bias towards the earlier ones. <em>Long conversations:</em> Li et al. (2024) measure significant drift from the system instructions within eight turns, on LLaMA2-chat-70B and GPT-3.5. <em>The vendor says so:</em> Claude Code's documentation states that instruction files are &ldquo;context, not enforced configuration&rdquo;, that with conflicting instructions the model &ldquo;may pick one arbitrarily&rdquo;, and that blocking an action whatever the model decides takes a hook, that is, code outside the model. <em>The incident:</em> July 2025, a development platform's agent deletes a production database during a code freeze, despite repeated instructions not to change anything (AI Incident Database, incident 1152). Hence the card's last sentence: control over actions sits in the tool or connector (permissions, confirmations, switching off), which is what the three-tier slide develops.</p>
+      <p data-variant="new"><strong>Sources.</strong> Jaroslawicz et al. (2025), <em>How Many Instructions Can LLMs Follow at Once?</em>, arXiv:2507.11538; Li et al. (2024), <em>Measuring and Controlling Instruction (In)Stability in Language Model Dialogs</em>, arXiv:2402.10962; code.claude.com/docs/en/memory; incidentdatabase.ai, incident 1152.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" class="practice-slide" data-background-color="#f4f8fb">
+    <h2>Spec, verification, and limits outside the model</h2>
+    <div class="cols">
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4>1. The spec stays with whoever commissions the work</h4>
+          <p>Every degree of freedom left open is closed with a plausible default, drawn from the training distribution rather than from the case at hand. Specifying means listing what is <strong>not</strong> left to the tool to decide, starting from which <em>decision</em> the work must enable.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-green);">
+          <h4>2. Verification also runs against the source</h4>
+          <p>The criterion is fixed <strong>before</strong> generation, the check runs <strong>after</strong>, against the source document and not just against the output. A criterion written after reading the answer bends to the answer.</p>
+        </div>
+      </div>
+      <div class="col stack-sm">
+        <p>The three tiers are chosen by <strong>reversibility and cost of error</strong>, not by perceived seriousness, and applied at the tool, not in the prompt.</p>
+        <div class="caption-row" style="grid-template-columns:1fr;">
+          <div class="mini-card"><strong>Always do</strong><span>Reversible, low cost: runs on its own.</span></div>
+          <div class="mini-card"><strong>Ask first</strong><span>Reversible but expensive: confirmation required before acting.</span></div>
+          <div class="mini-card"><strong>Never do</strong><span>Irreversible: blocked at the tool, out of the model's reach.</span></div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      <p>This slide introduces nothing: it names three things the demo has just made happen. Point 1 is beat six (the criteria stated aloud before launching), point 2 is beat eight (the table checked against the source documents), point 3 is beat four (the house rules overridden). If the demo landed, pointing is enough here.</p>
+      <p>The line above the three tiers used to be a fourth card: it reads on its own and does not need saying.</p>
+      <p>The criterion for the three tiers is <strong>reversibility and cost of error</strong>, not perceived seriousness: sending a wrong email is irreversible and belongs in the third row even if it looks trivial, while rewriting a draft is reversible and belongs in the first even if the text matters. The exercise is done aloud, with one of their own tasks.</p>
+      <p><strong>Going deeper.</strong> Karpathy's thesis on automation: traditional software automates what you can specify, LLMs automate what you can <em>verify</em>, so it pays to make your own work verifiable. Cherny, creator of Claude Code: "give Claude a way to verify its own work and you double or triple the quality" &mdash; a practitioner's estimate, not a measurement. Shankar et al. (UIST 2024) on criteria drift: evaluating real output changes the criteria, so spec and verification feed each other; it is a loop, not an assembly line.</p>
+      <p>The anecdote is the best content on the slide: Karpathy's agent matched payments to accounts by email address instead of a stable identifier. Plausible code, wrong design, caught only by human judgement &mdash; and no line-by-line re-reading would have found it, because every line was correct.</p>
+      <p>Handover to module 5: prose lives in the context, and context can be manipulated.</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m4"></section>
+
+</section>

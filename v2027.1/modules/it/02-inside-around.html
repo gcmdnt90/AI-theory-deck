@@ -1,0 +1,150 @@
+<section>
+
+  <section data-min="1" class="module-cover" data-background-image="assets/img/module-03-architectures.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">02</span>
+    <p class="kicker">Modulo 2 &middot; <span class="level-tag lv-micro">micro</span> <span class="mod-clock" data-clock-for="m2"></span></p>
+    <h1>Dentro il modello</h1>
+    <p class="lede">Che cos&rsquo;&egrave;, come si costruisce, e che cosa vuol dire &laquo;ragiona&raquo;.</p>
+    <aside class="notes">
+      <p>La correzione concettuale più utile del corso. Quasi ogni domanda del tipo «l'AI sa fare X?» è in realtà una domanda su quale lato di questo confine si trovi X.</p>
+    </aside>
+  </section>
+
+  <section data-min="3" data-background-color="#f4f8fb" data-variant-slide="2.1-boundary-sorter">
+    <h2>Tre livelli, una macchina</h2>
+    <div class="cols fit-two">
+      <div class="col visual-frame media-fit levels-frame">
+        <img src="assets/img/m01-levels-machine-v2.png" alt="Sezione della macchina a tre livelli: substrato probabilistico dei token, livello dei concetti appresi, livello del giudizio umano">
+      </div>
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-amber);">
+          <h4><span class="chip safe">macro</span> Giudizio</h4>
+          <p>La persona che controlla l'intorno del modello e che controlla l'output.</p>
+          <p class="ask">&rarr; &laquo;chi risponde se &egrave; sbagliato?&raquo;</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4><span class="chip around">meso</span> Il sistema</h4>
+          <p>Memoria, strumenti, skill, connettori.</p>
+          <p class="ask">&rarr; &laquo;perch&eacute; non conosce il nostro listino?&raquo;</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4><span class="chip inside">micro</span> La base</h4>
+          <p>Probabilit&agrave; sul pezzo di testo successivo. Sempre attiva.</p>
+          <p class="ask">&rarr; &laquo;perch&eacute; sbaglia a contare le lettere?&raquo;</p>
+        </div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-amber);">
+      <h4>Dentro c'&egrave; il processore. Intorno c'&egrave; tutto il resto &mdash; e chi lo usa lavora sull'intorno e sull'output.</h4>
+      <p>Un modello di frontiera non lo riaddestrate, e non ve ne serve. L'impalcatura si costruisce oggi, e si disfa.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">La prova: cambia il modello stesso, o solo ci&ograve; che gli viene dato?</div>
+    <div class="instr boundary-sorter" data-variant="new" data-instrument="boundary-sorter" data-provenance="struct">
+      <p class="instr-q">La prova: che cosa cambia &mdash; il modello, ci&ograve; che gli viene dato, o che cosa si fa del suo output?</p>
+      <div class="bs-row" data-bs-row></div>
+    </div>
+    <aside class="notes">
+      <p>La spina dorsale del deck: la slide da difendere se il tempo stringe, e l'unico punto in cui si dice la faccenda del dentro/intorno. Prima la si diceva due volte, a dieci minuti di distanza, con due immagini e due vocabolari: era quella la ripetizione che la sala sentiva. Detta una volta qui, dopo ci si rimanda soltanto.</p>
+      <p>Livello mesoscopico di Cristianini: micro = neuroni, meso = le idee astratte che il modello si è costruito da solo, macro = comportamento letto quasi psicologicamente. Il fianco va coperto: è una tesi sul <em>livello</em> di descrizione giusto (Marr 1982), non sul fatto che il modello sia diventato una mente. «È solo statistica sulle parole» è vero al micro e inutile al meso, che è dove sta il lavoro vero di chi ascolta.</p>
+      <p>La scheda ambra è l'argomento commerciale, ed è la buona notizia per una PMI: un modello di frontiera non si riaddestra, e non serve. Tutto ciò che renderà utile questa tecnologia in azienda sta intorno &mdash; e l'intorno costa poco, si fa in fretta e si può disfare. Detto esplicitamente, riformula la giornata da «progetto AI costoso» a «configurazione».</p>
+      <p>Il takeaway è la prova che si userà tutto il giorno: ha cambiato il modello, o solo quello che al modello è stato dato? Le tre frecce sono l'indice del resto del corso: macro &rarr; modulo 5, meso &rarr; moduli 3 e 4, micro &rarr; il modulo 1 e il resto di questo. &Egrave; anche la mappa del corso: ogni copertina di modulo porta il proprio livello accanto al numero, e una domanda che arriva fuori posto si pu&ograve; rimandare al livello a cui appartiene. Questo modulo chiude la metà di sinistra; il resto della giornata è la metà di destra.</p>
+      <p data-variant="new"><strong>Widget.</strong> Sette battute a carosello, un verdetto ciascuna, nei tre colori dei tre livelli (micro &laquo;cambia il modello&raquo;, meso &laquo;cambia ci&ograve; che riceve&raquo;, macro &laquo;cambia il giudizio di chi lo usa&raquo;): tre meso, due macro, due micro, mescolati. La carta successiva si legge gi&agrave; a destra prima del clic: &egrave; il momento per chiedere alla sala. Le due ciano sono cambiare modello e fare fine-tuning: nel primo caso si sceglie un altro insieme di pesi, nel secondo si modificano. La temperatura &egrave; la trappola: non tocca i pesi, cambia come si pesca il token successivo &mdash; il richiamo al modulo 1. Le due macro non toccano n&eacute; il modello n&eacute; il suo contesto direttamente: una &egrave; il giudizio <em>prima</em> del prompt (quali documenti mettere intorno al modello), l'altra il controllo <em>dopo</em> (sull'output). &Egrave; il livello su cui torna il modulo 5. Ogni carta si pu&ograve; anche cliccare.</p>
+    </aside>
+  </section>
+
+  <section data-min="2" data-variant-slide="2.2-scale-jump">
+    <h2>Come si costruisce un modello</h2>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit" data-variant="old" data-mixed="hide">
+        <img src="assets/img/m03-training-pipeline.png" alt="Infografica in tre fasi: pre-addestramento, messa a punto supervisionata, allineamento con preferenze umane">
+      </div>
+      <div class="visual-frame instr scale-jump" data-variant="new" data-instrument="scale-jump" data-provenance="pub">
+        <div data-sj></div>
+      </div>
+      <div class="vertical-captions">
+        <p class="cap-eyebrow">Ieri &mdash; l'unico che sappiamo per intero</p>
+        <div class="mini-card"><strong>1. Legge testo</strong><span>Prevede la parola successiva su quantit&agrave; enormi di scritto.</span><span class="fig">300 miliardi di token</span></div>
+        <div class="mini-card"><strong>2. Impara a seguire istruzioni</strong><span>Degli esempi gli insegnano a svolgere un compito, non solo a continuare il testo.</span><span class="fig">~13.000 esempi scritti a mano</span></div>
+        <div class="mini-card"><strong>3. Regolato dal feedback umano</strong><span>Delle persone giudicano le risposte; il modello viene spinto verso quelle preferite.</span><span class="fig">~33.000 confronti, ~40 persone</span></div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-violet);" data-variant="old">
+      <h4>Oggi</h4>
+      <p>Llama 3: <strong>~15.000 miliardi di token</strong> al passo 1, cinquanta volte InstructGPT &mdash; e una parte crescente degli esempi dei passi 2 e 3 la generano <strong>altri modelli</strong>, non delle persone.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">Il sapere viene dal passo 1. Il comportamento da assistente dai passi 2 e 3.</div>
+    <div class="takeaway" data-variant="new">Oggi una parte dei dati la scrivono altri modelli: sintetico il <strong>40%</strong> dei token di pre-addestramento di Phi-4 e <strong>oltre il 98%</strong> dei dati di allineamento di Nemotron-4 340B (2024).</div>
+    <aside class="notes">
+      <p>Convinzione comune in sala: «il modello è una cosa sola addestrata che sa dei fatti». Si corregge qui &mdash; e conviene correggersi anche da soli, perché i tre numeri sono di <em>un</em> modello preciso: InstructGPT, 2022, l'antenato di ChatGPT, costruito sopra GPT-3. È l'unico caso della famiglia con un rendiconto pubblico completo dei tre passi. Per altri modelli cambiano di ordini di grandezza: la forma della pipeline resta, le cifre no.</p>
+      <p>La striscia «Oggi» è la riga onesta del modulo: dice che quello che si sta imparando ha una data di scadenza. Se il tempo stringe si può lasciare a schermo senza commentarla.</p>
+      <p>Due agganci da tenere in tasca. Il passo 3 spinge il modello verso ciò che è piaciuto ai valutatori: da lì nasce l'accondiscendenza, non da una volontà di compiacere &mdash; e la si raccoglie nel modulo 5. I dati sintetici del passo 2 sono la stessa cosa che sta dietro alle schede finte usate nelle demo di oggi.</p>
+      <p><strong>Fonti.</strong> Brown (2020) per GPT-3; Ouyang (2022) per i tre numeri; Llama 3 (2024) per la striscia «Oggi»; Christiano (2017) per il feedback umano.</p>
+      <p data-variant="new"><strong>Dati sintetici.</strong> La riga in fondo sostituisce la striscia «Oggi» e copre i due usi: addestrare su testo generato (pre-addestramento: Phi-4, Tab. 5, il 40% dei token &egrave; sintetico, ~290 miliardi di token unici ripetuti per pi&ugrave; epoche) e allineare con esempi generati (Nemotron-4 340B: &laquo;over 98% of data used in our model alignment process is synthetically generated&raquo;). Sono due casi dichiarati dai produttori, non una media del settore: dicono che la pratica esiste ed &egrave; massiccia, non quanto pesa in ogni modello. Fonti: Abdin et al. (2024), <em>Phi-4 Technical Report</em>, arXiv:2412.08905; NVIDIA (2024), <em>Nemotron-4 340B Technical Report</em>, arXiv:2406.11704.</p>
+      <p data-variant="new"><strong>Widget.</strong> Due battute: la barra dei 300 miliardi riempie l'asse, poi l'asse si riscala su Llama 3 e la stessa barra diventa una scheggia. Un asse, un'unit&agrave;: esempi e confronti restano sulle card perch&eacute; sono unit&agrave; diverse e OpenAI non ha mai pubblicato un conteggio di token per quelli.</p>
+    </aside>
+  </section>
+
+  <section data-min="3" data-variant-slide="2.3-prompted-half" data-requires="media:assets/video/m2-reasoning-trained-it.mp4 media:assets/video/m2-reasoning-prompted-it.mp4">
+    <h2>&quot;Ragionamento&quot;: addestrato o indotto</h2>
+    <div class="cols" data-variant="old" data-mixed="hide">
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);">
+          <h4><span class="chip inside">dentro</span> Addestrato</h4>
+          <p>Addestrato con apprendimento per rinforzo a deliberare prima di rispondere: autoverifica e ripensamenti <strong>emergono dall'addestramento</strong>, non da un'istruzione.</p>
+          <p class="ask">&rarr; le versioni &laquo;thinking&raquo; di ChatGPT, Claude, Gemini e Copilot; DeepSeek-R1 &egrave; quella con il rendiconto pubblico</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);">
+          <h4><span class="chip around">intorno</span> Indotto</h4>
+          <p>Lo si chiede nel prompt: &laquo;elenca prima i criteri, poi decidi&raquo;.</p>
+          <p class="ask">&rarr; gratis, su qualsiasi modello, anche gratuito</p>
+        </div>
+      </div>
+      <div class="col visual-frame">
+        <div class="reason-widget" data-reason-widget>
+          <div class="mode-buttons">
+            <button type="button" data-mode="trained" aria-pressed="true">Addestrato</button>
+            <button type="button" data-mode="prompted" aria-pressed="false">Indotto</button>
+          </div>
+          <div class="reason-diagram" data-reason-diagram></div>
+          <p class="reason-copy" data-reason-copy></p>
+        </div>
+      </div>
+    </div>
+    <div class="instr prompted-half" data-variant="new" data-instrument="prompted-half" data-provenance="ill">
+      <div class="ph-grid">
+        <figure class="ph-media" data-ph-slot="trained" data-src="assets/video/m2-reasoning-trained-it.mp4"></figure>
+        <figure class="ph-media" data-ph-slot="prompted" data-src="assets/video/m2-reasoning-prompted-it.mp4"></figure>
+        <div class="signal-card" data-ph-card="trained" style="--card-accent:var(--ait-cyan);">
+          <h4><span class="chip inside">dentro</span> Addestrato</h4>
+          <p>Addestrato con apprendimento per rinforzo a deliberare prima di rispondere: autoverifica e ripensamenti <strong>emergono dall'addestramento</strong>, non da un'istruzione.</p>
+          <p class="ask">&rarr; le versioni &laquo;thinking&raquo; di ChatGPT, Claude, Gemini e Copilot; DeepSeek-R1 &egrave; quella con il rendiconto pubblico</p>
+        </div>
+        <div class="signal-card" data-ph-card="prompted" style="--card-accent:var(--ait-violet);">
+          <h4><span class="chip around">intorno</span> Indotto</h4>
+          <p>Lo si chiede nel prompt: &laquo;elenca prima i criteri, poi decidi&raquo;.</p>
+          <p class="ask">&rarr; gratis, su qualsiasi modello, anche gratuito</p>
+        </div>
+      </div>
+    </div>
+    <div class="signal-card card-wide" style="--card-accent:var(--ait-amber);">
+      <p>L'interruttore non inietta un prompt: <strong>attiva una modalit&agrave; del modello</strong> &mdash; e oggi &egrave; il modello stesso a decidere quanto pensare. Istruzioni scritte, liste di task e cicli esistono, ma sono impalcatura: modulo 4.</p>
+    </div>
+    <div class="takeaway" data-variant="old" data-mixed="hide">I passaggi visibili sono testo prodotto, non il verbale di come ci &egrave; arrivato.</div>
+    <p class="footnote">Ci&ograve; che scorre a schermo &egrave; un riassunto generato dal modello, non la traccia interna (OpenAI).</p>
+    <aside class="notes">
+      <p>Due delle tre cose sono ragionamento, la terza no, e in sala vengono confuse tutte e tre.</p>
+      <p><strong>Indotto</strong> &mdash; lo si chiede nel prompt, il modello scrive i passaggi come normale output, il modello non cambia.<br>
+      <strong>Impalcatura</strong> &mdash; system prompt, file di istruzioni e personalità riletti a ogni richiesta, liste di task, cicli, strumenti. Esiste davvero, ma sono i moduli 3 e 4, e non è ciò che rende «di ragionamento» un modello.<br>
+      <strong>Addestrato</strong> &mdash; apprendimento per rinforzo: la capacità sta nei pesi. DeepSeek-R1 lo dimostra pubblicamente, con RL puro e senza tracce di ragionamento scritte da umani: autoverifica, verifica e cambio di strategia emergono dall'addestramento. OpenAI dice lo stesso di o1: «our large-scale reinforcement learning algorithm teaches the model how to think productively using its chain of thought».</p>
+      <p>Che cosa fa il pulsante, se lo chiedono: non inietta istruzioni, attiva una modalità tecnica. Su Claude era un budget di token di pensiero (parametro <code>thinking</code> + <code>budget_tokens</code>, fino alla 4.6); dalla 4.7 quel parametro è stato rimosso e sostituito da adaptive thinking con un livello di sforzo, e il modello decide da sé se e quanto pensare. Su ChatGPT scegliere la versione «thinking» instrada su un modello diverso. I numeri di versione invecchiano in settimane: vivono qui, non a schermo, e vanno controllati contro la data di edizione del deck.</p>
+      <p data-variant="old"><strong>Perché il takeaway.</strong> Turpin et al. (2023) hanno infilato un indizio orientante nell'input &mdash; per esempio la risposta corretta sempre nella stessa posizione. I modelli si facevano orientare, sbagliavano, e nella catena non nominavano mai l'indizio: costruivano una giustificazione plausibile per la risposta sbagliata, fino a &minus;36% di accuratezza su 13 compiti. L'indizio è lo strumento di misura, non un consiglio per la platea, e non va messo a schermo.</p>
+      <p>Questa slide è il primo deposito della vigilanza che si raccoglie nel modulo 5 (item «la fluidità non è prova di accuratezza»). La demo D2 la fa atterrare: l'interruttore è il tipo addestrato, «elenca prima i criteri» è quello indotto.</p>
+      <p><strong>Fonti.</strong> DeepSeek-R1 (2025); OpenAI, <em>Learning to reason with LLMs</em> (2024); Turpin et al. (2023); Wei et al. (2022); Nye et al. (2021).</p>
+      <p data-variant="new"><strong>Widget.</strong> Due animazioni illustrative affiancate, ciascuna sopra la sua card &mdash; generate, non registrate da un prodotto reale, e la pillola in alto lo dice: a sinistra l'interruttore &laquo;thinking&raquo; acceso (addestrato), a destra lo stesso compito su un modello senza modalit&agrave; di ragionamento con &laquo;prima elenca i criteri, poi decidi&raquo; nel prompt (indotto). Due battute, una per lato; ogni battuta riavvia la sua animazione. File: <code>assets/video/m2-reasoning-trained-it.mp4</code> e <code>-prompted-it.mp4</code> (EN: <code>-en</code>), generati il 2026-10-28 con il motore motion-broll, sorgente in <code>assets/video/src/</code>. Stessa domanda nei due; nel pensiero e nella risposta solo righe grigie, nessun testo inventato. Se mancano, il deck pubblicato tiene la slide vecchia. Volutamente non confronta due modelli sulla stessa domanda: lo fa D2 pochi minuti dopo.</p>
+      <p data-variant="new"><strong>Se chiedono se i passaggi visibili sono il ragionamento vero.</strong> No, e la nota a pi&egrave; di pagina lo dice: ci&ograve; che scorre &egrave; un riassunto generato. Turpin et al. (2023) hanno infilato un indizio orientante nell'input; i modelli si facevano orientare e nella catena non nominavano mai l'indizio, fino a &minus;36% di accuratezza su 13 compiti. L'indizio &egrave; lo strumento di misura, non un consiglio per la platea.</p>
+    </aside>
+  </section>
+
+  <section class="demo-slide" data-demo="m2"></section>
+
+</section>

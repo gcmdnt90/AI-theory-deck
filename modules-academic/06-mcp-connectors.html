@@ -1,0 +1,75 @@
+<section>
+
+  <section class="module-cover" data-background-image="assets/img/module-06-mcp-connectors.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">06</span>
+    <p class="kicker">Module 6</p>
+    <h1>MCP &amp; connectors</h1>
+    <p class="lede">How an agent reaches the outside world: a standard plug, not bespoke wiring.</p>
+    <aside class="notes">
+      This answers "how does it touch my files, calendar or database?" Frame MCP as the USB-C of
+      agent tooling: one protocol instead of N custom integrations.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Why a shared protocol?</h2>
+    <p style="font-size:.8em;">If many assistants must connect to many tools, every bespoke connection is extra work. A shared protocol gives everyone <strong>one common socket</strong>.</p>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit">
+        <img src="assets/img/m06-mxn-convention.png" alt="Agents and servers exchanging common message envelopes through one shared protocol lane">
+      </div>
+      <div class="vertical-captions">
+        <div class="mini-card"><strong>Many bespoke connections</strong><span>Without a standard, every app-tool pair needs its own dedicated code.</span></div>
+        <div class="mini-card"><strong>With MCP</strong><span>Agents and tools speak the same language of request and response.</span></div>
+        <div class="mini-card"><strong>Not merging data</strong><span>MCP moves requests, results and capability descriptions; it does not merge your data stores.</span></div>
+      </div>
+    </div>
+    <aside class="notes">
+      Explain aloud: many assistants connecting to many tools. Everything is now plain language: too
+      many bespoke connections are the reason a common standard reduces the work.
+    </aside>
+  </section>
+
+  <section data-background-color="#f4f8fb">
+    <h2>Model Context Protocol</h2>
+    <div class="cols">
+      <div class="col" style="font-size:.8em;">
+        <p>An open standard: an application connects to services that expose their capabilities in a uniform way.</p>
+        <p>MCP standardises the way an agent asks for tools, data and instructions, so it can discover for itself what a service offers.</p>
+      </div>
+      <div class="col visual-frame media-fit">
+        <img src="assets/img/m06-mcp-primitives.png" alt="MCP host connected to tools, resources and prompt template capability shelves">
+      </div>
+    </div>
+    <div class="quote-strip">
+      <blockquote>"open standard for connecting AI assistants"<cite>Anthropic announcement</cite></blockquote>
+      <blockquote>"standardizes how applications provide context"<cite>MCP introduction</cite></blockquote>
+    </div>
+    <p class="sources"><strong>Sources:</strong> <a href="https://www.anthropic.com/news/model-context-protocol">Anthropic MCP announcement</a>; <a href="https://modelcontextprotocol.io/docs/getting-started/intro">MCP introduction</a>; <a href="https://modelcontextprotocol.io/docs/learn/architecture">MCP architecture</a>.</p>
+    <aside class="notes">
+      Map back to Module 5: tools, resources and prompt templates can be served over a shared protocol
+      and reused by compliant agents.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Connectors in practice</h2>
+    <div class="art-copy-layout">
+      <div class="visual-frame media-fit">
+        <img src="assets/img/m06-connectors-runtime.png" alt="Agent runtime calling a connector that reaches files, spreadsheets, documents, databases and APIs through permission boundaries">
+      </div>
+      <div class="vertical-captions">
+        <div class="mini-card"><strong>Discover</strong><span>The connector advertises available tools, resources and schemas.</span></div>
+        <div class="mini-card"><strong>Call</strong><span>The agent sends a structured request through the protocol.</span></div>
+        <div class="mini-card"><strong>Return</strong><span>The connector returns results that become new context for the model.</span></div>
+      </div>
+    </div>
+    <div class="takeaway">Connectors are where a chatbot becomes a colleague that does things.</div>
+    <p class="footnote">Same security questions as any integration: credentials, scope and trust.</p>
+    <aside class="notes">
+      End on the capability jump, but plant the risk seed: every connector is also an attack surface.
+      Direct hand-off to Module 8.
+    </aside>
+  </section>
+
+</section>

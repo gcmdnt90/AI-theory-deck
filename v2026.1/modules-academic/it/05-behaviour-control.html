@@ -1,0 +1,116 @@
+<section>
+
+  <section class="module-cover" data-background-image="assets/img/module-05-behaviour-control.png" data-background-size="cover" data-background-color="#fbfaf6">
+    <span class="modnum">05</span>
+    <p class="kicker">Modulo 5</p>
+    <h1>Controllo del comportamento</h1>
+    <p class="lede">Guidare un agente col linguaggio naturale: istruzioni, skill e strumenti.</p>
+    <aside class="notes">
+      Riformula la programmazione per questo pubblico: il comportamento si plasma per lo più
+      scrivendo prosa, non codice. Il Markdown è la base. I nomi dei file variano per vendor;
+      il principio è generale.
+    </aside>
+  </section>
+
+  <section>
+    <h2>La prosa guida il comportamento</h2>
+    <div class="cols">
+      <div class="col" style="font-size:.82em;">
+        <p>Un prompt non è una domanda: è un <strong>setup</strong> che condiziona il modello. Prepari il terreno, non interroghi un archivio.</p>
+        <p>Guidi l'agente su due livelli: <strong>file di istruzioni persistenti</strong> (es. CLAUDE.md &mdash; valgono per ogni richiesta) e <strong>prompt del compito corrente</strong>.</p>
+        <p>CO-STAR struttura quel prompt: Contesto, Obiettivo, Stile, Tono, Audience, Risposta.</p>
+        <div class="caption-row control-captions" style="grid-template-columns:1fr;">
+          <div class="mini-card"><strong>Regole persistenti</strong><span>Vincoli riutilizzabili: sicurezza, fonti, vocabolario e convenzioni del progetto.</span></div>
+          <div class="mini-card"><strong>Prompt del compito · CO-STAR</strong><span>Obiettivo e contesto, più stile, tono, pubblico e formato della risposta desiderati.</span></div>
+          <div class="mini-card"><strong>Connessi, non identici</strong><span>CO-STAR plasma una richiesta; i file di istruzioni guidano molte richieste nel tempo.</span></div>
+        </div>
+      </div>
+      <div class="col visual-frame media-fit">
+        <img src="assets/img/m05-prose-stack.png" alt="Fogli di istruzioni a strati che guidano il segnale di comportamento di un agente">
+      </div>
+    </div>
+    <p class="sources"><strong>Fonte:</strong> <a href="https://www.tech.gov.sg/technews/mastering-the-art-of-prompt-engineering-with-empower/">GovTech Singapore, framework CO-STAR</a> (2025).</p>
+    <aside class="notes">
+      CO-STAR è davvero collegato, ma è uno scaffold per il prompt e non un modello completo della
+      configurazione persistente di un agente. Insisti sul principio più che sul marchio: entrambi
+      rendono la prosa esplicita, rivedibile e riutilizzabile, ma su scale diverse.
+    </aside>
+  </section>
+
+  <section data-background-color="#f4f8fb">
+    <h2>Perché il Markdown?</h2>
+    <div class="cols">
+      <div class="col stack-sm">
+        <div class="signal-card" style="--card-accent:var(--ait-green);"><h4>Leggibile</h4><p>Umani e modelli riescono a interpretarlo.</p></div>
+        <div class="signal-card" style="--card-accent:var(--ait-cyan);"><h4>Tracciabile</h4><p>Ogni modifica al comportamento resta visibile e reversibile.</p></div>
+        <div class="signal-card" style="--card-accent:var(--ait-amber);"><h4>Strutturato</h4><p>Titoli ed elenchi danno segnali salienti.</p></div>
+      </div>
+      <div class="col visual-frame">
+        <div class="layered-file">
+          <div class="rule"># Regole persistenti</div>
+          <div>- cita sempre il riferimento di catalogo</div>
+          <div>- non inventare dati di provenienza</div>
+          <br>
+          <div class="context">## Prompt del compito · CO-STAR</div>
+          <div>- Contesto: descrizione di un lotto d'asta</div>
+          <div>- Obiettivo: scheda di catalogo di una moneta</div>
+          <div>- Stile: professionale, sintetico</div>
+          <div>- Tono: preciso e verificabile</div>
+          <div>- Audience: collezionisti e acquirenti</div>
+          <div>- Risposta: 4 righe + stato di conservazione</div>
+          <br>
+          <div class="comment"># il comportamento ora è rivedibile</div>
+        </div>
+      </div>
+    </div>
+    <aside class="notes">
+      Per i ricercatori: questa è specifica-come-documentazione. L'artefatto che controlla l'agente è
+      lo stesso artefatto che un collega legge per capirlo.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Skill - competenza impacchettata</h2>
+    <div class="cols">
+      <div class="col stack-sm" style="font-size:.78em;">
+        <p>Una <strong>skill</strong> è un pacchetto di capacità riutilizzabile. Dice all'agente quando caricare istruzioni, script e risorse aggiuntive.</p>
+        <div class="signal-card" style="--card-accent:var(--ait-amber);"><h4>Struttura</h4><p><code>name</code>, <code>description</code>, regole di attivazione, istruzioni, script/risorse opzionali.</p></div>
+        <div class="signal-card" style="--card-accent:var(--ait-green);"><h4>Attivata dall'intento</h4><p>La description è la superficie di match: "fai il debug" carica la diagnosi; "grill me" carica un flusso di critica.</p></div>
+        <div class="signal-card" style="--card-accent:var(--ait-violet);"><h4>Esempi</h4><p><code>grill-with-docs</code>, <code>caveman</code>, <code>personas</code>, <code>skill-creator</code>.</p></div>
+      </div>
+      <div class="col visual-frame media-fit">
+        <img src="assets/img/m05-skill-structure.png" alt="Pacchetto skill con manifest, trigger, istruzioni, script e risorse">
+      </div>
+    </div>
+    <aside class="notes">
+      Skill = modularità per il comportamento. Buon punto per menzionare che questo stesso progetto
+      usa le skill.
+    </aside>
+  </section>
+
+  <section>
+    <h2>Strumenti - azioni che il modello può compiere</h2>
+    <div class="cols">
+      <div class="col stack-sm">
+        <p style="font-size:.72em;">Uno strumento è un'azione concreta: l'agente indica quale strumento usare e con quali input, un programma esterno lo esegue, poi il risultato torna nel contesto.</p>
+        <div class="tool-flow-mini" style="font-size:.72em;">
+          <div class="mini-card"><strong>Quale strumento</strong><span>es. "leggi PDF"</span></div>
+          <div class="mini-card"><strong>Quali input</strong><span>il file e le pagine da leggere</span></div>
+          <div class="mini-card"><strong>Cosa torna</strong><span>testo e tabelle, pronti da usare</span></div>
+        </div>
+        <div class="caption-row" style="grid-template-columns:1fr 1fr;">
+          <div class="mini-card"><strong>Formati</strong><span>PDF, XLSX, DOCX, PPTX, CSV, immagini, audio.</span></div>
+          <div class="mini-card"><strong>Risultato</strong><span>Il contenuto interpretato torna come contesto strutturato su cui il modello può ragionare.</span></div>
+        </div>
+      </div>
+      <div class="col visual-frame media-fit">
+        <img src="assets/img/m05-tools-file-formats.png" alt="Chiamate a strumenti procedurali che aprono formati di file come PDF, fogli di calcolo e documenti">
+      </div>
+    </div>
+    <p class="footnote">Le skill plasmano come l'agente si comporta. Gli strumenti gli danno procedure e accesso ai formati di file.</p>
+    <aside class="notes">
+      Lo schema è il contratto. Anticipa MCP come il modo standard di esporre strumenti fra sistemi.
+    </aside>
+  </section>
+
+</section>
