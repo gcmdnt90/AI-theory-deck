@@ -14,6 +14,8 @@
   <!-- math: KaTeX CSS is injected by the reveal math plugin from vendor/katex/dist -->
   <!-- custom AI-Translator theme (overrides) -->
   <link rel="stylesheet" href="css/theme.css?v=light-revision-6-bilingual">
+  <!-- M2-M5 instruments stylesheet, stamped by build.mjs -->
+  <!-- {{INSTRUMENT_CSS}} -->
 
   <style>
     /* Language toggle — fixed, on every slide, above the deck. */
@@ -72,6 +74,10 @@
        A prompt with `paste_file` renders the real text instead of a [PASTE …] hole. -->
   <script id="demo-files" type="application/json">{{DEMO_FILES}}</script>
 
+  <!-- Instrument data (WIDGETS.md): widgets/data/*.json and widgets/captures.json,
+       inlined by build.mjs so the widgets run from file:// with no fetch. -->
+<!-- {{INSTRUMENT_DATA}} -->
+
   <!-- 1) Decide language and inject the matching deck BEFORE Reveal/widgets run.
        document.documentElement.lang is read by theory-widgets.js, so it must be
        set here first. -->
@@ -80,6 +86,8 @@
       // Which edition this file is: 'sme' (index.html) or 'academic'
       // (academic.html). Read by the version-switch slide.
       document.documentElement.dataset.edition = '{{EDITION}}';
+      // '1' only in preview.html (never published): enables the variant switcher.
+      document.documentElement.dataset.preview = '{{PREVIEW}}';
 
       // localStorage throws (not returns null) on file:// opaque origins and
       // in strict privacy modes. Unguarded, that exception happens BEFORE the
@@ -126,6 +134,8 @@
   <script src="vendor/reveal/plugin/math/math.js"></script>
   <script src="widgets/bpe-cl100k.js?v=cl100k-1"></script>
   <script src="widgets/theory-widgets.js?v=light-revision-6-bilingual"></script>
+  <!-- M2-M5 instruments: core first, one file per widget, preview switcher last. -->
+<!-- {{INSTRUMENT_SCRIPTS}} -->
   <script>
     Reveal.initialize({
       hash: true,

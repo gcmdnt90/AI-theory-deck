@@ -1,0 +1,99 @@
+<title>M2 reasoning __MODE__ __LANG__</title>
+<style>
+#stage{font-family:'Inter','Geist',system-ui,sans-serif;color:#243044}
+.qb{position:absolute;left:-860px;top:40px;width:780px;border-radius:30px;background:#f4f8fb;border:3px solid #d9e1ea;box-sizing:border-box;padding:26px 34px;font-size:48px;font-weight:600;line-height:1.22}
+.add{display:block;margin-top:14px;font-size:44px;font-weight:700;color:#8366c8}
+.tg{position:absolute;left:-860px;top:372px;display:flex;align-items:center;gap:26px;font-size:44px;font-weight:600;white-space:nowrap}
+.sw{position:relative;width:118px;height:64px;border-radius:32px;background:#d9e1ea;flex:none}
+.knob{position:absolute;top:7px;left:7px;width:50px;height:50px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.18)}
+.lab{position:absolute;left:-860px;top:486px;width:780px;font-size:38px;font-weight:700;line-height:1.25}
+.blk{position:absolute;left:20px;top:40px;width:840px;border-radius:26px;box-sizing:border-box;overflow:hidden}
+.bh{position:absolute;left:30px;top:22px;display:flex;align-items:center;gap:16px;font-size:40px;font-weight:700;white-space:nowrap}
+.sk{position:absolute;height:22px;border-radius:11px}
+.hd{position:absolute;font-size:40px;font-weight:800;white-space:nowrap}
+.num{position:absolute;width:52px;height:52px;border-radius:50%;color:#fff;font-size:30px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.spin{width:34px;height:34px;border-radius:50%;border:5px solid rgba(21,151,181,.25);border-top-color:#1597b5;box-sizing:border-box}
+</style>
+<div data-slot="shape">
+  <div class="L" id="Lmain">
+    <div class="qb" id="qb"><span id="qt"></span><span class="add" id="add"></span></div>
+    <div class="tg" id="tg"><div class="sw" id="sw"><div class="knob" id="knob"></div></div><span id="tgl"></span></div>
+    <div class="lab" id="lab"></div>
+    <div id="right"></div>
+  </div>
+</div><!--/shape-->
+<script>
+const LANG='__LANG__', MODE='__MODE__';
+const TX={
+ it:{q:'Quale delle quattro bozze è la migliore?',add:'Prima elenca i criteri, poi decidi.',sw:'Ragionamento esteso',think:'Pensiero',ans:'Risposta',crit:'Criteri',dec:'Decisione',
+     labT:'modalità del modello · nessuna parola in più nel prompt',labP:'interruttore spento · i passaggi sono normale output'},
+ en:{q:'Which of the four drafts is the best?',add:'List the criteria first, then decide.',sw:'Extended thinking',think:'Thinking',ans:'Answer',crit:'Criteria',dec:'Decision',
+     labT:'a mode of the model · no extra words in the prompt',labP:'switch off · the steps are ordinary output'}
+}[LANG];
+const $=id=>document.getElementById(id);
+const CY='#1597b5', VI='#8366c8', LN='#d9e1ea', INK='#243044';
+const TR=MODE==='trained';
+const typed=(s,t,a,b)=>s.slice(0,Math.round(s.length*M.clamp((t-a)/(b-a))));
+const vset=(el,v)=>M.apply(el,v);
+$('lab').style.color=TR?CY:VI; M.setText($('lab'),TR?TX.labT:TX.labP); M.setText($('tgl'),TX.sw);
+
+// right column
+let R='';
+if(TR){
+  R+=`<div class="blk" id="blk" style="background:rgba(21,151,181,.08);border:3px solid rgba(21,151,181,.35)">
+        <div class="bh" style="color:${CY}"><div class="spin" id="spin"></div><span>${TX.think}</span></div>
+        <div style="position:absolute;left:30px;top:88px;right:30px;bottom:14px;overflow:hidden"><div id="th" style="position:absolute;left:0;top:8px;width:780px;height:0"></div></div></div>
+      <div class="hd" id="ah" style="left:20px;top:0;color:${INK}">${TX.ans}</div>
+      <div id="as"></div>`;
+}else{
+  R+=`<div class="hd" id="ch" style="left:20px;top:40px;color:${VI}">${TX.crit}</div>
+      ${[0,1,2].map(i=>`<div class="num" id="n${i}" style="left:20px;top:${118+i*82}px;background:${VI}">${i+1}</div><div class="sk" id="c${i}" style="left:96px;top:${133+i*82}px;background:#e3e8ef;width:0"></div>`).join('')}
+      <div class="hd" id="dh" style="left:20px;top:372px;color:${INK}">${TX.dec}</div>
+      <div id="as"></div>`;
+}
+$('right').innerHTML=R;
+const ANS_TOP=TR?330:450, AW=TR?[760,690,520]:[720,560];
+$('as').innerHTML=AW.map((w,i)=>`<div class="sk" id="a${i}" style="left:20px;top:${ANS_TOP+70+i*44}px;background:#e3e8ef;width:0"></div>`).join('');
+if(TR){ $('ah').style.top=ANS_TOP+'px';
+  const TH=[700,640,720,560,690,610,740,520,660,700,580,690];
+  $('th').innerHTML=TH.map((w,i)=>`<div class="sk" id="h${i}" style="left:0;top:${i*42}px;width:${w}px;background:rgba(21,151,181,.25)"></div>`).join('');
+}
+
+// timeline
+const Q=[0.3,1.5], CLICK=2.1, SWON=TR?CLICK:99, ADD=[2.0,3.4];
+const TH0=2.7, TH1=6.4;                 // thinking streams, then collapses
+const C0=3.9;                           // prompted: criteria
+const A0=TR?7.0:7.4;                    // answer
+const knob=M.track(0,[[SWON,1,M.FAST]]);
+const blkH=M.track(0,[[TH0,250,M.MORPH],[TH1,96,M.MORPH]]);
+M.scene({
+  W:1920,H:720,bg:'#fbfaf6',T:12,intro:0.1,
+  SH:{p:{w:1840,h:660,r:36,bg:'#FFFFFF',cam:1}},
+  start:'p', SEQ:[],
+  layers:[{el:'Lmain',tin:0.1,tout:null,anchor:'t',update:(t)=>{
+    M.setText($('qt'),typed(TX.q,t,Q[0],Q[1]));
+    M.setText($('add'),TR?'':typed(TX.add,t,ADD[0],ADD[1]));
+    $('add').style.display=TR||t<ADD[0]?'none':'block';
+    $('qb').style.borderColor=(!TR&&t>=ADD[0])?'rgba(131,102,200,.6)':LN;
+    vset($('tg'),M.vis(t,0.9,null));
+    const k=M.clamp(knob(t)); $('knob').style.left=(7+54*k)+'px';
+    $('sw').style.background=k>0.5?CY:LN; $('tgl').style.color=TR?INK:'#9aa5b3';
+    vset($('lab'),M.vis(t,TR?3.0:3.6,null));
+    if(TR){
+      const h=blkH(t); const b=$('blk'); b.style.height=Math.max(0,h)+'px'; b.style.display=t<TH0?'none':'';
+      const off=Math.max(0,(t-TH0-0.5))*70;          // lines scroll up while thinking
+      $('th').style.transform=`translateY(${-Math.min(off,260)}px)`;
+      document.querySelectorAll('#th .sk').forEach((e,i)=>{e.style.opacity=M.clamp((t-TH0-0.25*i)/0.3)*(t<TH1?1:0);});
+      $('spin').style.transform=`rotate(${t*360}deg)`; $('spin').style.borderTopColor=t<TH1?CY:'rgba(21,151,181,.25)';
+      vset($('ah'),M.vis(t,A0-0.2,null));
+    }else{
+      vset($('ch'),M.vis(t,C0,null));
+      [0,1,2].forEach(i=>{vset($('n'+i),M.vis(t,C0+0.35+0.6*i,null)); $('c'+i).style.width=([620,560,600][i]*M.eio((t-C0-0.45-0.6*i)/0.5))+'px';});
+      vset($('dh'),M.vis(t,A0-0.2,null));
+    }
+    AW.forEach((w,i)=>$('a'+i).style.width=(w*M.eio((t-A0-0.15*i)/0.5))+'px');
+  }}],
+  cursor:{size:46,clicks:TR?[CLICK]:[],keys:TR?[[0,-150,100],[1.4,-150,100],[2.0,-770,74],[2.8,-150,100],[12,-150,100]]:[[0,-300,280],[12,-300,280]]},
+});
+if(!TR) document.getElementById('cursor').style.display='none';
+</script>

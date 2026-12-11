@@ -18,8 +18,10 @@
  */
 import { readFile, writeFile, readdir, access, mkdir, rm } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
+import { existsSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, join, relative, sep } from 'node:path';
+import { resolveVariants } from './tools/variants.mjs';
 
 const root = dirname(fileURLToPath(import.meta.url));
 
@@ -180,7 +182,9 @@ try {
   const packs = {};
   for (const settore of (await readdir(src, { withFileTypes: true })).filter(d => d.isDirectory()).map(d => d.name)) {
     const bag = {};
-    for (const sub of ['demo', 'demo/catena']) {
+    // regole/ rides along for the 3.1 re-send widget, which pastes the
+    // sector's own house document into its first turn.
+    for (const sub of ['demo', 'demo/catena', 'regole']) {
       let names = [];
       try { names = await readdir(join(src, settore, ...sub.split('/'))); } catch { continue; }
       for (const name of names) {
@@ -246,6 +250,84 @@ for (const rel of ['css/theme.css', 'widgets/theory-widgets.js', 'widgets/bpe-cl
   else console.log(`[cache] ${rel} -> ?v=${v}`);
 }
 
+/* ------------------------------------------------------------------ *
+ * Instruments (WIDGETS.md): the M2-M5 widgets.
+ *
+ * widgets/instruments/*.js are picked up automatically - core.js first, the
+ * preview-only variants.js last - each with its own content hash, like the
+ * files above. Their data is inlined for the same file:// reason as the
+ * prompts: widgets/data/*.json and widgets/captures.json.
+ * ------------------------------------------------------------------ */
+const instrDir = join(root, 'widgets', 'instruments');
+let instrFiles = [];
+try {
+  instrFiles = (await readdir(instrDir)).filter((f) => f.endsWith('.js')).sort((a, b) => {
+    const rank = (f) => (f === 'core.js' ? 0 : f === 'variants.js' ? 2 : 1);
+    return rank(a) - rank(b) || a.localeCompare(b);
+  });
+} catch { console.warn('[instruments] widgets/instruments/ not found - no M2-M5 widgets.'); }
+const instrScripts = [];
+for (const f of instrFiles) {
+  const rel = `widgets/instruments/${f}`;
+  instrScripts.push(`  <script src="${rel}?v=${await stamp(rel)}"></script>`);
+}
+const instrCss = `  <link rel="stylesheet" href="css/instruments.css?v=${await stamp('css/instruments.css')}">`;
+console.log(`[instruments] ${instrFiles.length} script(s): ${instrFiles.join(', ')}`);
+
+const readJson = async (rel, fallback) => {
+  try { return JSON.parse(await readFile(join(root, rel), 'utf8')); }
+  catch (err) {
+    if (err.code !== 'ENOENT') console.warn(`[instruments] ${rel} is not valid JSON - ignored. ${err.message}`);
+    return fallback;
+  }
+};
+// JSON inside <script> must not be able to close the tag.
+const inlineJson = (id, obj) =>
+  `  <script type="application/json" id="${id}">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+
+const instrData = [];
+const dataDir = join(root, 'widgets', 'data');
+const dataPresent = new Set();
+try {
+  for (const f of (await readdir(dataDir)).filter((n) => n.endsWith('.json')).sort()) {
+    const name = f.replace(/\.json$/, '');
+    const obj = await readJson(`widgets/data/${f}`, null);
+    if (!obj) continue;
+    dataPresent.add(name);
+    instrData.push(inlineJson(`instr-data-${name}`, obj));
+  }
+} catch { /* no data dir yet */ }
+
+const captures = await readJson('widgets/captures.json', { captures: [] });
+const captureList = Array.isArray(captures.captures) ? captures.captures : [];
+instrData.push(inlineJson('instr-captures', captures));
+{
+  const SIX_MONTHS = 183 * 24 * 3600 * 1000;
+  const stale = captureList.filter((c) => c.date && Date.now() - Date.parse(c.date) > SIX_MONTHS);
+  if (stale.length) console.warn(`[captures] ${stale.length} capture(s) older than six months - re-record them here AND in Banco: ${[...new Set(stale.map((c) => c.id))].join(', ')}`);
+  console.log(`[captures] ${captureList.length} capture(s) inlined${dataPresent.size ? `; data: ${[...dataPresent].join(', ')}` : ''}.`);
+}
+
+/* A variant slide can declare what its new version needs:
+ *   data-requires="media:assets/video/x.mp4 data:retrieval"
+ * If any of it is missing the published build keeps the slide on "old". */
+function pendingOf(openTag) {
+  const m = /\sdata-requires="([^"]*)"/.exec(openTag);
+  if (!m) return null;
+  const missing = m[1].split(/\s+/).filter(Boolean).filter((req) => {
+    const [kind, name] = req.split(':');
+    if (kind === 'captures') return !captureList.some((c) => c.widget === name);
+    if (kind === 'data') return !dataPresent.has(name);
+    // media:<path> - a recording or image the widget plays (2.3), relative to the deck root.
+    if (kind === 'media') return !existsSync(join(root, req.slice(req.indexOf(':') + 1)));
+    return true;
+  });
+  return missing.length ? `missing ${missing.join(', ')}` : null;
+}
+
+const variantsFile = await readJson('widgets/variants.json', { slides: {} });
+const variantModes = variantsFile.slides || {};
+
 for (const ed of editions) {
   const base = join(root, ed.dir);
   try {
@@ -257,18 +339,48 @@ for (const ed of editions) {
   const en = await assembleDeck(base, `${ed.id}:en`);
   const it = await assembleDeck(join(base, 'it'), `${ed.id}:it`);
 
-  // Function replacements throughout: slide markup contains $$…$$ (KaTeX) and
-  // $-sequences are special in a string replacement, which would silently
-  // mangle display math into inline math.
-  const out = template
-    .replace('{{DECK_EN}}', () => en)
-    .replace('{{DECK_IT}}', () => it)
-    .replace('{{DEMO_PROMPTS}}', () => demoPrompts)
-    .replace('{{DEMO_FILES}}', () => demoFiles)
-    .replace(/\{\{EDITION\}\}/g, () => ed.id);
+  // Two outputs from the same fragments: the published file, with every
+  // variant slide fixed to its chosen mode and the other version stripped,
+  // and (SME only) preview.html, which keeps both and carries the switcher.
+  // preview.html is git-ignored: it never reaches GitHub Pages.
+  const outputs = [{ file: ed.out, preview: false }];
+  if (ed.id === 'sme') outputs.push({ file: 'preview.html', preview: true });
 
-  await writeFile(join(root, ed.out), out, 'utf8');
-  console.log(`Built ${ed.out} (${ed.label}, bilingual EN + IT).`);
+  for (const o of outputs) {
+    const notes = new Set();
+    const report = (msg) => notes.add(msg);
+    const resolve = (deck) => resolveVariants(deck, {
+      modes: variantModes, strip: !o.preview, isPending: pendingOf, report
+    });
+    const rEn = resolve(en);
+    const rIt = resolve(it);
+    if (rEn.ids.join() !== rIt.ids.join()) {
+      console.warn(`[variants] EN and IT variant slides differ: EN [${rEn.ids.join(', ')}] vs IT [${rIt.ids.join(', ')}]`);
+    }
+    for (const n of notes) console.warn(`[variants] ${o.file}: ${n}`);
+    if (rEn.ids.length) {
+      const summary = rEn.ids.map((id) => `${id}=${rEn.applied[id]}`).join(' ');
+      console.log(`[variants] ${o.file}: ${o.preview ? 'all variants kept' : 'stripped to'} ${summary}`);
+    }
+
+    // Function replacements throughout: slide markup contains $$…$$ (KaTeX) and
+    // $-sequences are special in a string replacement, which would silently
+    // mangle display math into inline math.
+    const out = template
+      .replace('{{DECK_EN}}', () => rEn.html)
+      .replace('{{DECK_IT}}', () => rIt.html)
+      .replace('{{DEMO_PROMPTS}}', () => demoPrompts)
+      .replace('{{DEMO_FILES}}', () => demoFiles)
+      .replace('<!-- {{INSTRUMENT_CSS}} -->', () => instrCss)
+      .replace('<!-- {{INSTRUMENT_DATA}} -->', () => instrData.join('\n'))
+      .replace('<!-- {{INSTRUMENT_SCRIPTS}} -->', () => instrScripts
+        .filter((tag) => o.preview || !tag.includes('instruments/variants.js')).join('\n'))
+      .replace(/\{\{PREVIEW\}\}/g, () => (o.preview ? '1' : '0'))
+      .replace(/\{\{EDITION\}\}/g, () => ed.id);
+
+    await writeFile(join(root, o.file), out, 'utf8');
+    console.log(`Built ${o.file} (${ed.label}${o.preview ? ', PREVIEW - not for publishing' : ''}, bilingual EN + IT).`);
+  }
 }
 
 // Legacy redirect: old links to index.it.html still work and land in Italian.

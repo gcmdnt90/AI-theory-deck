@@ -1369,6 +1369,9 @@
     });
   }
 
+  // The M2-M5 instruments (widgets/instruments/) subscribe to the same sector.
+  window.AITSector = sectorState;
+
   window.addEventListener("DOMContentLoaded", () => {
     sectorState.init(loadDemoData() || {});
     initSectorPicker();

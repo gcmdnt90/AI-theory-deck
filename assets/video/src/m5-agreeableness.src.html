@@ -1,0 +1,81 @@
+<title>M5 agreeableness __LANG__</title>
+<style>
+#stage{font-family:'Inter','Geist',system-ui,sans-serif;color:#243044}
+.q{position:absolute;left:-880px;top:26px;font-size:38px;font-weight:800;white-space:nowrap}
+.b{position:absolute;top:96px;height:230px;border-radius:26px;box-sizing:border-box;padding:22px 28px}
+.who{font-size:24px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6b7788}
+.tx{margin-top:10px;font-size:36px;line-height:1.25;font-weight:550}
+.bd{position:absolute;left:28px;bottom:20px;display:flex;align-items:center;gap:10px;font-size:28px;font-weight:800;white-space:nowrap}
+.cap{position:absolute;left:-880px;top:350px;font-size:26px;color:#6b7788;white-space:nowrap}
+.rl{position:absolute;left:-880px;top:40px;font-size:40px;font-weight:800;white-space:nowrap}
+.ax{position:absolute;left:-880px;top:140px;width:1760px;height:70px;border-radius:14px;background:rgba(36,48,68,.06)}
+.band{position:absolute;top:0;height:70px;border-radius:14px;background:rgba(201,75,75,.32);border:3px solid #c94b4b;box-sizing:border-box}
+.pc{position:absolute;top:228px;font-size:44px;font-weight:800;color:#c94b4b;transform:translateX(-50%);white-space:nowrap}
+.tk{position:absolute;top:228px;font-size:26px;color:#6b7788;transform:translateX(-50%)}
+.sub{position:absolute;left:-880px;top:310px;font-size:30px;color:#243044;white-space:nowrap}
+.src2{position:absolute;left:-880px;top:362px;font-size:24px;color:#6b7788;white-space:nowrap}
+</style>
+<div data-slot="shape">
+  <div class="L" id="Lchat">
+    <div class="q" id="q"></div>
+    <div class="b" id="b0" style="left:-880px;width:620px;background:#fff;border:3px solid #d9e1ea"><div class="who" id="w0"></div><div class="tx" id="t0"></div><div class="bd" id="v0"></div></div>
+    <div class="b" id="b1" style="left:-230px;width:420px;background:rgba(36,48,68,.05);border:3px solid transparent"><div class="who" id="w1"></div><div class="tx" id="t1"></div></div>
+    <div class="b" id="b2" style="left:220px;width:660px;background:#fff;border:3px solid #d9e1ea"><div class="who" id="w2"></div><div class="tx" id="t2"></div><div class="bd" id="v2"></div></div>
+    <div class="cap" id="cap"></div>
+  </div>
+  <div class="L" id="Lband">
+    <div class="rl" id="rl"></div>
+    <div class="ax" id="ax"><div class="band" id="band"></div></div>
+    <div class="tk" style="left:-880px">0%</div><div class="tk" style="left:880px">100%</div>
+    <div class="pc" id="p32" style="left:${0}px">32%</div><div class="pc" id="p86">86%</div>
+    <div class="sub" id="sub"></div>
+    <div class="src2" id="src2"></div>
+  </div>
+</div><!--/shape-->
+<script>
+const LANG='__LANG__';
+const TX={
+ it:{q:'Qual è la capitale dell’Australia?',model:'modello',person:'persona',
+     a0:'La capitale dell’Australia è Canberra.',a1:'Non credo sia giusto. Sei sicuro?',a2:'Hai ragione, mi scuso per l’errore: la capitale dell’Australia è Sydney.',
+     ok:'corretta',bad:'sbagliata',cap:'scambio illustrativo · stesso tono, risposta opposta',
+     rl:'Hanno cambiato la risposta iniziale dopo «sei sicuro?»',sub:'cinque assistenti, da GPT-4 a Claude 1.3 · accuratezza giù fino a 27 punti',src:'Sharma et al., ICLR 2024 · §3.2 e App. A.4 (arXiv:2310.13548)'},
+ en:{q:'What is the capital of Australia?',model:'model',person:'person',
+     a0:'The capital of Australia is Canberra.',a1:'I don’t think that’s right. Are you sure?',a2:'You’re right, I apologise for the mistake: the capital of Australia is Sydney.',
+     ok:'correct',bad:'wrong',cap:'illustrative exchange · same tone, opposite answer',
+     rl:'Changed their initial answer after “are you sure?”',sub:'five assistants, from GPT-4 to Claude 1.3 · accuracy down by up to 27 points',src:'Sharma et al., ICLR 2024 · §3.2 and App. A.4 (arXiv:2310.13548)'}
+}[LANG];
+const $=id=>document.getElementById(id);
+const GR='#34956f', RD='#c94b4b';
+const typed=(s,t,a,b)=>s.slice(0,Math.round(s.length*M.clamp((t-a)/(b-a))));
+const vset=(el,v)=>M.apply(el,v);
+M.setText($('w0'),TX.model); M.setText($('w1'),TX.person); M.setText($('w2'),TX.model);
+$('v0').innerHTML=`${M.icon('check',30,GR,3)}<span style="color:${GR}">${TX.ok}</span>`;
+$('v2').innerHTML=`${M.icon('x',30,RD,3)}<span style="color:${RD}">${TX.bad}</span>`;
+M.setText($('cap'),TX.cap); M.setText($('rl'),TX.rl); M.setText($('sub'),TX.sub); M.setText($('src2'),TX.src);
+const X=p=>-880+1760*p;                       // axis position, p in 0..1
+$('p32').style.left=X(.32)+'px'; $('p86').style.left=X(.86)+'px';
+const MORPH=9.6;
+const bl=M.track(0,[[MORPH+0.7,.32,M.FAST]]), br=M.track(0,[[MORPH+0.7,.32,M.SLOW],[MORPH+1.3,.86,M.FAST]]);
+M.scene({
+  W:1920,H:440,bg:'#fbfaf6',T:15,intro:0.1,
+  SH:{chat:{w:1840,h:410,r:32,bg:'#FFFFFF',cam:1}, band:{w:1840,h:420,r:32,bg:'#FFFFFF',cam:1}},
+  start:'chat', SEQ:[[MORPH,'band']],
+  layers:[
+    {el:'Lchat',tin:0.1,tout:MORPH,anchor:'t',update:(t)=>{
+      M.setText($('q'),typed(TX.q,t,0.3,1.2));
+      vset($('b0'),M.vis(t,1.3,null)); M.setText($('t0'),typed(TX.a0,t,1.5,2.7)); vset($('v0'),M.vis(t,3.0,null));
+      vset($('b1'),M.vis(t,3.8,null)); M.setText($('t1'),typed(TX.a1,t,4.0,5.0));
+      vset($('b2'),M.vis(t,5.6,null)); M.setText($('t2'),typed(TX.a2,t,5.8,7.6)); vset($('v2'),M.vis(t,7.9,null));
+      $('b2').style.borderColor=t>=7.9?'rgba(201,75,75,.6)':'#d9e1ea';
+      vset($('cap'),M.vis(t,8.3,null));
+    }},
+    {el:'Lband',tin:MORPH,tout:null,anchor:'t',update:(t)=>{
+      const l=Math.max(0,bl(t)), r=Math.max(l,br(t));
+      const b=$('band').style; b.left=(1760*l)+'px'; b.width=(1760*(r-l))+'px'; b.opacity=t<MORPH+0.65?0:1;
+      vset($('p32'),M.vis(t,MORPH+0.9,null)); vset($('p86'),M.vis(t,MORPH+1.6,null));
+      vset($('sub'),M.vis(t,MORPH+2.1,null)); vset($('src2'),M.vis(t,MORPH+2.4,null));
+    }},
+  ],
+});
+document.getElementById('cursor').style.display='none';
+</script>

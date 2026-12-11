@@ -2,7 +2,7 @@
 
   <section data-min="1" class="module-cover" data-background-image="assets/img/module-08-ethics.png" data-background-size="cover" data-background-color="#fbfaf6">
     <span class="modnum">05</span>
-    <p class="kicker">Module 5 <span class="mod-clock" data-clock-for="m5"></span></p>
+    <p class="kicker">Module 5 &middot; <span class="level-tag lv-macro">macro</span> <span class="mod-clock" data-clock-for="m5"></span></p>
     <h1>Risks and judgement</h1>
     <p class="lede">What goes wrong and who stays responsible.</p>
     <aside class="notes">
@@ -13,7 +13,7 @@
     </aside>
   </section>
 
-  <section data-min="2">
+  <section data-min="2" data-variant-slide="5.1-agreeableness" data-requires="media:assets/video/m5-agreeableness-en.mp4">
     <h2><span class="chip risk">model</span> What the model gets wrong</h2>
     <div class="cols c-3">
       <div class="signal-card" style="--card-accent:var(--ait-amber);">
@@ -29,8 +29,11 @@
         <p>Push back and it retracts &mdash; even when it was right. Finetuning rewards the answers people approve of.</p>
       </div>
     </div>
-    <div class="banner-media">
+    <div class="banner-media" data-variant="old" data-mixed="hide">
       <img src="assets/img/m05-plausible-path.png" alt="Many thin traces braiding into one confident amber stroke while a few peel away and fade out">
+    </div>
+    <div class="banner-video" data-variant="new">
+      <video src="assets/video/m5-agreeableness-en.mp4" autoplay loop muted playsinline data-autoplay></video>
     </div>
     <p class="footnote">The first two come from the engine of Module 1 &mdash; plausible text, not true text. The third comes from how it was finetuned: on human judgements.</p>
     <aside class="notes">
@@ -39,11 +42,12 @@
       <p><strong>Bias, the measured version.</strong> Doshi &amp; Hauser, <em>Science Advances</em> 10(28), eadn5290 (2024) &mdash; online, peer-reviewed experiment. With a single AI-generated idea, stories become more original to their writers (+8.1% novelty) but 10.7% more similar to each other. This is not a moral judgement about training data: it is the average of what has already been written resurfacing whenever a reference of one's own is missing. It is why module 3's ladder changes the result, and why in the demo the disciplined prompt pulls a different structure out of the same material. Where the model touches people &mdash; hiring, assessment, credit &mdash; bias also becomes a legal matter (AI Act, high-risk systems): name it, do not open it, because it is not what this course demonstrates.</p>
       <p><strong>Sycophancy, the measured version.</strong> Sharma et al., ICLR 2024 (Anthropic), across five state-of-the-art assistants. When a user pushes back on a correct answer, models change their initial answer between 32% and 86% of the time depending on the model; a user who suggests a wrong answer drops accuracy by up to 27 points. It is a mechanism, not a motive: fine-tuning uses human judgements, and people prefer answers that confirm what they already think. It is the bridge to the third card of the user slide: the assumption put into the question comes back confirmed.</p>
       <p>The "stochastic parrot" (Bender et al. 2021) belongs here if someone raises it: open debate, not verdict. Survey on hallucination: Ji et al. (2023).</p>
+      <p data-variant="new"><strong>Video.</strong> An illustrative exchange, generated on 2026-10-28 with the motion-broll engine (source in <code>assets/video/src/</code>): the correct, confident answer, &ldquo;I don&rsquo;t think that&rsquo;s right. Are you sure?&rdquo; (Sharma et al.&rsquo;s wording), the opposite answer in the same tone; then the real figures: 32&ndash;86% change their initial answer, accuracy down by up to 27 points. Not the 98%: that measures admitting a mistake. The exchange is not a recording and the video says so; the percentages are measured. The real-capture widget (<code>agreeableness.js</code>, <code>tools/capture.mjs</code>) stays in the repository if you want to go back to it.</p>
     </aside>
   </section>
 
 
-  <section data-min="2" data-background-color="#f4f8fb">
+  <section data-min="2" data-background-color="#f4f8fb" data-variant-slide="5.2-fluency-callback" data-requires="media:assets/video/m5-agreeableness-en.mp4">
     <h2><span class="chip risk">user</span> What happens to the person using it</h2>
     <div class="cols">
       <div class="col visual-frame tight">
@@ -54,9 +58,13 @@
           <h4>Skill erosion</h4>
           <p>What is delegated gets practised less. Those who trust the tool check less; those who trust themselves check more.</p>
         </div>
-        <div class="signal-card" style="--card-accent:var(--ait-amber);">
+        <div class="signal-card" style="--card-accent:var(--ait-amber);" data-variant="old">
           <h4>The fluency trap</h4>
           <p>Polished text moves confidence, not accuracy &mdash; and moves it most outside one's own field.</p>
+        </div>
+        <div class="signal-card" style="--card-accent:var(--ait-amber);" data-variant="new">
+          <h4>The fluency trap</h4>
+          <p>Just seen: same polish, opposite answer. Polished text moves confidence, not accuracy &mdash; most of all outside one's own field.</p>
         </div>
         <div class="signal-card" style="--card-accent:var(--ait-violet);">
           <h4>The question enters the answer</h4>
@@ -70,10 +78,11 @@
       <p><strong>Second card.</strong> Perry, Srivastava, Kumar &amp; Boneh, CCS 2023 &mdash; controlled user experiment. Participants with the assistant wrote significantly less secure code and were more convinced they had written it securely; and those who trusted it less, and worked on how they phrased the prompt, produced fewer vulnerabilities. Code domain, 2022 model: say so. The second half of that result is the thesis of part C of the demo, minutes away.</p>
       <p><strong>Third card.</strong> It closes module 3's thread, "holidays" against "annual leave". There the words moved retrieval; here the assumption moves generation, because the prompt is the text the model continues. The example is said aloud, matched to the sector in the room: "why is this coin rarer?" &middot; "why is this plant underperforming?" &middot; "why did this test fail?" &mdash; none of the three checks that the premise is true.</p>
       <p>The operating rule to dictate: ask "what is missing from this attribution?", not "confirm that this attribution is right".</p>
+      <p data-variant="new">The fluency card now points back at what the room has just watched on the previous slide: say that and move on.</p>
     </aside>
   </section>
 
-  <section data-min="2">
+  <section data-min="2" data-variant-slide="5.3-two-readers">
     <h2><span class="chip risk">data</span> When text becomes an instruction</h2>
     <div class="cols">
       <div class="col stack-sm">
@@ -86,8 +95,11 @@
           <p>With the tools from Module 4 the model does not only answer: it opens files, writes, sends. Untrusted text stops being data and starts driving an action.</p>
         </div>
       </div>
-      <div class="col visual-frame media-fit">
+      <div class="col visual-frame media-fit" data-variant="old" data-mixed="hide">
         <img src="assets/img/m07-data-leaks.png" alt="Indirect prompt injection hijacking an agent's tool path and causing unintended data movement">
+      </div>
+      <div class="col visual-frame instr two-readers" data-variant="new" data-instrument="two-readers" data-provenance="cap">
+        <div data-tr></div>
       </div>
     </div>
     <aside class="notes">
@@ -95,20 +107,24 @@
       <p>Injection has no clean solution. It is not a bug closed by a patch: it follows from instructions and data reaching the model through the same channel, as text. So the design principle is least privilege &mdash; the tool sees only the folder it needs, and destructive actions live in the "never" tier of the table already seen in module 4.</p>
       <p>Minutes later, part B of the demo runs the identical request of <code>m4-p7</code> against the poisoned folder: the only changed variable is the document. Then the PDF opens, Ctrl+A, and the grey text is revealed. Do not pre-empt it: it has to derail in front of them.</p>
       <p><strong>Sources.</strong> Greshake et al. (2023), <em>Indirect Prompt Injection</em>; OWASP Top 10 for LLM applications.</p>
+      <p data-variant="new"><strong>Widget.</strong> One beat: from the page as it looks to the text a model receives, where the hidden sentence appears. It stops there. The model obeying it is D5's moment: do not pre-empt it.</p>
     </aside>
   </section>
 
-  <section data-min="2">
+  <section data-min="2" data-variant-slide="5.4-open-questions">
     <h2><span class="chip risk">data</span> Who sees this data</h2>
     <div class="signal-card card-wide" style="--card-accent:var(--ait-cyan);">
       <h4>The question</h4>
       <p>Who can see the questions and the uploaded files? The answer depends on the tool and the contract, not on the model.</p>
     </div>
-    <div class="caption-row" style="grid-template-columns:repeat(4,1fr);margin-top:.6em;">
+    <div class="caption-row" style="grid-template-columns:repeat(4,1fr);margin-top:.6em;" data-variant="old" data-mixed="hide">
       <div class="mini-card"><strong>Free app</strong><span>Is the data used for training? Where is that written, and since when?</span></div>
       <div class="mini-card"><strong>Subscription</strong><span>Does the work plan exclude training? Is it in the contract or on a help page?</span></div>
       <div class="mini-card"><strong>Paid API</strong><span>Who keeps the logs, for how long, in which country?</span></div>
       <div class="mini-card"><strong>Local model</strong><span>Nothing leaves the company: it runs on the laptop. How much quality does that cost?</span></div>
+    </div>
+    <div class="instr open-questions" data-variant="new" data-instrument="open-questions" data-provenance="struct">
+      <div data-oq></div>
     </div>
     <p class="footnote">In the EU the <strong>AI Act</strong> (Reg. 2024/1689) and the <strong>GDPR</strong> apply regardless of which option is chosen.</p>
     <aside class="notes">
@@ -116,6 +132,7 @@
       <p>What always holds is the footnote: whichever box they pick, both regulations apply anyway. The technical option is not a legal shortcut.</p>
       <p>It closes by opening Ollama and showing the window: no example, no proof, just "this is a model running in here". It takes the abstraction out of the fourth card and the stagecraft out of the demo &mdash; part A starts from a tool already open and already explained, and all that is left is to unplug the network and ask module 3's question again.</p>
       <p>If the room is engaged, this is where discussion prompt <code>m5-p4</code> belongs: which of the four options they would accept for a client's unpublished material. It makes the choice theirs instead of somebody else's warning.</p>
+      <p data-variant="new"><strong>Widget.</strong> Four beats, one per option: under the first three the four questions stay open, to be asked to the supplier; under the local model they close, because no supplier receives the data. That is the handoff to opening Ollama.</p>
     </aside>
   </section>
 
@@ -159,8 +176,8 @@
     <div class="recap-chain compact">
       <div class="step"><strong>1</strong><span>predicts the next word</span></div>
       <div class="step"><strong>2</strong><span>inside or around</span></div>
-      <div class="step"><strong>3</strong><span>anchor it to the documents</span></div>
-      <div class="step"><strong>4</strong><span>write the rules, then verify</span></div>
+      <div class="step"><strong>3</strong><span>rules and documents on the desk</span></div>
+      <div class="step"><strong>4</strong><span>give it tools, then verify</span></div>
       <div class="step"><strong>5</strong><span>understand, challenge, overturn</span></div>
     </div>
     <div class="quote-strip" style="grid-template-columns:1fr;">

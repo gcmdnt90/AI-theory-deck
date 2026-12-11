@@ -2112,3 +2112,47 @@ section:has(> .corner-media) > h2 {
 /* A prompt that carries its own pasted material needs the room to show it:
    the demo slide has nothing under the strip but empty space. */
 .demo-panel.has-material pre.demo-prompt-text { font-size: .54em; max-height: 24em; }
+
+/* --- levels of description (2026-10-03): M1-M2 micro, M3-M4 meso, M5 macro.
+       Same three colours as the 2.1 boundary sorter verdicts. --- */
+.lv-micro { --lv: var(--ait-cyan); }
+.lv-meso  { --lv: var(--ait-violet); }
+.lv-macro { --lv: var(--ait-green); }
+.module-cover .kicker .level-tag { color: var(--lv); }
+
+.course-map.map-levels { grid-template-columns: repeat(5, 1fr); row-gap: .35em; }
+.course-map.map-levels .map-node { min-height: 150px; }
+.map-level {
+  border-top: 4px solid var(--lv);
+  color: var(--lv);
+  font-size: .5em;
+  font-weight: 760;
+  letter-spacing: .12em;
+  padding-top: .35em;
+  text-transform: uppercase;
+}
+.map-level b { font-weight: 900; margin-right: .6em; }
+.map-level.lv-micro { grid-column: 1 / span 2; }
+.map-level.lv-meso  { grid-column: 3 / span 2; }
+.map-level.lv-macro { grid-column: 5; }
+@media (max-width: 900px) {
+  .course-map.map-levels { grid-template-columns: 1fr; }
+  .map-level.lv-micro, .map-level.lv-meso, .map-level.lv-macro { grid-column: auto; }
+}
+
+/* --- M3 «Dove vive un'istruzione» + «Quattro mosse» (2026-10-17) --- */
+.reveal .persist-table { border-collapse: collapse; font-size: .5em; margin: .35em 0 .5em; width: 100%; }
+.reveal .persist-table th { border-bottom: 2px solid var(--ait-line); color: var(--ait-muted); font-size: .82em; font-weight: 760; letter-spacing: .1em; padding: .2em .55em; text-align: left; text-transform: uppercase; }
+.reveal .persist-table td { border-bottom: 1px solid var(--ait-line); padding: .32em .55em; vertical-align: top; }
+.reveal .persist-table td .fig { color: var(--ait-muted); display: block; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .82em; margin-top: .15em; }
+.reveal .persist-table tr.is-fixed td { background: rgba(131, 102, 200, .09); }
+.reveal .persist-table tr.is-m4 td { border-bottom-style: dashed; color: var(--ait-muted); }
+.reveal .persist-table .mod-tag { border: 1px solid rgba(131, 102, 200, .5); border-radius: 999px; color: var(--ait-violet); font-size: .72em; font-weight: 760; letter-spacing: .06em; margin-left: .35em; padding: 0 .45em; white-space: nowrap; }
+.persist-slide .cols { gap: .55em; }
+.persist-slide .signal-card p { font-size: .62em; margin: 0; }
+.reveal .persist-table tbody tr:last-child td { border-bottom: 0; }
+.moves-slide .caption-row { gap: .6em; margin-top: .8em; }
+.moves-slide .caption-row .mini-card { padding: .7em .85em; }
+.moves-slide .caption-row .mini-card strong { font-size: .9em; margin-bottom: .2em; }
+.moves-slide .caption-row .mini-card span { font-size: .7em; line-height: 1.35; }
+.moves-slide .caption-row .mini-card span.fig { color: var(--ait-violet); font-size: .5em; margin-top: .55em; }

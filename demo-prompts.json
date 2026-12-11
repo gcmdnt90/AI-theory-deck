@@ -1,7 +1,7 @@
 {
   "_readme": "Prompt database for the demo slides. Edited by humans and AI agents — read PROMPTS.md before changing anything. build.mjs inlines this file into index.html, so the deck still works from file:// with no server. Fields ending in _it are the Italian mirrors; the widget falls back to the English field when a mirror is missing. | Demo prompts are stored as finished sentences: prompts[].variants[<sector id>].text/.text_it. The sectors[].client block is an AUTHORING GUIDE - vocabulary to keep the three sectors consistent - not a runtime template: {{PLACEHOLDERS}} are no longer substituted into prompt text. [SQUARE BRACKETS] mark a hole the speaker fills live; prompts[].paste_it says what to paste.",
-  "version": 7,
-  "updated": "2026-09-12",
+  "version": 8,
+  "updated": "2026-10-17",
   "default_sector": "automation-software",
   "sectors": [
     {
@@ -1589,13 +1589,14 @@
       "module": "M3",
       "title": "The criteria were already written down",
       "title_it": "I criteri erano già scritti",
-      "minutes": 10,
+      "minutes": 13,
       "shape": "ladder",
       "shape_it": "scala",
       "tools": [
         "claude.ai",
         "Claude Project",
-        "Raggy"
+        "Raggy",
+        "ChatGPT"
       ],
       "rungs": [
         {
@@ -1658,15 +1659,71 @@
           "label_it": "riserva: il passaggio"
         }
       ],
-      "lands": "That the same question produces three different answers depending on what the system has available, and that retrieval selects passages by closeness of meaning, returning a result even when the answer is not in the documents.",
-      "lands_it": "Che la stessa domanda produce tre risposte diverse a seconda di che cosa il sistema ha a disposizione, e che il recupero seleziona passaggi per vicinanza di significato, restituendo comunque un risultato quando la risposta non esiste nei documenti.",
-      "watch_for": "Setup: rung 1 a fresh conversation with no files and no active memory; rung 2 a Project with regole/*.md already loaded; rung 3 Raggy indexed over the SAME .md files, with passage display on. Run: beat 1's question on the three rungs in order; then beat 2 to show the retrieved passages; then beat 3, which compares D2's criteria against the text of the documents; the dead branch last. Expected outcome: rung 1 produces an industry answer, coherent and not matching the house documents; rungs 2 and 3 report the internal scale and the list of mandatory fields; rung 3 shows the passages they came from. The dead branch returns irrelevant passages and an answer all the same. If rung 1 refuses to answer: the question has been reworded with \"we\" or with the company name. Produces: demo/catena/d3-fonte.md.",
-      "watch_for_it": "Preparazione: gradino 1 una conversazione nuova senza file e senza memoria attiva; gradino 2 un Progetto con regole/*.md già caricati; gradino 3 Raggy indicizzato sugli STESSI file .md, con la visualizzazione dei passaggi attiva. Esecuzione: la domanda della battuta 1 sui tre gradini in ordine; poi la battuta 2 per mostrare i passaggi recuperati; poi la battuta 3, che confronta i criteri di D2 con il testo dei documenti; il ramo morto per ultimo. Esito atteso: il gradino 1 produce una risposta di settore, coerente e non conforme ai documenti della casa; i gradini 2 e 3 riportano la scala interna e l'elenco dei campi obbligatori; il gradino 3 mostra i passaggi da cui li ha presi. Il ramo morto restituisce passaggi non pertinenti e una risposta comunque formulata. Se il gradino 1 si rifiuta di rispondere: la domanda è stata riformulata con «noi» o con il nome dell'azienda. Prodotto: demo/catena/d3-fonte.md.",
+      "lands": "That a rule given in chat lives only in that conversation, that the same rule written into a project's instructions comes back on every request, and that a chat rule becomes permanent only if the system has a memory tool; then that the same question produces three different answers depending on what the system has available, and that retrieval selects passages by closeness of meaning, returning a result even when the answer is not in the documents.",
+      "lands_it": "Che una regola detta in chat vive solo in quella conversazione, che la stessa regola scritta nelle istruzioni di un progetto torna a ogni richiesta, e che una regola detta in chat diventa permanente solo se il sistema ha uno strumento di memoria; poi che la stessa domanda produce tre risposte diverse a seconda di che cosa il sistema ha a disposizione, e che il recupero seleziona passaggi per vicinanza di significato, restituendo comunque un risultato quando la risposta non esiste nei documenti.",
+      "watch_for": "Setup: A — claude.ai with memory and chat-history reference off; a second, empty Claude Project called \"Rule\"; ChatGPT with memory on in another tab. B — rung 1 a fresh conversation with no files and no active memory; rung 2 a Project with regole/*.md already loaded; rung 3 Raggy indexed over the SAME .md files, with passage display on. Run: A1 and A2 in two new conversations; A3 in the \"Rule\" Project; A4 on ChatGPT. Then B1's question on the three rungs in order; B2 to show the retrieved passages; B3, which compares D2's criteria against the text of the documents; the dead branch last. Expected outcome: A — the \"Source\" line is there in A1, gone in A2, back in A3; in A4 the memory entry appears in the settings. B — rung 1 produces an industry answer, coherent and not matching the house documents; rungs 2 and 3 report the internal scale and the list of mandatory fields; rung 3 shows the passages they came from. The dead branch returns irrelevant passages and an answer all the same. If rung 1 refuses to answer: the question has been reworded with \"we\" or with the company name. If time is short: drop A4, then the dead branch. Produces: demo/catena/d3-fonte.md.",
+      "watch_for_it": "Preparazione: A — claude.ai con memoria e riferimento alle chat precedenti spenti; un secondo Progetto Claude vuoto, chiamato «Regola»; ChatGPT con la memoria attiva in un'altra scheda. B — gradino 1 una conversazione nuova senza file e senza memoria attiva; gradino 2 un Progetto con regole/*.md già caricati; gradino 3 Raggy indicizzato sugli STESSI file .md, con la visualizzazione dei passaggi attiva. Esecuzione: A1 e A2 in due conversazioni nuove; A3 nel Progetto «Regola»; A4 su ChatGPT. Poi la domanda di B1 sui tre gradini in ordine; B2 per mostrare i passaggi recuperati; B3, che confronta i criteri di D2 con il testo dei documenti; il ramo morto per ultimo. Esito atteso: A — la riga «Fonte» c'è in A1, sparisce in A2, torna in A3; in A4 la voce di memoria compare nelle impostazioni. B — il gradino 1 produce una risposta di settore, coerente e non conforme ai documenti della casa; i gradini 2 e 3 riportano la scala interna e l'elenco dei campi obbligatori; il gradino 3 mostra i passaggi da cui li ha presi. Il ramo morto restituisce passaggi non pertinenti e una risposta comunque formulata. Se il gradino 1 si rifiuta di rispondere: la domanda è stata riformulata con «noi» o con il nome dell'azienda. Se il tempo è insufficiente: si toglie A4, poi il ramo morto. Prodotto: demo/catena/d3-fonte.md.",
       "prompts": [
         {
+          "id": "m3-p7",
+          "label": "A1 - A rule given in chat",
+          "label_it": "A1 — Una regola detta in chat",
+          "status": "active",
+          "beat": 1,
+          "tool": "claude.ai — new chat, memory off",
+          "tool_it": "claude.ai — chat nuova, memoria spenta",
+          "text": "From now on, end every answer with a line \"Source:\" followed by the name of the document the information comes from, or \"Source: no document\".\n\nWhat is a context window?",
+          "text_it": "Da qui in avanti chiudi ogni risposta con una riga «Fonte:» seguita dal nome del documento da cui viene l'informazione, oppure «Fonte: nessun documento».\n\nChe cos'è una finestra di contesto?",
+          "note": "New conversation on claude.ai, memory and chat-history reference off. The answer must end with \"Source: no document\": point at it on screen. The rule now sits in the conversation, like any other text.",
+          "note_it": "Conversazione nuova su claude.ai, memoria e riferimento alle chat precedenti spenti. La risposta deve chiudersi con «Fonte: nessun documento»: la si indica a schermo. La regola adesso sta nella conversazione, come qualsiasi altro testo."
+        },
+        {
+          "id": "m3-p8",
+          "label": "A2 - New chat, same question",
+          "label_it": "A2 — Chat nuova, stessa domanda",
+          "status": "active",
+          "beat": 2,
+          "tool": "claude.ai — a second new chat",
+          "tool_it": "claude.ai — una seconda chat nuova",
+          "text": "What is a context window?",
+          "text_it": "Che cos'è una finestra di contesto?",
+          "note": "A second new conversation, the question only. Expected: no \"Source\" line. The rule lived in the first conversation and did not leave it. If the line appears: memory or chat-history reference is on; switch it off and repeat.",
+          "note_it": "Una seconda conversazione nuova, solo la domanda. Esito atteso: nessuna riga «Fonte». La regola stava nella prima conversazione e non ne è uscita. Se la riga compare: la memoria o il riferimento alle chat precedenti sono attivi; si spengono e si ripete."
+        },
+        {
+          "id": "m3-p9",
+          "label": "A3 - The same rule, written outside the chat",
+          "label_it": "A3 — La stessa regola, scritta fuori dalla chat",
+          "status": "active",
+          "beat": 3,
+          "tool": "Claude Project \"Rule\" — project instructions",
+          "tool_it": "Progetto Claude «Regola» — istruzioni del progetto",
+          "text": "End every answer with a line \"Source:\" followed by the name of the document the information comes from, or \"Source: no document\".",
+          "text_it": "Chiudi ogni risposta con una riga «Fonte:» seguita dal nome del documento da cui viene l'informazione, oppure «Fonte: nessun documento».",
+          "note": "Paste the rule into the instructions of an EMPTY Project, not the rung-2 Project: the ladder's rungs must stay identical. Then a new chat inside the Project with A2's question only. Expected: the \"Source\" line comes back without being asked for. Say it: this rule is re-sent with every request and is not compacted; whether it is also followed is module 4.",
+          "note_it": "Si incolla la regola nelle istruzioni di un Progetto VUOTO, non in quello del gradino 2: i gradini della scala devono restare identici. Poi una chat nuova dentro il Progetto con la sola domanda di A2. Esito atteso: la riga «Fonte» torna senza che sia stata chiesta. Da dire: questa regola viene rispedita a ogni richiesta e non viene compattata; che venga anche rispettata è il modulo 4.",
+          "requires": "a second, empty Claude Project for the rule",
+          "requires_it": "un secondo Progetto Claude, vuoto, per la regola"
+        },
+        {
+          "id": "m3-p10",
+          "label": "A4 - \"Remember this\"",
+          "label_it": "A4 — «Ricordatelo»",
+          "status": "active",
+          "beat": 4,
+          "tool": "ChatGPT — memory on",
+          "tool_it": "ChatGPT — memoria attiva",
+          "text": "Remember this for future conversations: end every answer with a line \"Source:\" followed by the name of the document the information comes from, or \"Source: no document\".",
+          "text_it": "Ricordati per le prossime conversazioni: chiudi ogni risposta con una riga «Fonte:» seguita dal nome del documento da cui viene l'informazione, oppure «Fonte: nessun documento».",
+          "note": "On ChatGPT with memory on. Show the memory-updated confirmation, then the saved entry in the settings; then a new chat with A2's question. Two outcomes, both useful: the line appears, or it does not because the system decides what is relevant. The point: the rule given in chat became permanent only because the system has a memory tool and permission to use it. Cut this beat first if time is short. After the demo, delete the memory entry.",
+          "note_it": "Su ChatGPT con la memoria attiva. Si mostra la conferma di memoria aggiornata, poi la voce salvata nelle impostazioni; poi una chat nuova con la domanda di A2. Due esiti, entrambi utili: la riga compare, oppure no perché il sistema decide che cosa è pertinente. Il punto: la regola detta in chat è diventata permanente solo perché il sistema ha uno strumento di memoria e il permesso di usarlo. Battuta da tagliare per prima se il tempo stringe. Dopo la demo si cancella la voce di memoria.",
+          "requires": "ChatGPT with memory on",
+          "requires_it": "ChatGPT con la memoria attiva"
+        },
+        {
           "id": "m3-p1",
-          "label": "1 - The ladder question (all 3 rungs)",
-          "label_it": "1 — La domanda della scala (tutti e 3 i gradini)",
+          "label": "B1 - The ladder question (all 3 rungs)",
+          "label_it": "B1 — La domanda della scala (tutti e 3 i gradini)",
           "status": "active",
           "tool": "same prompt on all three rungs",
           "text": "What {{QUALITY_FIELD}} scale do we use, and what has to appear in every {{DOMAIN_OBJECT}} description?",
@@ -1699,28 +1756,28 @@
               "text_it": "Che classi di specifica usiamo, e che cosa deve comparire in ogni scheda di specifica? Rispondi come se dovessi istruire un project manager nuovo."
             }
           },
-          "beat": 1
+          "beat": 5
         },
         {
           "id": "m3-p2",
-          "label": "Show the retrieved chunks",
-          "label_it": "Mostra i passaggi recuperati",
+          "label": "B2 - Show the retrieved chunks",
+          "label_it": "B2 — Mostra i passaggi recuperati",
           "status": "active",
           "tool": "Raggy",
           "text": "Answer the same question and show me exactly which passages you used.",
           "text_it": "Rispondi alla stessa domanda e mostrami esattamente quali passaggi hai usato.",
-          "note": "Open the retrieved-passages panel on rung 3, before commenting on the answer. The passages stay on screen for beat 3's comparison and for part A of module 5.",
-          "note_it": "Si apre il pannello dei passaggi recuperati sul gradino 3, prima di commentare la risposta. I passaggi restano a schermo per il confronto della battuta 3 e per la parte A del modulo 5.",
+          "note": "Open the retrieved-passages panel on rung 3, before commenting on the answer. The passages stay on screen for beat B3's comparison and for part A of module 5.",
+          "note_it": "Si apre il pannello dei passaggi recuperati sul gradino 3, prima di commentare la risposta. I passaggi restano a schermo per il confronto della battuta B3 e per la parte A del modulo 5.",
           "requires": "a Claude Project with regole/ uploaded",
           "requires_it": "un Progetto Claude con la cartella regole/ caricata",
-          "beat": 2
+          "beat": 6
         },
         {
           "id": "m3-p6",
-          "label": "3 - What had we guessed right?",
-          "label_it": "3 — Che cosa avevamo indovinato?",
+          "label": "B3 - What had we guessed right?",
+          "label_it": "B3 — Che cosa avevamo indovinato?",
           "status": "active",
-          "beat": 3,
+          "beat": 7,
           "tool": "Raggy — rung 3, paste the criteria of D2",
           "paste": "demo/catena/d2-criteri.md (the criteria the model and the room wrote in D2)",
           "paste_it": "demo/catena/d2-criteri.md (i criteri che il modello e la sala hanno scritto in D2)",
@@ -1756,8 +1813,8 @@
         },
         {
           "id": "m3-p5",
-          "label": "4 - The question with the wrong words",
-          "label_it": "4 — La domanda con le parole sbagliate",
+          "label": "B4 - The question with the wrong words",
+          "label_it": "B4 — La domanda con le parole sbagliate",
           "status": "active",
           "tool": "Raggy",
           "text": "What {{FORBIDDEN_TOPIC}} do we apply, and how must it be stated in the {{DOMAIN_OBJECT}}?",
@@ -1790,7 +1847,7 @@
               "text_it": "Che garanzia diamo su una personalizzazione, e come va indicata nella scheda di specifica?"
             }
           },
-          "beat": 4,
+          "beat": 8,
           "branch": "dead"
         },
         {
