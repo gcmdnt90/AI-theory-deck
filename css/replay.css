@@ -47,3 +47,29 @@
 .rp-sep[hidden] { display: none; }
 .rp-in { animation: rp-in .35s ease-out; }
 @keyframes rp-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* animation */
+.rp-title { font-weight: 700; font-size: 15px; }
+.rp-speed { font-size: 13px; color: var(--ait-muted, #6b7788); }
+.rp-speed select { font: inherit; font-size: 13px; }
+.rp-progress { height: 3px; background: var(--ait-line, #d9e1ea); }
+.rp-progress i { display: block; height: 100%; width: 0; background: var(--ait-cyan, #1597b5); transition: width .4s ease; }
+.rp-ico { margin-right: .35em; font-size: 13px; }
+.rp-time { display: block; text-align: right; font-size: 10.5px; color: var(--ait-muted, #6b7788); font-family: ui-monospace, Consolas, monospace; }
+.rp-wait { color: var(--ait-muted, #6b7788); font-size: 13px; font-style: italic; }
+.rp-wait i { display: inline-block; width: 6px; height: 6px; margin-right: 3px; border-radius: 50%; background: var(--ait-cyan, #1597b5); animation: rp-dot 1s infinite ease-in-out; }
+.rp-wait i:nth-child(2) { animation-delay: .15s; } .rp-wait i:nth-child(3) { animation-delay: .3s; }
+.rp-clock { font-style: normal; font-family: ui-monospace, Consolas, monospace; color: var(--ait-ink, #243044); }
+@keyframes rp-dot { 0%, 80%, 100% { transform: scale(.5); opacity: .4; } 40% { transform: scale(1); opacity: 1; } }
+.rp-typing::after { content: "▍"; color: var(--ait-cyan, #1597b5); animation: rp-blink .8s steps(1) infinite; }
+@keyframes rp-blink { 50% { opacity: 0; } }
+.rp-chip.net.rp-live { animation: rp-net 1s ease-in-out infinite; background: #fff4dc; }
+@keyframes rp-net { 0%, 100% { box-shadow: 0 0 0 0 rgba(227,161,47,.0); } 50% { box-shadow: 0 0 0 4px rgba(227,161,47,.45); } }
+.rp-pulse { animation: rp-in .35s ease-out, rp-glow 1.2s ease-out; }
+@keyframes rp-glow { 0% { box-shadow: 0 0 0 0 rgba(227,161,47,.6); } 100% { box-shadow: 0 0 0 10px rgba(227,161,47,0); } }
+.rp-fonte.rp-pulse { animation: rp-in .35s ease-out, rp-glow-g 1.4s ease-out; }
+@keyframes rp-glow-g { 0% { box-shadow: 0 0 0 0 rgba(52,149,111,.6); } 100% { box-shadow: 0 0 0 10px rgba(52,149,111,0); } }
+.rp-utente.rp-in { animation: rp-slide .45s cubic-bezier(.2,.8,.2,1); }
+@keyframes rp-slide { from { opacity: 0; transform: translateX(30px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .rp-in, .rp-pulse, .rp-wait i, .rp-chip.net.rp-live { animation: none !important; } }
+.rp-cut { display: block; font-size: 11px; color: var(--ait-red, #c94b4b); margin-top: .2rem; }
