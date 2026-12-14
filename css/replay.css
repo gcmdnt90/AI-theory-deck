@@ -153,3 +153,20 @@
 .rp-inline .rp-chip:not(.temp):not(.net) { display: none; }
 .rp-inline .rp-chip.temp { font-size: 13px; padding: 3px 11px; border-color: var(--u-arancio); background: #fff4ef; }
 .rp-inline .rp-chip.temp.off { text-decoration: line-through; color: var(--u-grigio); border-color: var(--u-linea); background: #fff; }
+
+/* Text stays sharp on a scaled Reveal slide: no transforms or smooth scroll
+   inside the panes, which made Chrome raster a pane as a blurry layer. */
+.rp-in, .rp-utente.rp-in { animation: rp-fade .3s ease-out; }
+@keyframes rp-fade { from { opacity: 0; } to { opacity: 1; } }
+.rp-flow { scroll-behavior: auto; }
+
+/* Simulation mode: a quieter head (Jack, 14/12) */
+.demo-slide.has-sim .demo-chain,
+.demo-slide.has-sim .demo-banner,
+.demo-slide.has-sim .demo-shape,
+.demo-slide.has-sim .demo-min { display: none !important; }
+.demo-slide.has-sim .demo-head { margin: 0 0 .25em; padding: 0; border: 0; background: none; min-height: 0; }
+.demo-slide.has-sim .demo-head h2 { font-size: 26px !important; line-height: 1.2; margin: 0; }
+.demo-slide.has-sim .demo-bar { margin: .35em 0 0; opacity: .8; font-size: .9em; }
+.demo-slide.has-sim .demo-bar { padding-right: 64px; }
+.demo-slide.has-sim .rp-inline .rp-box { height: 540px; }

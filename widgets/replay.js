@@ -39,7 +39,7 @@
            risultato: "Risultato dello strumento", fonte: "Contesto recuperato", sistema: "Istruzioni",
            nota: "Nota del sistema" },
     sent: "inviato", dropped: "non applicato", tokens: "token", local: "nessuna rete",
-    error: "Errore", file: "File", full: "Schermo intero", one: "Ingrandisci questa finestra", both: "Torna alle due finestre", openText: "Clic per leggerlo tutto", tools: "Risorse da scaricare", showPrompt: "Prompt", showSim: "Simulazione",
+    error: "Errore", file: "File", full: "Schermo intero", one: "Ingrandisci questa finestra", both: "Torna alle due finestre", openText: "Clic per leggerlo tutto", tools: "Risorse da scaricare", simTitle: "Simulazioni Demo Modulo", showPrompt: "Prompt", showSim: "Simulazione",
     simTag: "Simulazione da interazioni reali registrate con Banco",
     toolerr: "lo strumento risponde con un errore", nofile: "File inesistente: ",
     notes: [[/^reasoning tokens not returned by the API: (\d+)/, "Il fornitore non mostra il ragionamento: $1 token nascosti"],
@@ -55,7 +55,7 @@
            risultato: "Tool result", fonte: "Retrieved context", sistema: "Instructions",
            nota: "System note" },
     sent: "sent", dropped: "not applied", tokens: "tokens", local: "no network",
-    error: "Error", file: "File", full: "Full screen", one: "Enlarge this window", both: "Back to both windows", openText: "Click to read it all", tools: "Files to download", showPrompt: "Prompt", showSim: "Simulation",
+    error: "Error", file: "File", full: "Full screen", one: "Enlarge this window", both: "Back to both windows", openText: "Click to read it all", tools: "Files to download", simTitle: "Demo Simulations Module", showPrompt: "Prompt", showSim: "Simulation",
     simTag: "Simulation from real interactions recorded with Banco",
     toolerr: "the tool answers with an error", nofile: "No such file: ",
     notes: [[/^reasoning tokens not returned by the API: (\d+)/, "The provider does not show its reasoning: $1 hidden tokens"],
@@ -232,6 +232,7 @@
       const run = sc.esecuzioni[runIdx];
       grid.style.setProperty("--rp-cols", Math.min(run.riquadri.length, 4));
       grid.classList.remove("rp-solo");
+      setTimeout(() => snapGrid(grid), 0);
       grid.innerHTML = run.riquadri.map(paneHtml).join("");
       const flows = Array.from(grid.querySelectorAll(".rp-flow"));
       // Steps advance all panes together, one message index at a time per
@@ -285,7 +286,9 @@
       shown = target;
       const b = root.querySelector(".rp-progress i"); if (b) b.style.width = (100 * shown / steps.length) + "%";
       if (playing) {
-        if (shown >= steps.length) setPlaying(false);
+        // The last message is still being written: stop once it is done,
+        // not now (stopping finishes every message at once).
+        if (shown >= steps.length) T.later(() => { if (playing) setPlaying(false); }, dur + 50);
         else T.later(() => { if (playing) step(1); }, dur + 350 / SPEED);
       }
       return dur;
@@ -311,6 +314,7 @@
         if (solo) pane.classList.add("rp-one");
         grid.querySelectorAll("[data-rp-max]").forEach((b) => { b.textContent = "⤢"; b.title = S.one; });
         if (solo) { mx.textContent = "⤡"; mx.title = S.both; }
+        snapGrid(grid);
         return;
       }
       const t = e.target.closest(".rp-text");
@@ -381,6 +385,26 @@
     overlay.addEventListener("click", (e) => { if (e.target === overlay) closeOverlay(); });
   }
 
+  // Reveal scales the slide, so a pane can start between two screen pixels and
+  // its text renders washed out (the right one, usually). Nudge the grid's
+  // padding and gap so every pane starts on a whole pixel.
+  function snapGrid(g) {
+    if (!g || !g.closest(".rp-inline") || !window.Reveal || !Reveal.getScale) return;
+    const sc = Reveal.getScale() || 1, d = window.devicePixelRatio || 1;
+    const fx = (x) => (Math.round(x * d) / d - x) / sc;
+    g.style.paddingLeft = ""; g.style.columnGap = "";
+    const panes = () => Array.from(g.querySelectorAll(".rp-pane")).filter((p) => p.offsetParent);
+    if (!panes().length || !g.offsetParent) return;
+    for (let k = 0; k < 4; k++) {
+      const ps = panes();
+      g.style.paddingLeft = (parseFloat(getComputedStyle(g).paddingLeft) + fx(ps[0].getBoundingClientRect().x)) + "px";
+      if (ps.length > 1) g.style.columnGap = (parseFloat(getComputedStyle(g).columnGap) + 2 * fx(ps[1].getBoundingClientRect().x)) + "px";
+    }
+  }
+  const snapAll = () => document.querySelectorAll(".rp-inline .rp-grid").forEach(snapGrid);
+  window.addEventListener("resize", () => setTimeout(snapAll, 100));
+  if (window.Reveal && Reveal.on) { Reveal.on("slidechanged", () => setTimeout(snapAll, 50)); Reveal.on("resize", () => setTimeout(snapAll, 50)); }
+
   /* ---------- demo slides: the simulation is the default content ---------- */
   function attach(slide) {
     if (slide.querySelector(".rp-inline")) return;
@@ -405,7 +429,7 @@
       const beat = current() || "";
       if (!hasBeat(beat)) {
         if (api) { api.destroy(); api = null; }
-        shownBeat = null; slide.classList.remove("has-sim"); back.hidden = true;
+        shownBeat = null; slide.classList.remove("has-sim"); back.hidden = true; simLayout(false);
         return;
       }
       back.hidden = false;
@@ -415,12 +439,29 @@
         if (!list.length) return;
         if (key !== shownBeat) {
           if (api) api.destroy();
-          api = mountPlayer(host, list, { inline: true, onPrompt: () => slide.classList.remove("has-sim") });
+          api = mountPlayer(host, list, { inline: true, onPrompt: () => { slide.classList.remove("has-sim"); simLayout(false); } });
           shownBeat = key;
         }
         slide.classList.add("has-sim");
+        simLayout(true);
       });
     };
+    // In simulation mode the slide is plain: a short title, and the sector and
+    // tools line under the steps instead of above the windows.
+    const h2 = slide.querySelector(".demo-head h2");
+    const strip = slide.querySelector(".prompt-strip");
+    function simLayout(on) {
+      if (h2) {
+        const simT = S.simTitle + " " + (slide.dataset.demo || "").replace(/\D/g, "");
+        if (h2.textContent !== simT) h2.dataset.orig = h2.textContent;
+        if (on && h2.textContent !== simT) h2.textContent = simT;
+        if (!on && h2.dataset.orig && h2.textContent !== h2.dataset.orig) h2.textContent = h2.dataset.orig;
+      }
+      if (on && strip && bar.previousElementSibling !== strip) strip.after(bar);
+      if (!on && host.previousElementSibling !== bar) host.before(bar);
+      setTimeout(() => snapGrid(host.querySelector(".rp-grid")), 30);
+    }
+    back.addEventListener("click", () => simLayout(true));
     const files = slide.querySelector(".demo-files");
     if (files && !slide.querySelector(".rp-toolbox")) {
       const tb = document.createElement("button");
