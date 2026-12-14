@@ -21,7 +21,10 @@
     if (loaded[part]) return;
     loaded[part] = true;
     const tag = document.createElement("script");
-    tag.src = "widgets/data/" + INDEX.dir + "/" + part + ".js";
+    // Same version stamp as the index script, so a re-export is not served from cache.
+    const idx = document.querySelector('script[src*="data/replays.js"]');
+    const ver = idx && idx.getAttribute("src").split("?")[1];
+    tag.src = "widgets/data/" + INDEX.dir + "/" + part + ".js" + (ver ? "?" + ver : "");
     tag.onload = tag.onerror = () => { (waiting[part] || []).forEach((f) => f()); waiting[part] = []; };
     document.head.appendChild(tag);
   }
@@ -36,7 +39,7 @@
            risultato: "Risultato dello strumento", fonte: "Contesto recuperato", sistema: "Istruzioni",
            nota: "Nota del sistema" },
     sent: "inviato", dropped: "non applicato", tokens: "token", local: "nessuna rete",
-    error: "Errore", file: "File", full: "Schermo intero", showPrompt: "Prompt", showSim: "Simulazione",
+    error: "Errore", file: "File", full: "Schermo intero", one: "Ingrandisci questa finestra", both: "Torna alle due finestre", openText: "Clic per leggerlo tutto", tools: "Risorse da scaricare", showPrompt: "Prompt", showSim: "Simulazione",
     simTag: "Simulazione da interazioni reali registrate con Banco",
     toolerr: "lo strumento risponde con un errore", nofile: "File inesistente: ",
     notes: [[/^reasoning tokens not returned by the API: (\d+)/, "Il fornitore non mostra il ragionamento: $1 token nascosti"],
@@ -52,7 +55,7 @@
            risultato: "Tool result", fonte: "Retrieved context", sistema: "Instructions",
            nota: "System note" },
     sent: "sent", dropped: "not applied", tokens: "tokens", local: "no network",
-    error: "Error", file: "File", full: "Full screen", showPrompt: "Prompt", showSim: "Simulation",
+    error: "Error", file: "File", full: "Full screen", one: "Enlarge this window", both: "Back to both windows", openText: "Click to read it all", tools: "Files to download", showPrompt: "Prompt", showSim: "Simulation",
     simTag: "Simulation from real interactions recorded with Banco",
     toolerr: "the tool answers with an error", nofile: "No such file: ",
     notes: [[/^reasoning tokens not returned by the API: (\d+)/, "The provider does not show its reasoning: $1 hidden tokens"],
@@ -90,16 +93,16 @@
 
   const APP = IT ? { ollama: "Modello locale (Ollama)", anthropic: "Claude (API)", openai: "OpenAI (API)", google: "Gemini (API)" }
                  : { ollama: "Local model (Ollama)", anthropic: "Claude (API)", openai: "OpenAI (API)", google: "Gemini (API)" };
-  const chipText = (t) => IT ? t : String(t).replace(/ sì$/, " yes");
+  const chipText = (t) => IT ? String(t).replace(/^temperature\b/, "temperatura") : String(t).replace(/ sì$/, " yes");
   function paneHtml(r) {
     const chips = (r.stato || []).map((c) =>
-      `<span class="rp-chip${c.off ? " off" : ""}" title="${esc(c.off ? S.dropped + ": " + (c.motivo || "") : S.sent)}">${esc(chipText(c.testo))}</span>`).join("");
+      `<span class="rp-chip${c.off ? " off" : ""}${/^temperat/i.test(c.testo) ? " temp" : ""}" title="${esc(c.off ? S.dropped + ": " + (/temperature/.test(c.motivo || "") ? (IT ? "questo modello non accetta la temperatura" : "this model does not take a temperature") : (c.motivo || "")) : S.sent)}">${esc(chipText(c.testo))}</span>`).join("");
     const egress = Array.from(new Set((r.chat || []).flatMap((c) => c.egress || [])));
     const net = r.provider === "ollama" ? `<span class="rp-chip net local">${S.local}</span>`
       : egress.map((h) => `<span class="rp-chip net">→ ${esc(h)}</span>`).join("");
     const reg = r.registrazione || {};
     return `<div class="rp-pane">
-      <div class="rp-head"><span class="rp-app">${esc(APP[r.provider] || r.app)} <span class="rp-model">${esc(r.modello)}</span></span><span class="rp-chips">${chips}${net}</span></div>
+      <div class="rp-head"><span class="rp-app">${esc(APP[r.provider] || r.app)} <span class="rp-model">${esc(r.modello)}</span></span><span class="rp-chips">${chips}${net}<button type="button" class="rp-max" data-rp-max title="${S.one}">⤢</button></span></div>
       <div class="rp-flow"></div>
       <div class="rp-foot">${(r.uso && (r.uso.input || r.uso.output)) ? `${r.uso.input}+${r.uso.output} ${S.tokens} · ${r.latenza_s}s · ` : ""}${esc((reg.data || "").slice(0, 10))} · ${S.file} ${esc(reg.file || "")} · sha256 ${esc((reg.sha256 || "").slice(0, 12))}${r.errore ? `<br><span class="rp-err">${S.error}: ${esc(r.errore)}</span>` : ""}</div>
     </div>`;
@@ -228,6 +231,7 @@
     function build() {
       const run = sc.esecuzioni[runIdx];
       grid.style.setProperty("--rp-cols", Math.min(run.riquadri.length, 4));
+      grid.classList.remove("rp-solo");
       grid.innerHTML = run.riquadri.map(paneHtml).join("");
       const flows = Array.from(grid.querySelectorAll(".rp-flow"));
       // Steps advance all panes together, one message index at a time per
@@ -297,6 +301,21 @@
     const tabs = root.querySelector(".rp-tabs");
     tabs.innerHTML = list.length > 1 ? list.map((s, i) =>
       `<button type="button" data-sc="${i}" aria-pressed="${s === sc}">${esc((IT ? s.title_it : s.title) || s.title || s.scenario)}</button>`).join("") : "";
+    grid.addEventListener("click", (e) => {
+      const mx = e.target.closest("[data-rp-max]");
+      if (mx) {
+        const pane = mx.closest(".rp-pane");
+        const solo = !pane.classList.contains("rp-one");
+        grid.querySelectorAll(".rp-pane").forEach((p) => p.classList.remove("rp-one"));
+        grid.classList.toggle("rp-solo", solo);
+        if (solo) pane.classList.add("rp-one");
+        grid.querySelectorAll("[data-rp-max]").forEach((b) => { b.textContent = "⤢"; b.title = S.one; });
+        if (solo) { mx.textContent = "⤡"; mx.title = S.both; }
+        return;
+      }
+      const t = e.target.closest(".rp-text");
+      if (t && t.scrollHeight > t.clientHeight + 4 || t && t.classList.contains("rp-open")) t.classList.toggle("rp-open");
+    });
     tabs.addEventListener("click", (e) => {
       const b = e.target.closest("[data-sc]"); if (!b) return;
       setPlaying(false); sc = list[+b.dataset.sc]; runIdx = 0;
@@ -402,6 +421,17 @@
         slide.classList.add("has-sim");
       });
     };
+    const files = slide.querySelector(".demo-files");
+    if (files && !slide.querySelector(".rp-toolbox")) {
+      const tb = document.createElement("button");
+      tb.type = "button"; tb.className = "rp-toolbox"; tb.title = S.tools; tb.setAttribute("aria-label", S.tools);
+      tb.textContent = "🧰";
+      tb.addEventListener("click", (e) => { e.stopPropagation(); slide.classList.toggle("rp-tools-open"); });
+      slide.appendChild(tb);
+      slide.addEventListener("click", (e) => {
+        if (!e.target.closest(".demo-files") && !e.target.closest(".rp-toolbox")) slide.classList.remove("rp-tools-open");
+      });
+    }
     slide._replayRefresh = refresh;
     new MutationObserver(refresh).observe(slide.querySelector(".prompt-strip") || slide,
       { attributes: true, subtree: true, attributeFilter: ["aria-pressed"] });

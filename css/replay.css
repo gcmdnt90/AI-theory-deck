@@ -107,3 +107,49 @@
 .rp-inline .rp-grid { padding: 8px 10px 10px; gap: 10px; }
 .rp-inline .rp-msg { font-size: 13px; padding: 8px 11px; }
 .rp-inline .rp-tabs button { max-width: 22em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Closer to Uni3: on the slide, the conversation is the content. Bigger
+   type, quieter chrome; provenance stays in the full-screen view. */
+.rp-inline .rp-box { background: transparent; border: 0; height: 486px; }
+.rp-inline .rp-progress { display: none; }
+.rp-inline .rp-top { padding: 0 0 .45rem; gap: .35rem; }
+.rp-inline .rp-badge, .rp-inline .rp-speed, .rp-inline [data-rp=all] { display: none; }
+.rp-inline .rp-grid { padding: 0; gap: 14px; }
+.rp-inline .rp-pane { border-radius: 18px; }
+.rp-inline .rp-head { padding: 9px 16px; }
+.rp-inline .rp-app { font-size: 16px; }
+.rp-inline .rp-flow { padding: 14px 18px; gap: 11px; }
+.rp-inline .rp-msg { font-size: 16px; line-height: 1.4; padding: 10px 15px; }
+.rp-inline .rp-grid[style*="--rp-cols: 3"] .rp-msg, .rp-inline .rp-grid[style*="--rp-cols:3"] .rp-msg,
+.rp-inline .rp-grid[style*="--rp-cols: 4"] .rp-msg, .rp-inline .rp-grid[style*="--rp-cols:4"] .rp-msg { font-size: 13.5px; }
+.rp-inline .rp-foot { display: none; }
+.rp-inline .rp-strumento, .rp-inline .rp-nota { font-size: 13px; }
+.rp-inline .rp-risultato { font-size: 11.5px; }
+
+/* One window enlarged inside the player */
+.rp-max { font: inherit; font-size: 13px; line-height: 1; border: 1.5px solid var(--u-linea); background: var(--u-bianco); border-radius: 8px; padding: 2px 6px; cursor: pointer; }
+.rp-max:hover { border-color: var(--u-acc); }
+.rp-grid.rp-solo { grid-template-columns: minmax(0, 1fr); }
+.rp-grid.rp-solo .rp-pane:not(.rp-one) { display: none; }
+/* Long prompts and pasted text: click to read in full */
+.rp-msg .rp-text { cursor: default; }
+.rp-utente .rp-text, .rp-ragionamento .rp-text, .rp-risultato .rp-text, .rp-fonte .rp-text, .rp-sistema .rp-text { cursor: pointer; }
+.rp-msg .rp-text.rp-open { max-height: none !important; overflow: visible; }
+/* At most two windows side by side on a slide */
+.rp-inline .rp-grid { grid-template-columns: repeat(min(var(--rp-cols), 2), minmax(0, 1fr)); }
+.rp-inline .rp-grid.rp-solo { grid-template-columns: minmax(0, 1fr); }
+
+/* Resources behind a toolbox button, bottom right of the demo slide */
+.demo-slide.has-sim .demo-files, .demo-slide .demo-files { display: none !important; }
+.demo-slide.rp-tools-open .demo-files:not([hidden]) {
+  display: flex !important; position: absolute; right: 0; bottom: 64px; z-index: 30; flex-wrap: wrap; gap: .4em;
+  max-width: 70%; padding: .7em .8em; background: #fff; border: 1.5px solid #dfe3eb; border-radius: 14px;
+  box-shadow: 0 12px 30px rgba(20, 23, 31, .14);
+}
+.rp-toolbox { position: absolute; right: 0; bottom: 8px; z-index: 31; font-size: 26px; line-height: 1; width: 48px; height: 48px;
+  border-radius: 50%; border: 1.5px solid #dfe3eb; background: #fff; cursor: pointer; box-shadow: 0 4px 14px rgba(20,23,31,.08); }
+.rp-toolbox:hover, .demo-slide.rp-tools-open .rp-toolbox { border-color: var(--ait-cyan, #1597b5); }
+/* On the slide, only the setting the demo is about, plus where the call went */
+.rp-inline .rp-chip:not(.temp):not(.net) { display: none; }
+.rp-inline .rp-chip.temp { font-size: 13px; padding: 3px 11px; border-color: var(--u-arancio); background: #fff4ef; }
+.rp-inline .rp-chip.temp.off { text-decoration: line-through; color: var(--u-grigio); border-color: var(--u-linea); background: #fff; }
