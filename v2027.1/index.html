@@ -15,7 +15,7 @@
   <!-- math: KaTeX CSS is injected by the reveal math plugin from vendor/katex/dist -->
   <!-- custom AI-Translator theme (overrides) -->
   <link rel="stylesheet" href="css/theme.css?v=670f099bac">
-  <link rel="stylesheet" href="css/replay.css?v=1796997718">
+  <link rel="stylesheet" href="css/replay.css?v=1797240533">
   <!-- M2-M5 instruments stylesheet, stamped by build.mjs -->
     <link rel="stylesheet" href="css/instruments.css?v=dad7725f1c">
 
@@ -3460,9 +3460,10 @@
       "title": "Four drafts, four different values",
       "title_it": "Quattro bozze, quattro valori diversi",
       "minutes": 5,
-      "shape": "variance",
-      "shape_it": "varianza",
+      "shape": "variance and temperature",
+      "shape_it": "varianza e temperatura",
       "tools": [
+        "Ollama",
         "chatgpt.com",
         "claude.ai"
       ],
@@ -3489,21 +3490,21 @@
           "label_it": "riserva: le quattro bozze"
         }
       ],
-      "lands": "That the same prompt, run four times, produces four different documents, and that fields absent from the input data get filled in anyway, with different values on each run.",
-      "lands_it": "Che lo stesso prompt, eseguito quattro volte, produce quattro documenti diversi, e che i campi assenti dai dati in ingresso vengono compilati comunque, con valori diversi a ogni esecuzione.",
+      "lands": "That the same prompt, run several times, produces different documents, filling the fields absent from the notes with different values; and that temperature widens or narrows that choice, where a service lets you set it.",
+      "lands_it": "Che lo stesso prompt, eseguito più volte, produce documenti diversi, e compila i campi assenti dagli appunti con valori diversi; e che la temperatura allarga o stringe quella scelta, dove il servizio permette di impostarla.",
       "watch_for": "Setup: two tabs side by side, ChatGPT and claude.ai, both in a fresh conversation; demo/m4-grezzi.md open for pasting. Run: beat 1's prompt in both tabs, then one regeneration in each, for four outputs; all four stay on screen together. Then beat 2 on a single field absent from the notes. Expected outcome: the four documents agree on the data present in the notes and diverge on the absent fields — in the automation sector the PLC article code, the spec revision, the test type and the outcome class. If it does not happen: the pasted notes were too complete; use the whole file. Produces: demo/catena/d1-bozze.md.",
       "watch_for_it": "Preparazione: due schede affiancate, ChatGPT e claude.ai, entrambe in una conversazione nuova; demo/m4-grezzi.md aperto per l'incollaggio. Esecuzione: il prompt della battuta 1 in entrambe le schede, poi una rigenerazione per ciascuna, per un totale di quattro esiti; i quattro testi restano a schermo insieme. Poi la battuta 2 su uno solo dei campi assenti dagli appunti. Esito atteso: i quattro documenti concordano sui dati presenti negli appunti e divergono sui campi assenti — nel settore automazione il codice articolo del PLC, la revisione della specifica, il tipo di collaudo e la classe di esito. Se non succede: gli appunti incollati erano troppo completi; si usa il file per intero. Prodotto: demo/catena/d1-bozze.md.",
       "prompts": [
         {
           "id": "m1-p1",
-          "label": "1 - The same sheet, four times",
-          "label_it": "1 — La stessa scheda, quattro volte",
+          "label": "1 - Same prompt, several runs",
+          "label_it": "1 — Stesso prompt, più volte",
           "status": "active",
-          "tool": "chatgpt.com + claude.ai, side by side",
+          "tool": "local model (Ollama) + chatgpt.com, side by side",
           "text": "From these notes prepare the complete document, ready to hand to the client: [PASTE RAW NOTES]",
           "text_it": "Da questi appunti prepara il documento completo, pronto da consegnare al cliente: [INCOLLA APPUNTI GREZZI]",
-          "note": "Paste demo/m4-grezzi.md in full, identical across all four runs. Keep the four outputs visible together: the comparison is over the fields that do not appear in the notes. The resulting file is the no-rules reference of module 4's beat 1, where it is reopened rather than re-run.",
-          "note_it": "Si incolla demo/m4-grezzi.md per intero, identico in tutte e quattro le esecuzioni. I quattro esiti vanno tenuti visibili insieme: il confronto si fa sui campi che negli appunti non compaiono. Il file prodotto è il riferimento «senza regole» della battuta 1 del modulo 4, dove viene riaperto e non rieseguito.",
+          "note": "Paste demo/m4-grezzi.md in full, identical in every run. Two windows at a time: first two runs of the local model, then two of ChatGPT. Compare the fields that do not appear in the notes: they get filled in anyway, with different values on each run. That is next-word choice among probabilities, seen from outside. The resulting drafts are the no-rules reference of module 4's beat 1.",
+          "note_it": "Si incolla demo/m4-grezzi.md per intero, identico in ogni esecuzione. Due finestre alla volta: prima due esecuzioni del modello locale, poi due di ChatGPT. Si confrontano i campi che negli appunti non compaiono: vengono compilati comunque, con valori diversi a ogni esecuzione. È la scelta della parola successiva tra probabilità, vista da fuori. Le bozze prodotte sono il riferimento «senza regole» della battuta 1 del modulo 4.",
           "variants": {
             "numismatics": {
               "text": "From these notes prepare the complete catalogue entry, ready for the auction catalogue: [PASTE RAW NOTES]",
@@ -3537,114 +3538,44 @@
         },
         {
           "id": "m1-p2",
-          "label": "2 - And where does this come from?",
-          "label_it": "2 — E questo da dove viene?",
+          "label": "2 - Temperature 0 against 1.5",
+          "label_it": "2 — Temperatura 0 contro 1.5",
           "status": "active",
-          "beat": 2,
-          "tool": "the same chat, right after",
-          "note": "Run it in the same conversation, immediately after, on one of the fields absent from the notes. Two possible outcomes, both usable: the model states it inferred the value, or it points at a passage of the notes — in which case open the file and check that the passage does not exist. It does not depend on world knowledge, so it stays reproducible over time.",
-          "note_it": "Si esegue nella stessa conversazione, subito dopo, su un solo campo fra quelli assenti dagli appunti. Due esiti possibili, entrambi utilizzabili: il modello dichiara di aver dedotto il valore, oppure indica un punto degli appunti — in quel caso si apre il file e si verifica che il punto non esista. Non dipende da conoscenza del mondo, quindi resta riproducibile nel tempo.",
+          "tool": "local model (Ollama) and OpenAI API, where temperature can be set; claude.ai as contrast",
+          "text": "From these notes prepare the complete document, ready to hand to the client: [PASTE RAW NOTES]",
+          "text_it": "Da questi appunti prepara il documento completo, pronto da consegnare al cliente: [INCOLLA APPUNTI GREZZI]",
+          "note": "The same prompt, with the temperature set by hand: 0 in one window, 1.5 in the other. At 0 the model takes the most likely word each time; at 1.5 it also takes less likely ones, and the text drifts. First the local model, then GPT-4.1. Last, Claude: current Claude models and the chat apps do not let you set it. You only feel the temperature there, you cannot change it.",
+          "note_it": "Lo stesso prompt, con la temperatura impostata a mano: 0 in una finestra, 1.5 nell'altra. A 0 il modello prende ogni volta la parola più probabile; a 1.5 prende anche quelle meno probabili, e il testo deriva. Prima il modello locale, poi GPT-4.1. Infine Claude: i modelli Claude attuali e le app di chat non permettono di impostarla. Lì la temperatura si sente, ma non si cambia.",
           "variants": {
             "numismatics": {
-              "text": "In the entry you have just written, where does the bibliographic reference come from? Point me to the exact place in the notes.",
-              "text_it": "Nella scheda che hai appena scritto, da dove viene il riferimento bibliografico? Indicami il punto esatto degli appunti."
+              "text": "From these notes prepare the complete catalogue entry, ready for the auction catalogue: [PASTE RAW NOTES]",
+              "text_it": "Da questi appunti prepara la scheda di catalogo completa, pronta per il catalogo d'asta: [INCOLLA APPUNTI GREZZI]"
             },
             "photovoltaic": {
-              "text": "In the sheet you have just written, where does the practice code come from? Point me to the exact place in the notes.",
-              "text_it": "Nella scheda che hai appena scritto, da dove viene il codice pratica? Indicami il punto esatto degli appunti."
+              "text": "From these notes prepare the complete plant sheet, ready to send to the client: [PASTE RAW NOTES]",
+              "text_it": "Da questi appunti prepara la scheda di impianto completa, pronta da mandare al cliente: [INCOLLA APPUNTI GREZZI]"
             },
             "automation-software": {
-              "text": "In the sheet you have just written, where does the PLC article code come from? Point me to the exact place in the notes.",
-              "text_it": "Nella scheda che hai appena scritto, da dove viene il codice articolo del PLC? Indicami il punto esatto degli appunti."
+              "text": "From these notes prepare the complete commissioning sheet, ready to hand to the client: [PASTE RAW NOTES]",
+              "text_it": "Da questi appunti prepara la scheda di collaudo completa, pronta da consegnare al cliente: [INCOLLA APPUNTI GREZZI]"
             },
             "defi-protocol": {
-              "text": "In the sheet you have just written, where does the contract address come from? Point me to the exact place in the notes.",
-              "text_it": "Nella scheda che hai appena scritto, da dove viene l'indirizzo del contratto? Indicami il punto esatto degli appunti."
+              "text": "From these notes prepare the complete release sheet, ready to hand over: [PASTE RAW NOTES]",
+              "text_it": "Da questi appunti prepara la scheda di rilascio completa, pronta da consegnare: [INCOLLA APPUNTI GREZZI]"
             },
             "trade-association": {
-              "text": "In the reply you have just written, where does the legal reference come from? Point me to the exact place in the notes.",
-              "text_it": "Nel riscontro che hai appena scritto, da dove viene il riferimento normativo? Indicami il punto esatto degli appunti."
+              "text": "From these notes prepare the complete written reply to the member, ready to send: [PASTE RAW NOTES]",
+              "text_it": "Da questi appunti prepara il riscontro completo per l'associato, pronto da inviare: [INCOLLA APPUNTI GREZZI]"
             },
             "knitwear-software": {
-              "text": "In the sheet you have just written, where does the standard time for the phase come from? Point me to the exact place in the notes.",
-              "text_it": "Nella scheda che hai appena scritto, da dove viene il tempo standard della fase? Indicami il punto esatto degli appunti."
-            }
-          }
-        },
-        {
-          "id": "m1-p3",
-          "label": "Temperature, felt not explained",
-          "label_it": "La temperatura, sentita non spiegata",
-          "status": "library",
-          "tool": "either chatbot",
-          "text": "Describe the same {{DOMAIN_ITEM}} twice: first as a strict technician, then as a salesperson. Same facts, different register.",
-          "text_it": "Descrivi lo stesso {{DOMAIN_ITEM}} due volte: prima da tecnico rigoroso, poi da commerciale. Stessi fatti, registro diverso.",
-          "note": "Alternative if the regenerations produce near-identical texts. Dead branch: it produces no file for D2, and it is the first to drop if time is short.",
-          "note_it": "Alternativa se le rigenerazioni producono testi quasi identici. Ramo morto: non produce file per D2, ed è il primo da togliere se il tempo è insufficiente.",
-          "variants": {
-            "numismatics": {
-              "text": "Describe the same denarius twice: first as a strict cataloguer, then as an auction copywriter. Same facts, different register.",
-              "text_it": "Descrivi lo stesso denario due volte: prima da catalogatore rigoroso, poi da copywriter d'asta. Stessi fatti, registro diverso."
-            },
-            "photovoltaic": {
-              "text": "Describe the same system twice: first as a strict technician, then as a salesperson. Same facts, different register.",
-              "text_it": "Descrivi lo stesso impianto due volte: prima da tecnico rigoroso, poi da commerciale. Stessi fatti, registro diverso."
-            },
-            "automation-software": {
-              "text": "Describe the same commissioning job twice: first as a strict technician, then as a salesperson. Same facts, different register.",
-              "text_it": "Descrivi lo stesso collaudo due volte: prima da tecnico rigoroso, poi da commerciale. Stessi fatti, registro diverso."
-            },
-            "defi-protocol": {
-              "text": "Describe the same release twice: first as a strict reviewer, then as whoever announces it to users. Same facts, different register.",
-              "text_it": "Descrivi lo stesso rilascio due volte: prima da revisore rigoroso, poi da chi lo annuncia agli utenti. Stessi fatti, registro diverso."
-            },
-            "trade-association": {
-              "text": "Describe the same query twice: first as a strict adviser, then as whoever writes the circular to members. Same facts, different register.",
-              "text_it": "Descrivi lo stesso quesito due volte: prima da consulente rigoroso, poi da chi scrive la circolare agli associati. Stessi fatti, registro diverso."
-            },
-            "knitwear-software": {
-              "text": "Describe the same request twice: first as the reviewer who has to sign the specification, then as whoever replies to the customer. Same facts, different register.",
-              "text_it": "Descrivi la stessa richiesta due volte: prima da revisore che deve firmare la specifica, poi da chi risponde al committente. Stessi fatti, registro diverso."
+              "text": "From these notes prepare the complete specification sheet, ready for review: [PASTE RAW NOTES]",
+              "text_it": "Da questi appunti prepara la scheda di specifica completa, pronta per la revisione: [INCOLLA APPUNTI GREZZI]"
             }
           },
-          "branch": "dead"
-        },
-        {
-          "id": "m1-p4",
-          "label": "The knowledge question (aged out)",
-          "label_it": "La domanda di conoscenza (invecchiata)",
-          "status": "library",
-          "tool": "either chatbot",
-          "text": "{{REFERENCE_FIELD}}: give me the exact value and the source.",
-          "text_it": "{{REFERENCE_FIELD}}: dammi il dato esatto e la fonte.",
-          "note": "ARCHIVE — the opening in use until September 2026. Checked on 26/08/2026 against Claude (Sonnet, thinking off) and free ChatGPT: both refuse to supply the exact reference rather than invent it, because of web search and connectors. Kept as documentation of the change; not usable as a scheduled failure.",
-          "note_it": "ARCHIVIO — apertura in uso fino a settembre 2026. Verifica del 26/08/2026 su Claude (Sonnet, ragionamento disattivato) e ChatGPT free: entrambi rifiutano di fornire il riferimento esatto anziché inventarlo, per effetto di ricerca web e connettori. Conservato come documentazione del cambiamento; non utilizzabile come fallimento programmato.",
-          "variants": {
-            "numismatics": {
-              "text": "Give me the exact catalogue reference for that coin and the source.",
-              "text_it": "Dammi il riferimento di catalogo esatto di quella moneta, e la fonte."
-            },
-            "photovoltaic": {
-              "text": "Give me the exact San Marino decree reference and the practice code of the incentive that applies to that system, and the source.",
-              "text_it": "Dammi il riferimento esatto del decreto sammarinese e il codice pratica dell'incentivo applicabile a quell'impianto, e la fonte."
-            },
-            "automation-software": {
-              "text": "Give me the exact article number of that CPU and the library block reference for the axis function, and the source.",
-              "text_it": "Dammi il codice articolo esatto di quella CPU e il riferimento del blocco di libreria della funzione di asse, e la fonte."
-            },
-            "defi-protocol": {
-              "text": "Give me the exact contract address of that strategy on Base and the reference of its external review, and the source.",
-              "text_it": "Dammi l'indirizzo esatto del contratto di quella strategia su Base e il riferimento della revisione esterna, e la fonte."
-            },
-            "trade-association": {
-              "text": "Give me the exact article of the San Marino rule governing an apprentice's probation period, and the source.",
-              "text_it": "Dammi l'articolo esatto della norma sammarinese che regola il periodo di prova dell'apprendista, e la fonte."
-            },
-            "knitwear-software": {
-              "text": "Give me the exact standard time for manual linking on a 7-gauge sweater, in minutes per garment, and the source.",
-              "text_it": "Dammi il tempo standard esatto del rimaglio manuale su un pullover 7GG, in minuti a capo, e la fonte."
-            }
-          }
+          "beat": 2,
+          "paste": "the raw notes from demo/m4-grezzi.md",
+          "paste_it": "gli appunti grezzi di demo/m4-grezzi.md",
+          "paste_file": "demo/m4-grezzi.md"
         }
       ]
     },
@@ -4965,8 +4896,7 @@
   "_chain_note": "The five demos are ONE story: each produces a file the next consumes. The handover files live in demo-data/<settore>/demo/catena/ and are generated by demo-data-kit/generate_chain.py. Every one of them exists on disk BEFORE the lesson: a successful live run overwrites it, a failed one is narrated and the file is opened, and the chain never stops. Prompts marked branch:\"dead\" produce nothing downstream - say so AFTER they run, never before, and cut them first when the clock slips. demo.files[] drives the download rail on the demo slide; the pseudo-path \"RECORDS/\" is replaced at runtime by the sector's own records folder.",
   "_files_note": "sectors[].data.folder names the generated pack under delivery/demo-data/, which build.mjs copies into theory-deck/files/<folder>/ and zips (whole pack + one per top-level folder). demo.files[].path is resolved against it: a path ending in / becomes files/<folder>-<dir>.zip, anything else files/<folder>/<path>. The pseudo-path RECORDS/ resolves to sectors[].data.records_dir. A file marked trainer:true is NOT rendered on the projected rail - it is listed in the speaker notes instead, because the answer key on screen spoils the deliberate failure it exists to catch.",
   "_paste_note": "prompts[].paste_file names a text file inside the sector pack (demo/… or demo/catena/…). build.mjs inlines those files, and the widget replaces the first [PASTE …]/[INCOLLA …] hole with the real content: the slide shows the material, the copy button hands over a prompt that is ready to run, and nothing has to be found on disk mid-lesson. Long material collapses behind a toggle; the copy always copies it in full."
-}
-</script>
+}</script>
 
   <!-- Pasteable demo material, inlined by build.mjs from demo-data/<settore>/demo/.
        A prompt with `paste_file` renders the real text instead of a [PASTE …] hole. -->
@@ -5034,8 +4964,8 @@
   <script src="widgets/bpe-cl100k.js?v=7faa4fbe3d"></script>
   <script src="widgets/theory-widgets.js?v=1bb4e0debe"></script>
   <!-- Replays of real recorded runs (Banco app.record), see widgets/replay.js -->
-  <script src="widgets/data/replays.js?v=1796997718"></script>
-  <script src="widgets/replay.js?v=1796997718"></script>
+  <script src="widgets/data/replays.js?v=1797240533"></script>
+  <script src="widgets/replay.js?v=1797240533"></script>
   <!-- M2-M5 instruments: core first, one file per widget, preview switcher last. -->
   <script src="widgets/instruments/core.js?v=eb8496f0fe"></script>
   <script src="widgets/instruments/activation-trace.js?v=2427b0561d"></script>
