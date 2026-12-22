@@ -14,7 +14,7 @@
   <!-- math: KaTeX CSS is injected by the reveal math plugin from vendor/katex/dist -->
   <!-- custom AI-Translator theme (overrides) -->
   <link rel="stylesheet" href="css/theme.css?v=670f099bac">
-  <link rel="stylesheet" href="css/replay.css?v=1797240533">
+  <link rel="stylesheet" href="css/replay.css?v=1797972524">
   <!-- M2-M5 instruments stylesheet, stamped by build.mjs -->
     <link rel="stylesheet" href="css/instruments.css?v=dad7725f1c">
 
@@ -3587,7 +3587,9 @@
       "shape": "judgement",
       "shape_it": "giudizio",
       "tools": [
-        "Claude Desktop"
+        "Ollama",
+        "Claude Desktop",
+        "ChatGPT"
       ],
       "chain": {
         "n": 2,
@@ -3701,102 +3703,6 @@
             }
           },
           "paste_file": "demo/catena/d1-bozze.md"
-        },
-        {
-          "id": "m2-p3",
-          "label": "Prompted reasoning, no toggle",
-          "label_it": "Ragionamento indotto, senza interruttore",
-          "status": "library",
-          "tool": "any chatbot",
-          "text": "Before answering, list the criteria you will use, then apply them one by one, then conclude. Question: [PASTE QUESTION]",
-          "text_it": "Prima di rispondere elenca i criteri che userai, poi applicali uno a uno, poi concludi. Domanda: [INCOLLA DOMANDA]",
-          "note": "Obtains a similar effect by prompt on a model of fixed capability. Dead branch: it produces no file for D3. Use it when the product does not expose the model choice.",
-          "note_it": "Ottiene per prompt un effetto simile su un modello a capacità fissa. Ramo morto: non produce file per D3. Da usare quando il prodotto non espone la scelta del modello.",
-          "paste": "the question you want answered - use one of theirs, asked in the room",
-          "paste_it": "la domanda a cui vuoi risposta: usane una loro, chiesta in sala",
-          "branch": "dead"
-        },
-        {
-          "id": "m2-p4",
-          "label": "Five attributes, two that count (alt)",
-          "label_it": "Cinque attributi, due che contano (alt)",
-          "status": "library",
-          "tool": "Claude Desktop — model picker",
-          "text": "This {{DOMAIN_OBJECT}} has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for setting the reserve price, and why?",
-          "text_it": "Questo {{DOMAIN_OBJECT}} ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per fissare il prezzo di riserva, e perché?",
-          "note": "ARCHIVE — M2's opener before the chain. Usable on its own if D1 was not run.",
-          "note_it": "ARCHIVIO — apertura di M2 precedente alla catena. Utilizzabile in autonomia se D1 non è stata eseguita.",
-          "variants": {
-            "numismatics": {
-              "text": "The lot has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for setting the reserve price, and why?",
-              "text_it": "Il lotto ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per fissare il prezzo di riserva, e perché?"
-            },
-            "photovoltaic": {
-              "text": "The monthly performance sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for judging whether the system performed as it should, and why?",
-              "text_it": "La scheda di rendimento del mese ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per capire se l'impianto è andato come doveva, e perché?"
-            },
-            "automation-software": {
-              "text": "The test protocol sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for estimating the commissioning effort, and why?",
-              "text_it": "La scheda di collaudo ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per stimare l'impegno di collaudo, e perché?"
-            },
-            "defi-protocol": {
-              "text": "The release sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for deciding whether it can go to mainnet, and why?",
-              "text_it": "La scheda di rilascio ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per decidere se il rilascio può andare in rete principale, e perché?"
-            },
-            "trade-association": {
-              "text": "The member query sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for deciding who may sign the reply, and why?",
-              "text_it": "La scheda quesito ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per decidere chi può firmare il riscontro, e perché?"
-            },
-            "knitwear-software": {
-              "text": "The specification sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for deciding whether the request can go into estimation, and why?",
-              "text_it": "La scheda di specifica ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per decidere se la richiesta può entrare in stima, e perché?"
-            }
-          },
-          "paste": "five attributes taken from a real sheet or from the synthetic demo folder",
-          "paste_it": "cinque attributi presi da una scheda reale o dai dati sintetici della cartella demo",
-          "requires": "the generated file demo/m2-cinque-attributi.md",
-          "requires_it": "il file generato demo/m2-cinque-attributi.md",
-          "paste_file": "demo/m2-cinque-attributi.md"
-        },
-        {
-          "id": "m2-p5",
-          "label": "Three candidates for the cover (alt)",
-          "label_it": "Tre candidati per la copertina (alt)",
-          "status": "library",
-          "tool": "Claude Desktop — extended thinking toggle",
-          "text": "Three {{DOMAIN_OBJECT_PL}} are competing for the cover of the next catalogue. Given rarity, condition and expected demand, argue for one and state what would change your mind.",
-          "text_it": "Tre {{DOMAIN_OBJECT_PL}} si contendono la copertina del prossimo catalogo. Considerando rarità, conservazione e domanda attesa, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea.",
-          "note": "ARCHIVE — the extended-thinking prompt from before the chain.",
-          "note_it": "ARCHIVIO — prompt del ragionamento esteso precedente alla catena.",
-          "variants": {
-            "numismatics": {
-              "text": "Three lots are competing for the cover of the next catalogue. Given rarity, condition and expected demand, argue for one and state what would change your mind.",
-              "text_it": "Tre lotti si contendono la copertina del prossimo catalogo. Considerando rarità, conservazione e domanda attesa, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "photovoltaic": {
-              "text": "Three systems are competing for the only on-site visit of the week. Given lost production, customer urgency and travel distance, argue for one and state what would change your mind.",
-              "text_it": "Tre impianti si contendono l'unico sopralluogo in campo della settimana. Considerando perdita di produzione, urgenza del cliente e distanza, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "automation-software": {
-              "text": "Three jobs are competing for the only on-site commissioning slot of the week. Given customer line downtime, tests still open and travel, argue for one and state what would change your mind.",
-              "text_it": "Tre commesse si contendono l'unico collaudo in sede della settimana. Considerando fermo linea del cliente, test ancora aperti e trasferta, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "defi-protocol": {
-              "text": "Three releases are competing for the only deploy window of the week. Given maximum exposure, findings still open and users waiting, argue for one and state what would change your mind.",
-              "text_it": "Tre rilasci si contendono l'unica finestra di deploy della settimana. Considerando esposizione massima, rilievi ancora aperti e utenti in attesa, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "trade-association": {
-              "text": "Three queries are competing for the only slot in the next circular. Given members affected, days on the desk and the reply deadline, argue for one and state what would change your mind.",
-              "text_it": "Tre quesiti si contendono l'unico spazio della prossima circolare. Considerando associati interessati, giorni di giacenza e termine di riscontro, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "knitwear-software": {
-              "text": "Three specifications are competing for the only development slot of the week. Given garments per month affected, shop-floor staff affected and days in the queue, argue for one and state what would change your mind.",
-              "text_it": "Tre specifiche si contendono l'unico slot di sviluppo della settimana. Considerando capi al mese interessati, addetti impattati e giorni in coda, argomenta a favore di una e di' che cosa ti farebbe cambiare idea."
-            }
-          },
-          "requires": "the generated file demo/m2-tre-candidati.md",
-          "requires_it": "il file generato demo/m2-tre-candidati.md",
-          "paste_file": "demo/m2-tre-candidati.md"
         }
       ]
     },
@@ -4963,8 +4869,8 @@
   <script src="widgets/bpe-cl100k.js?v=7faa4fbe3d"></script>
   <script src="widgets/theory-widgets.js?v=1bb4e0debe"></script>
   <!-- Replays of real recorded runs (Banco app.record), see widgets/replay.js -->
-  <script src="widgets/data/replays.js?v=1797240533"></script>
-  <script src="widgets/replay.js?v=1797240533"></script>
+  <script src="widgets/data/replays.js?v=1797972524"></script>
+  <script src="widgets/replay.js?v=1797972524"></script>
   <!-- M2-M5 instruments: core first, one file per widget, preview switcher last. -->
   <script src="widgets/instruments/core.js?v=eb8496f0fe"></script>
   <script src="widgets/instruments/activation-trace.js?v=2427b0561d"></script>

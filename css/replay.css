@@ -170,3 +170,4 @@
 .demo-slide.has-sim .demo-bar { margin: .35em 0 0; opacity: .8; font-size: .9em; }
 .demo-slide.has-sim .demo-bar { padding-right: 64px; }
 .demo-slide.has-sim .rp-inline .rp-box { height: 540px; }
+.demo-slide.has-sim .demo-head h2 .rp-subtitle { font-weight: 500; color: #4a5160; }
