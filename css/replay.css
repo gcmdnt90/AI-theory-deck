@@ -171,3 +171,4 @@
 .demo-slide.has-sim .demo-bar { padding-right: 64px; }
 .demo-slide.has-sim .rp-inline .rp-box { height: 540px; }
 .demo-slide.has-sim .demo-head h2 .rp-subtitle { font-weight: 500; color: #4a5160; }
+.rp-label { display: inline-block; margin-right: .45em; padding: 1px 9px; border-radius: 999px; background: #14171f; color: #fff; font-size: 12px; font-weight: 800; vertical-align: 1px; }

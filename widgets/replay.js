@@ -101,9 +101,11 @@
     return IT ? String(t).replace(/^temperature\b/, "temperatura") : String(t).replace(/ sì$/, " yes");
   };
   // Which setting the demo step is about: that chip is shown on the slide.
-  const FOCUS = { temperature: /^temperat/i, think: /^think/i, model: /^think/i };
+  const FOCUS = { temperature: /^temperat/i, think: /^think/i, model: /^think/i, none: /^\b$/ };
   function paneHtml(r, focus) {
     const fre = FOCUS[focus || "temperature"] || FOCUS.temperature;
+    // A pane label that only repeats the app name is left out.
+    const lab = (IT ? r.etichetta_it : r.etichetta) || "";
     const chips = (r.stato || []).map((c) =>
       `<span class="rp-chip${c.off ? " off" : ""}${fre.test(c.testo) ? " temp" : ""}" title="${esc(c.off ? S.dropped + ": " + (/temperature/.test(c.motivo || "") ? (IT ? "questo modello non accetta la temperatura" : "this model does not take a temperature") : (c.motivo || "")) : S.sent)}">${esc(chipText(c.testo))}</span>`).join("");
     const egress = Array.from(new Set((r.chat || []).flatMap((c) => c.egress || [])));
@@ -111,7 +113,7 @@
       : egress.map((h) => `<span class="rp-chip net">→ ${esc(h)}</span>`).join("");
     const reg = r.registrazione || {};
     return `<div class="rp-pane">
-      <div class="rp-head"><span class="rp-app">${esc(APP[r.provider] || r.app)} <span class="rp-model">${esc(r.modello)}</span></span><span class="rp-chips">${chips}${net}<button type="button" class="rp-max" data-rp-max title="${S.one}">⤢</button></span></div>
+      <div class="rp-head"><span class="rp-app">${lab && !String(APP[r.provider] || r.app).toLowerCase().startsWith(lab.toLowerCase()) ? `<span class="rp-label">${esc(lab)}</span>` : ""}${esc(APP[r.provider] || r.app)} <span class="rp-model">${esc(r.modello)}</span></span><span class="rp-chips">${chips}${net}<button type="button" class="rp-max" data-rp-max title="${S.one}">⤢</button></span></div>
       <div class="rp-flow"></div>
       <div class="rp-foot">${(r.uso && (r.uso.input || r.uso.output)) ? `${r.uso.input}+${r.uso.output} ${S.tokens} · ${r.latenza_s}s · ` : ""}${esc((reg.data || "").slice(0, 10))} · ${S.file} ${esc(reg.file || "")} · sha256 ${esc((reg.sha256 || "").slice(0, 12))}${r.errore ? `<br><span class="rp-err">${S.error}: ${esc(r.errore)}</span>` : ""}</div>
     </div>`;
