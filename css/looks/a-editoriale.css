@@ -1,0 +1,45 @@
+/* Look A, "Editoriale" (from the Uni3 deck, edizione G): warm paper, near-black
+   ink, Archivo, one accent colour per module, no dot grid. */
+@import url("archivo.css");
+:root {
+  --ait-bg: #fbfaf7; --ait-bg-soft: #ffffff; --ait-ink: #14171f; --ait-muted: #4a5160;
+  --ait-amber: #cf3d1a; --ait-cyan: #1b56c6; --ait-violet: #693b9e; --ait-green: #187a4b; --ait-red: #cf3d1a;
+  --ait-line: #dfe3eb; --ait-line-soft: rgba(20,23,31,.12); --ait-wash: #f3f1ec;
+}
+.reveal, .reveal h1, .reveal h2, .reveal h3, .reveal h4 { font-family: 'Archivo', 'Helvetica Neue', Arial, sans-serif; }
+.reveal-viewport { background: var(--ait-bg); }
+.reveal h1 { font-weight: 800; letter-spacing: -.01em; }
+.reveal h2 { font-weight: 800; letter-spacing: -.005em; }
+.reveal h3 { color: var(--ait-cyan); }
+.reveal strong { color: var(--ait-ink); background: linear-gradient(transparent 62%, #fff1a8 62%); }
+.reveal em { color: var(--ait-cyan); }
+.reveal a { color: var(--ait-ink); border-bottom-color: rgba(20,23,31,.3); }
+.deck-cover .kicker, .module-cover .kicker { color: var(--ait-cyan); }
+.module-cover .modnum { color: rgba(20,23,31,.06); }
+.reveal .demo-slide { background: none; }
+.demo-head { border-bottom: 1.5px solid var(--ait-line); }
+.demo-banner { background: var(--ait-ink); color: #fff; }
+
+/* One accent per module, as in the Uni3 parts. */
+section[data-nid^="01-"] { --acc: #1b56c6; }
+section[data-nid^="02-"] { --acc: #cf3d1a; }
+section[data-nid^="03-"] { --acc: #187a4b; }
+section[data-nid^="04-"] { --acc: #693b9e; }
+section[data-nid^="05-"] { --acc: #b3261e; }
+section[data-nid^="06-"], section[data-nid^="00-"] { --acc: #14171f; }
+/* Module covers: a solid accent block with the title in white. */
+.reveal section.module-cover { z-index: 1; }
+.reveal section.module-cover::before {
+  content: ""; position: absolute; z-index: -1; left: -300px; top: -200px; width: 960px; height: 1120px;
+  background: var(--acc, #14171f);
+}
+.module-cover h1, .module-cover .lede, .module-cover .kicker, .module-cover .kicker * , .module-cover .mod-clock { color: #fff !important; }
+.module-cover .lede { opacity: .85; }
+.module-cover .modnum { color: rgba(255,255,255,.16); left: 34px; right: auto; top: auto; bottom: -70px; }
+/* Content slides: a short accent rule above the title, accent bullets. */
+.reveal section:not(.module-cover):not(.deck-cover) > h2:first-child::before {
+  content: ""; display: block; width: 56px; height: 6px; background: var(--acc, #14171f); margin-bottom: 10px;
+}
+.reveal section ul li::marker { color: var(--acc); }
+.reveal .demo-slide .demo-head h2::before { display: none !important; }
+.demo-slide .prompt-strip button.active, .demo-slide .prompt-strip button[aria-pressed="true"] { border-color: var(--acc); }
