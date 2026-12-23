@@ -25,8 +25,10 @@ section[data-nid^="01-"] { --acc: #1b56c6; }
 section[data-nid^="02-"] { --acc: #cf3d1a; }
 section[data-nid^="03-"] { --acc: #187a4b; }
 section[data-nid^="04-"] { --acc: #693b9e; }
-section[data-nid^="05-"] { --acc: #b3261e; }
+section[data-nid^="05-"] { --acc: #0e7c86; }
 section[data-nid^="06-"], section[data-nid^="00-"] { --acc: #14171f; }
+/* The signal colour of each slide follows its module. */
+section[data-nid^="01-"], section[data-nid^="02-"], section[data-nid^="03-"], section[data-nid^="04-"], section[data-nid^="05-"] { --ait-amber: var(--acc); }
 /* Module covers: a solid accent block with the title in white. */
 .reveal section.module-cover { z-index: 1; }
 .reveal section.module-cover::before {
@@ -43,3 +45,8 @@ section[data-nid^="06-"], section[data-nid^="00-"] { --acc: #14171f; }
 .reveal section ul li::marker { color: var(--acc); }
 .reveal .demo-slide .demo-head h2::before { display: none !important; }
 .demo-slide .prompt-strip button.active, .demo-slide .prompt-strip button[aria-pressed="true"] { border-color: var(--acc); }
+.module-cover a, .module-cover em, .module-cover strong { color: #fff !important; background: none; border-bottom-color: rgba(255,255,255,.5); }
+.takeaway { background: linear-gradient(90deg, color-mix(in srgb, var(--acc, #14171f) 11%, transparent), color-mix(in srgb, var(--acc, #14171f) 3%, transparent)); }
+.module-cover .footnote, .module-cover .footnote * { color: rgba(255,255,255,.78) !important; }
+.module-cover .footnote { font-size: .42em; line-height: 1.35; margin-top: 1.2em; max-width: 52ch; }
+.module-cover .footnote em { font-style: italic; }
