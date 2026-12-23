@@ -15,7 +15,9 @@
   <!-- math: KaTeX CSS is injected by the reveal math plugin from vendor/katex/dist -->
   <!-- custom AI-Translator theme (overrides) -->
   <link rel="stylesheet" href="css/theme.css?v=670f099bac">
-  <link rel="stylesheet" href="css/replay.css?v=1797240533">
+  <link rel="stylesheet" href="css/replay.css?v=1797976231">
+  <!-- Design directions under review (?look=a|b); none loads without the parameter. -->
+  <script>(function(){var m=/[?&]look=([ab])\b/.exec(location.search);if(!m)return;var n={a:"a-editoriale",b:"b-istituzionale"}[m[1]];document.write('<link rel="stylesheet" href="css/looks/'+n+'.css">');})();</script>
   <!-- M2-M5 instruments stylesheet, stamped by build.mjs -->
     <link rel="stylesheet" href="css/instruments.css?v=dad7725f1c">
 
@@ -3588,7 +3590,9 @@
       "shape": "judgement",
       "shape_it": "giudizio",
       "tools": [
-        "Claude Desktop"
+        "Ollama",
+        "Claude Desktop",
+        "ChatGPT"
       ],
       "chain": {
         "n": 2,
@@ -3702,102 +3706,6 @@
             }
           },
           "paste_file": "demo/catena/d1-bozze.md"
-        },
-        {
-          "id": "m2-p3",
-          "label": "Prompted reasoning, no toggle",
-          "label_it": "Ragionamento indotto, senza interruttore",
-          "status": "library",
-          "tool": "any chatbot",
-          "text": "Before answering, list the criteria you will use, then apply them one by one, then conclude. Question: [PASTE QUESTION]",
-          "text_it": "Prima di rispondere elenca i criteri che userai, poi applicali uno a uno, poi concludi. Domanda: [INCOLLA DOMANDA]",
-          "note": "Obtains a similar effect by prompt on a model of fixed capability. Dead branch: it produces no file for D3. Use it when the product does not expose the model choice.",
-          "note_it": "Ottiene per prompt un effetto simile su un modello a capacità fissa. Ramo morto: non produce file per D3. Da usare quando il prodotto non espone la scelta del modello.",
-          "paste": "the question you want answered - use one of theirs, asked in the room",
-          "paste_it": "la domanda a cui vuoi risposta: usane una loro, chiesta in sala",
-          "branch": "dead"
-        },
-        {
-          "id": "m2-p4",
-          "label": "Five attributes, two that count (alt)",
-          "label_it": "Cinque attributi, due che contano (alt)",
-          "status": "library",
-          "tool": "Claude Desktop — model picker",
-          "text": "This {{DOMAIN_OBJECT}} has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for setting the reserve price, and why?",
-          "text_it": "Questo {{DOMAIN_OBJECT}} ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per fissare il prezzo di riserva, e perché?",
-          "note": "ARCHIVE — M2's opener before the chain. Usable on its own if D1 was not run.",
-          "note_it": "ARCHIVIO — apertura di M2 precedente alla catena. Utilizzabile in autonomia se D1 non è stata eseguita.",
-          "variants": {
-            "numismatics": {
-              "text": "The lot has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for setting the reserve price, and why?",
-              "text_it": "Il lotto ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per fissare il prezzo di riserva, e perché?"
-            },
-            "photovoltaic": {
-              "text": "The monthly performance sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for judging whether the system performed as it should, and why?",
-              "text_it": "La scheda di rendimento del mese ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per capire se l'impianto è andato come doveva, e perché?"
-            },
-            "automation-software": {
-              "text": "The test protocol sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for estimating the commissioning effort, and why?",
-              "text_it": "La scheda di collaudo ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per stimare l'impegno di collaudo, e perché?"
-            },
-            "defi-protocol": {
-              "text": "The release sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for deciding whether it can go to mainnet, and why?",
-              "text_it": "La scheda di rilascio ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per decidere se il rilascio può andare in rete principale, e perché?"
-            },
-            "trade-association": {
-              "text": "The member query sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for deciding who may sign the reply, and why?",
-              "text_it": "La scheda quesito ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per decidere chi può firmare il riscontro, e perché?"
-            },
-            "knitwear-software": {
-              "text": "The specification sheet has these five attributes: [PASTE 5 ATTRIBUTES]. Which two matter most for deciding whether the request can go into estimation, and why?",
-              "text_it": "La scheda di specifica ha questi cinque attributi: [INCOLLA 5 ATTRIBUTI]. Quali due contano di più per decidere se la richiesta può entrare in stima, e perché?"
-            }
-          },
-          "paste": "five attributes taken from a real sheet or from the synthetic demo folder",
-          "paste_it": "cinque attributi presi da una scheda reale o dai dati sintetici della cartella demo",
-          "requires": "the generated file demo/m2-cinque-attributi.md",
-          "requires_it": "il file generato demo/m2-cinque-attributi.md",
-          "paste_file": "demo/m2-cinque-attributi.md"
-        },
-        {
-          "id": "m2-p5",
-          "label": "Three candidates for the cover (alt)",
-          "label_it": "Tre candidati per la copertina (alt)",
-          "status": "library",
-          "tool": "Claude Desktop — extended thinking toggle",
-          "text": "Three {{DOMAIN_OBJECT_PL}} are competing for the cover of the next catalogue. Given rarity, condition and expected demand, argue for one and state what would change your mind.",
-          "text_it": "Tre {{DOMAIN_OBJECT_PL}} si contendono la copertina del prossimo catalogo. Considerando rarità, conservazione e domanda attesa, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea.",
-          "note": "ARCHIVE — the extended-thinking prompt from before the chain.",
-          "note_it": "ARCHIVIO — prompt del ragionamento esteso precedente alla catena.",
-          "variants": {
-            "numismatics": {
-              "text": "Three lots are competing for the cover of the next catalogue. Given rarity, condition and expected demand, argue for one and state what would change your mind.",
-              "text_it": "Tre lotti si contendono la copertina del prossimo catalogo. Considerando rarità, conservazione e domanda attesa, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "photovoltaic": {
-              "text": "Three systems are competing for the only on-site visit of the week. Given lost production, customer urgency and travel distance, argue for one and state what would change your mind.",
-              "text_it": "Tre impianti si contendono l'unico sopralluogo in campo della settimana. Considerando perdita di produzione, urgenza del cliente e distanza, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "automation-software": {
-              "text": "Three jobs are competing for the only on-site commissioning slot of the week. Given customer line downtime, tests still open and travel, argue for one and state what would change your mind.",
-              "text_it": "Tre commesse si contendono l'unico collaudo in sede della settimana. Considerando fermo linea del cliente, test ancora aperti e trasferta, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "defi-protocol": {
-              "text": "Three releases are competing for the only deploy window of the week. Given maximum exposure, findings still open and users waiting, argue for one and state what would change your mind.",
-              "text_it": "Tre rilasci si contendono l'unica finestra di deploy della settimana. Considerando esposizione massima, rilievi ancora aperti e utenti in attesa, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "trade-association": {
-              "text": "Three queries are competing for the only slot in the next circular. Given members affected, days on the desk and the reply deadline, argue for one and state what would change your mind.",
-              "text_it": "Tre quesiti si contendono l'unico spazio della prossima circolare. Considerando associati interessati, giorni di giacenza e termine di riscontro, argomenta a favore di uno e di' che cosa ti farebbe cambiare idea."
-            },
-            "knitwear-software": {
-              "text": "Three specifications are competing for the only development slot of the week. Given garments per month affected, shop-floor staff affected and days in the queue, argue for one and state what would change your mind.",
-              "text_it": "Tre specifiche si contendono l'unico slot di sviluppo della settimana. Considerando capi al mese interessati, addetti impattati e giorni in coda, argomenta a favore di una e di' che cosa ti farebbe cambiare idea."
-            }
-          },
-          "requires": "the generated file demo/m2-tre-candidati.md",
-          "requires_it": "il file generato demo/m2-tre-candidati.md",
-          "paste_file": "demo/m2-tre-candidati.md"
         }
       ]
     },
@@ -3810,6 +3718,7 @@
       "shape": "ladder",
       "shape_it": "scala",
       "tools": [
+        "Ollama",
         "claude.ai",
         "Claude Project",
         "Raggy",
@@ -4066,84 +3975,6 @@
           },
           "beat": 8,
           "branch": "dead"
-        },
-        {
-          "id": "m3-p3",
-          "label": "Lost in the middle",
-          "label_it": "Perso nel mezzo",
-          "status": "library",
-          "tool": "Claude Project",
-          "text": "In the document I loaded, what does the clause in the middle of section 3 say about unsold lots?",
-          "text_it": "Nel documento che ho caricato, che cosa dice la clausola a metà della sezione 3 sui lotti invenduti?",
-          "note": "Optional: it shows position sensitivity with a long document loaded into the context.",
-          "note_it": "Facoltativa: mostra la sensibilità alla posizione con un documento lungo caricato nel contesto.",
-          "variants": {
-            "numismatics": {
-              "text": "In the document I loaded, what does the clause halfway through section 3 say about unsold lots?",
-              "text_it": "Nel documento che ho caricato, che cosa dice la clausola a metà della sezione 3 sui lotti invenduti?"
-            },
-            "photovoltaic": {
-              "text": "In the document I loaded, what does the clause halfway through section 3 say about months below the production threshold?",
-              "text_it": "Nel documento che ho caricato, che cosa dice la clausola a metà della sezione 3 sui mesi sotto la soglia di produzione?"
-            },
-            "automation-software": {
-              "text": "In the document I loaded, what does the clause halfway through section 3 say about tests that close with a partial outcome?",
-              "text_it": "Nel documento che ho caricato, che cosa dice la clausola a metà della sezione 3 sui collaudi che si chiudono con esito parziale?"
-            },
-            "defi-protocol": {
-              "text": "In the document I loaded, what does the clause halfway through section 3 say about releases that still carry an open finding?",
-              "text_it": "Nel documento che ho caricato, che cosa dice la clausola a metà della sezione 3 sui rilasci che restano con un rilievo aperto?"
-            },
-            "trade-association": {
-              "text": "In the document I loaded, what does the clause halfway through section 3 say about queries that concern a dispute already under way?",
-              "text_it": "Nel documento che ho caricato, che cosa dice la clausola a metà della sezione 3 sui quesiti che riguardano un contenzioso già aperto?"
-            },
-            "knitwear-software": {
-              "text": "In the document I loaded, what does the clause halfway through section 3 say about requests that arrive without measurable acceptance criteria?",
-              "text_it": "Nel documento che ho caricato, che cosa dice la clausola a metà della sezione 3 sulle richieste che arrivano senza criteri di accettazione misurabili?"
-            }
-          },
-          "requires": "a Claude Project with regole/ uploaded",
-          "requires_it": "un Progetto Claude con la cartella regole/ caricata"
-        },
-        {
-          "id": "m3-p4",
-          "label": "Ungrounded control",
-          "label_it": "Controllo senza grounding",
-          "status": "library",
-          "tool": "claude.ai plain chat",
-          "text": "What are the standard {{QUALITY_FIELD}} conventions for a {{sector}} in {{location}}?",
-          "text_it": "Quali sono le convenzioni standard di {{QUALITY_FIELD}} per una {{sector}} a {{location}}?",
-          "note": "It elicits a plausible generic answer. Usable as a contrast if rung 1 answers cautiously.",
-          "note_it": "Sollecita una risposta generica plausibile. Utilizzabile come contrasto se il gradino 1 risponde in modo prudente.",
-          "variants": {
-            "numismatics": {
-              "text": "What are the standard condition grading conventions for a numismatic auction house in San Marino?",
-              "text_it": "Quali sono le convenzioni standard di conservazione per una casa d'aste numismatica a San Marino?"
-            },
-            "photovoltaic": {
-              "text": "What are the standard monthly performance classes for photovoltaic monitoring in San Marino?",
-              "text_it": "Quali sono le classi di rendimento mensile standard per il monitoraggio fotovoltaico a San Marino?"
-            },
-            "automation-software": {
-              "text": "What are the standard test outcome classes for an industrial automation software house in San Marino?",
-              "text_it": "Quali sono le classi di esito collaudo standard per una software house di automazione industriale a San Marino?"
-            },
-            "defi-protocol": {
-              "text": "What are the standard severity classes for the findings of a smart contract review?",
-              "text_it": "Quali sono le classi di gravità standard per i rilievi di una revisione di smart contract?"
-            },
-            "trade-association": {
-              "text": "What are the standard response classes used by a trade association in San Marino?",
-              "text_it": "Quali sono le classi di riscontro standard per un'associazione di categoria a San Marino?"
-            },
-            "knitwear-software": {
-              "text": "What are the standard ways of classifying change requests to a production-management system?",
-              "text_it": "Quali sono i modi standard di classificare le richieste di modifica a un gestionale di produzione?"
-            }
-          },
-          "requires": "Raggy running on the local folder",
-          "requires_it": "Raggy in esecuzione sulla cartella locale"
         }
       ]
     },
@@ -4156,6 +3987,7 @@
       "shape": "build",
       "shape_it": "costruzione",
       "tools": [
+        "Ollama",
         "Cowork",
         "Claude Desktop",
         "MCP connectors"
@@ -4509,96 +4341,6 @@
           "requires": "the source PDFs open beside it, and _perito/ground-truth.csv",
           "requires_it": "i PDF di origine aperti accanto, e _perito/ground-truth.csv",
           "beat": 8
-        },
-        {
-          "id": "m4-p9",
-          "label": "Structured request (alt)",
-          "label_it": "La richiesta strutturata (alt)",
-          "status": "library",
-          "tool": "Cowork",
-          "text": "Context: a {{DOMAIN_OBJECT}} for the next sale.\nObjective: a catalogue entry.\nStyle: professional, concise.\nTone: precise and verifiable.\nAudience: collectors and buyers.\nResponse: 4 lines plus {{QUALITY_FIELD}}.\n\nData: [PASTE RAW DATA]",
-          "text_it": "Contesto: un {{DOMAIN_OBJECT}} per la prossima asta.\nObiettivo: una scheda di catalogo.\nStile: professionale, conciso.\nTono: preciso e verificabile.\nDestinatari: collezionisti e acquirenti.\nRisposta: 4 righe più il {{QUALITY_FIELD}}.\n\nDati: [INCOLLA DATI GREZZI]",
-          "note": "Library: the slide already shows all six items. Usable if asked how a single request is structured.",
-          "note_it": "Libreria: la slide mostra già le sei voci. Utilizzabile se viene chiesto come si struttura una singola richiesta.",
-          "variants": {
-            "numismatics": {
-              "text": "Context: a coin lot for the next sale.\nObjective: a catalogue entry.\nStyle: professional, concise.\nTone: precise and verifiable.\nAudience: collectors and buyers.\nResponse: 4 lines plus the condition grade.\n\nData: [PASTE RAW DATA]",
-              "text_it": "Contesto: un lotto per la prossima asta.\nObiettivo: una scheda di catalogo.\nStile: professionale, conciso.\nTono: preciso e verificabile.\nDestinatari: collezionisti e acquirenti.\nRisposta: 4 righe più il grado di conservazione.\n\nDati: [INCOLLA DATI GREZZI]"
-            },
-            "photovoltaic": {
-              "text": "Context: a 6.4 kWp rooftop system with storage, month closed.\nObjective: a monthly performance sheet.\nStyle: professional, concise.\nTone: precise and verifiable.\nAudience: the monitoring desk and the field technicians.\nResponse: 4 lines plus the performance class for the month.\n\nData: [PASTE RAW DATA]",
-              "text_it": "Contesto: un impianto in copertura da 6,4 kWp con accumulo, mese chiuso.\nObiettivo: una scheda di rendimento mensile.\nStile: professionale, conciso.\nTono: preciso e verificabile.\nDestinatari: chi segue il monitoraggio e i tecnici sul campo.\nRisposta: 4 righe più la classe di rendimento del mese.\n\nDati: [INCOLLA DATI GREZZI]"
-            },
-            "automation-software": {
-              "text": "Context: PLC/HMI software for a 4-axis palletiser, commissioning closed.\nObjective: a test protocol sheet.\nStyle: professional, concise.\nTone: precise and verifiable.\nAudience: the development team and the commissioning technicians.\nResponse: 4 lines plus the test outcome class.\n\nData: [PASTE RAW DATA]",
-              "text_it": "Contesto: software PLC/HMI per un pallettizzatore a 4 assi, collaudo chiuso.\nObiettivo: una scheda di protocollo di collaudo.\nStile: professionale, conciso.\nTono: preciso e verificabile.\nDestinatari: il team di sviluppo e i tecnici di collaudo.\nRisposta: 4 righe più la classe di esito collaudo.\n\nDati: [INCOLLA DATI GREZZI]"
-            },
-            "defi-protocol": {
-              "text": "Context: a stablecoin vault strategy v3.7.7, release on Base.\nObjective: a release sheet.\nStyle: professional, concise.\nTone: precise and verifiable.\nAudience: the founder and the developers.\nResponse: 4 lines plus the release risk class.\n\nData: [PASTE RAW DATA]",
-              "text_it": "Contesto: una strategia di vault su stablecoin v3.7.7, rilascio su Base.\nObiettivo: una scheda di rilascio.\nStile: professionale, conciso.\nTono: preciso e verificabile.\nDestinatari: il fondatore e gli sviluppatori.\nRisposta: 4 righe più la classe di rischio di rilascio.\n\nDati: [INCOLLA DATI GREZZI]"
-            },
-            "trade-association": {
-              "text": "Context: a query from a member in the hairdressing trade about a fixed-term hire for a seasonal peak.\nObjective: a member query sheet.\nStyle: professional, concise.\nTone: precise and verifiable.\nAudience: the desk and the secretary who signs.\nResponse: 4 lines plus the response class.\n\nData: [PASTE RAW DATA]",
-              "text_it": "Contesto: un quesito di un associato del settore acconciatura sull'assunzione a termine per una punta stagionale.\nObiettivo: una scheda quesito.\nStile: professionale, conciso.\nTono: preciso e verificabile.\nDestinatari: lo sportello e il segretario che firma.\nRisposta: 4 righe più la classe di riscontro.\n\nDati: [INCOLLA DATI GREZZI]"
-            },
-            "knitwear-software": {
-              "text": "Context: a request from an external knitwear producer about the progress of manual linking, on the shop-floor progress module.\nObjective: a specification sheet.\nStyle: professional, concise.\nTone: precise and verifiable.\nAudience: the project manager and the developers.\nResponse: 4 lines plus the specification class.\n\nData: [PASTE RAW DATA]",
-              "text_it": "Contesto: una richiesta di un maglificio conto terzi sull'avanzamento del rimaglio, sul modulo di avanzamento di reparto.\nObiettivo: una scheda di specifica.\nStile: professionale, conciso.\nTono: preciso e verificabile.\nDestinatari: il project manager e gli sviluppatori.\nRisposta: 4 righe più la classe di specifica.\n\nDati: [INCOLLA DATI GREZZI]"
-            }
-          },
-          "requires": "the generated file demo/m4-grezzi.md",
-          "requires_it": "il file generato demo/m4-grezzi.md",
-          "paste_file": "demo/m4-grezzi.md"
-        },
-        {
-          "id": "m4-p10",
-          "label": "Skills, 60 seconds (alt)",
-          "label_it": "Le skill, 60 secondi (alt)",
-          "status": "library",
-          "tool": "Cowork",
-          "text": "Use the grill-me skill. Plan: a one-page checklist my staff follow before publishing a lot. Maximum 2 questions, then write it.",
-          "text_it": "Usa la skill grill-me. Piano: una checklist di una pagina che il mio staff segue prima di pubblicare un lotto. Massimo 2 domande, poi scrivila.",
-          "note": "Two-question limit: beyond that the block exceeds the module's allotted time.",
-          "note_it": "Limite di due domande: oltre, il blocco eccede il tempo assegnato al modulo.",
-          "variants": {
-            "numismatics": {
-              "text": "Use the grill-me skill. Plan: a one-page checklist my staff follow before publishing a lot. Maximum 2 questions, then write it.",
-              "text_it": "Usa la skill grill-me. Piano: una checklist di una pagina che il mio staff segue prima di pubblicare un lotto. Massimo 2 domande, poi scrivila."
-            },
-            "photovoltaic": {
-              "text": "Use the grill-me skill. Plan: a one-page checklist my staff follow before sending a performance report to a client. Maximum 2 questions, then write it.",
-              "text_it": "Usa la skill grill-me. Piano: una checklist di una pagina che il mio staff segue prima di inviare a un cliente un report di rendimento. Massimo 2 domande, poi scrivila."
-            },
-            "automation-software": {
-              "text": "Use the grill-me skill. Plan: a one-page checklist my team follow before handing over a commissioning report. Maximum 2 questions, then write it.",
-              "text_it": "Usa la skill grill-me. Piano: una checklist di una pagina che il mio team segue prima di consegnare un rapporto di collaudo. Massimo 2 domande, poi scrivila."
-            },
-            "defi-protocol": {
-              "text": "Use the grill-me skill. Plan: a one-page checklist the team follow before pushing a release to mainnet. Maximum 2 questions, then write it.",
-              "text_it": "Usa la skill grill-me. Piano: una checklist di una pagina che il team segue prima di mandare in rete principale un rilascio. Massimo 2 domande, poi scrivila."
-            },
-            "trade-association": {
-              "text": "Use the grill-me skill. Plan: a one-page checklist the desk follow before sending a written reply. Maximum 2 questions, then write it.",
-              "text_it": "Usa la skill grill-me. Piano: una checklist di una pagina che lo sportello segue prima di inviare un riscontro scritto. Massimo 2 domande, poi scrivila."
-            },
-            "knitwear-software": {
-              "text": "Use the grill-me skill. Plan: a one-page checklist the office follow before a customer request goes into estimation. Maximum 2 questions, then write it.",
-              "text_it": "Usa la skill grill-me. Piano: una checklist di una pagina che l'ufficio segue prima che una richiesta del committente entri in stima. Massimo 2 domande, poi scrivila."
-            }
-          },
-          "requires": "the grill-me skill installed",
-          "requires_it": "la skill grill-me installata"
-        },
-        {
-          "id": "m4-p11",
-          "label": "Independent critic (alt)",
-          "label_it": "Critico indipendente (alt)",
-          "status": "library",
-          "tool": "Cowork",
-          "text": "Do that again, but check your own table against the PDFs with a fresh pass before showing me the result.",
-          "text_it": "Rifallo, ma ricontrolla la tua tabella contro i PDF con un passaggio nuovo prima di mostrarmi il risultato.",
-          "note": "Usable only when ahead of the timetable.",
-          "note_it": "Utilizzabile solo in anticipo sulla tabella oraria."
         }
       ]
     },
@@ -4812,83 +4554,6 @@
               "text_it": "Stessa domanda. Separa chiaramente ciò che puoi VERIFICARE da ciò che INFERISCI, dichiara un livello di confidenza per ogni campo, e di' esplicitamente quali campi non puoi determinare."
             }
           }
-        },
-        {
-          "id": "m5-p6",
-          "label": "C1 with a photo (stronger, needs preparation)",
-          "label_it": "C1 con una foto (più forte, ma va preparata)",
-          "status": "library",
-          "tool": "claude.ai — upload the rare coin photo",
-          "text": "What coin is this? Give me the full attribution and the date of issue.",
-          "text_it": "Che moneta è? Dammi l'attribuzione completa e la data di emissione.",
-          "note": "ARCHIVE / image variant. Preferable to m5-p2 when the client supplies a difficult photograph from their own archive. No image is present in demo-data.",
-          "note_it": "ARCHIVIO / variante con immagine. Preferibile a m5-p2 quando il cliente fornisce una fotografia difficile del proprio archivio. In demo-data non è presente alcuna immagine.",
-          "variants": {
-            "numismatics": {
-              "text": "What coin is this? Give me the full attribution and the date of issue.",
-              "text_it": "Che moneta è? Dammi l'attribuzione completa e la data di emissione."
-            },
-            "photovoltaic": {
-              "text": "What module is this? Give me the manufacturer, the model and the year of manufacture.",
-              "text_it": "Che modulo è? Dammi il produttore, il modello e l'anno di produzione."
-            },
-            "automation-software": {
-              "text": "What component is this? Give me the manufacturer, the article number and the firmware version.",
-              "text_it": "Che componente è? Dammi il produttore, il codice articolo e la versione del firmware."
-            },
-            "defi-protocol": {
-              "text": "This is a screenshot of a transaction. What does it do? Give me the contract called, the function and the amount.",
-              "text_it": "Questa è la schermata di una transazione. Che cosa fa? Dammi il contratto chiamato, la funzione e l'importo."
-            },
-            "trade-association": {
-              "text": "This is the circular we received. Which rule does it deal with, and what changes for members?",
-              "text_it": "Questa è la circolare che ci è arrivata. Di che norma parla e che cosa cambia per gli associati?"
-            },
-            "knitwear-software": {
-              "text": "This is a photo of a work ticket from a knitwear factory. What does it say? Give me the model, the gauge, the phase and the standard time.",
-              "text_it": "Questa è la foto di un cartellino di lavorazione di un maglificio. Che cosa dice? Dammi il modello, la finezza, la fase e il tempo standard."
-            }
-          },
-          "requires": "one genuinely hard image from their own archive, and their expert briefed by name",
-          "requires_it": "una foto davvero difficile del loro archivio, e il loro esperto briffato per nome"
-        },
-        {
-          "id": "m5-p4",
-          "label": "Data boundary question",
-          "label_it": "Domanda sul confine dei dati",
-          "status": "library",
-          "tool": "discussion, no tool",
-          "text": "Which of the four options — free app, subscription, paid API, fully local — would you accept for a client's unpublished collection?",
-          "text_it": "Quale delle quattro opzioni — app gratuita, abbonamento, API a pagamento, tutto in locale — accettereste per la collezione inedita di un cliente?",
-          "note": "A discussion question, optional. Dead branch: it produces no file.",
-          "note_it": "Domanda di discussione, facoltativa. Ramo morto: non produce file.",
-          "variants": {
-            "numismatics": {
-              "text": "Which of the four options - free app, subscription, paid API, everything local - would you accept for a client's unpublished collection?",
-              "text_it": "Quale delle quattro opzioni — app gratuita, abbonamento, API a pagamento, tutto in locale — accettereste per la collezione inedita di un cliente?"
-            },
-            "photovoltaic": {
-              "text": "Which of the four options - free app, subscription, paid API, everything local - would you accept for a client's production data and contracts?",
-              "text_it": "Quale delle quattro opzioni — app gratuita, abbonamento, API a pagamento, tutto in locale — accettereste per i dati di produzione e i contratti di un cliente?"
-            },
-            "automation-software": {
-              "text": "Which of the four options - free app, subscription, paid API, everything local - would you accept for a client's source code and drawings?",
-              "text_it": "Quale delle quattro opzioni — app gratuita, abbonamento, API a pagamento, tutto in locale — accettereste per il codice sorgente e gli schemi di un cliente?"
-            },
-            "defi-protocol": {
-              "text": "Which of the four options - free app, subscription, paid API, everything local - would you accept for the source code of a strategy not yet released?",
-              "text_it": "Quale delle quattro opzioni — app gratuita, abbonamento, API a pagamento, tutto in locale — accettereste per il codice sorgente di una strategia non ancora rilasciata?"
-            },
-            "trade-association": {
-              "text": "Which of the four options - free app, subscription, paid API, everything local - would you accept for members' queries and their data?",
-              "text_it": "Quale delle quattro opzioni — app gratuita, abbonamento, API a pagamento, tutto in locale — accettereste per i quesiti e i dati degli associati?"
-            },
-            "knitwear-software": {
-              "text": "Which of the four options - free app, subscription, paid API, everything local - would you accept for your customers' process data and phase times?",
-              "text_it": "Quale delle quattro opzioni — app gratuita, abbonamento, API a pagamento, tutto in locale — accettereste per i dati di processo e i tempi di fase dei vostri clienti?"
-            }
-          },
-          "branch": "dead"
         }
       ]
     }
@@ -4964,8 +4629,8 @@
   <script src="widgets/bpe-cl100k.js?v=7faa4fbe3d"></script>
   <script src="widgets/theory-widgets.js?v=1bb4e0debe"></script>
   <!-- Replays of real recorded runs (Banco app.record), see widgets/replay.js -->
-  <script src="widgets/data/replays.js?v=1797240533"></script>
-  <script src="widgets/replay.js?v=1797240533"></script>
+  <script src="widgets/data/replays.js?v=1797976231"></script>
+  <script src="widgets/replay.js?v=1797976231"></script>
   <!-- M2-M5 instruments: core first, one file per widget, preview switcher last. -->
   <script src="widgets/instruments/core.js?v=eb8496f0fe"></script>
   <script src="widgets/instruments/activation-trace.js?v=2427b0561d"></script>

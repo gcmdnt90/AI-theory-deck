@@ -93,16 +93,27 @@
 
   const APP = IT ? { ollama: "Modello locale (Ollama)", anthropic: "Claude (API)", openai: "OpenAI (API)", google: "Gemini (API)" }
                  : { ollama: "Local model (Ollama)", anthropic: "Claude (API)", openai: "OpenAI (API)", google: "Gemini (API)" };
-  const chipText = (t) => IT ? String(t).replace(/^temperature\b/, "temperatura") : String(t).replace(/ sì$/, " yes");
-  function paneHtml(r) {
+  const THINK = IT ? { no: "spento", "sì": "acceso", high: "alto", medium: "medio", low: "basso" }
+                   : { no: "off", "sì": "on", high: "high", medium: "medium", low: "low" };
+  const chipText = (t) => {
+    const m = /^think (.+)$/.exec(String(t));
+    if (m) return (IT ? "ragionamento " : "thinking ") + (THINK[m[1]] || m[1]);
+    return IT ? String(t).replace(/^temperature\b/, "temperatura") : String(t).replace(/ sì$/, " yes");
+  };
+  // Which setting the demo step is about: that chip is shown on the slide.
+  const FOCUS = { temperature: /^temperat/i, think: /^think/i, model: /^think/i, none: /^\b$/ };
+  function paneHtml(r, focus) {
+    const fre = FOCUS[focus || "temperature"] || FOCUS.temperature;
+    // A pane label that only repeats the app name is left out.
+    const lab = (IT ? r.etichetta_it : r.etichetta) || "";
     const chips = (r.stato || []).map((c) =>
-      `<span class="rp-chip${c.off ? " off" : ""}${/^temperat/i.test(c.testo) ? " temp" : ""}" title="${esc(c.off ? S.dropped + ": " + (/temperature/.test(c.motivo || "") ? (IT ? "questo modello non accetta la temperatura" : "this model does not take a temperature") : (c.motivo || "")) : S.sent)}">${esc(chipText(c.testo))}</span>`).join("");
+      `<span class="rp-chip${c.off ? " off" : ""}${fre.test(c.testo) ? " temp" : ""}" title="${esc(c.off ? S.dropped + ": " + (/temperature/.test(c.motivo || "") ? (IT ? "questo modello non accetta la temperatura" : "this model does not take a temperature") : (c.motivo || "")) : S.sent)}">${esc(chipText(c.testo))}</span>`).join("");
     const egress = Array.from(new Set((r.chat || []).flatMap((c) => c.egress || [])));
     const net = r.provider === "ollama" ? `<span class="rp-chip net local">${S.local}</span>`
       : egress.map((h) => `<span class="rp-chip net">→ ${esc(h)}</span>`).join("");
     const reg = r.registrazione || {};
     return `<div class="rp-pane">
-      <div class="rp-head"><span class="rp-app">${esc(APP[r.provider] || r.app)} <span class="rp-model">${esc(r.modello)}</span></span><span class="rp-chips">${chips}${net}<button type="button" class="rp-max" data-rp-max title="${S.one}">⤢</button></span></div>
+      <div class="rp-head"><span class="rp-app">${lab && !String(APP[r.provider] || r.app).toLowerCase().startsWith(lab.toLowerCase()) ? `<span class="rp-label">${esc(lab)}</span>` : ""}${esc(APP[r.provider] || r.app)} <span class="rp-model">${esc(r.modello)}</span></span><span class="rp-chips">${chips}${net}<button type="button" class="rp-max" data-rp-max title="${S.one}">⤢</button></span></div>
       <div class="rp-flow"></div>
       <div class="rp-foot">${(r.uso && (r.uso.input || r.uso.output)) ? `${r.uso.input}+${r.uso.output} ${S.tokens} · ${r.latenza_s}s · ` : ""}${esc((reg.data || "").slice(0, 10))} · ${S.file} ${esc(reg.file || "")} · sha256 ${esc((reg.sha256 || "").slice(0, 12))}${r.errore ? `<br><span class="rp-err">${S.error}: ${esc(r.errore)}</span>` : ""}</div>
     </div>`;
@@ -233,7 +244,7 @@
       grid.style.setProperty("--rp-cols", Math.min(run.riquadri.length, 4));
       grid.classList.remove("rp-solo");
       setTimeout(() => snapGrid(grid), 0);
-      grid.innerHTML = run.riquadri.map(paneHtml).join("");
+      grid.innerHTML = run.riquadri.map((r) => paneHtml(r, sc.focus)).join("");
       const flows = Array.from(grid.querySelectorAll(".rp-flow"));
       // Steps advance all panes together, one message index at a time per
       // conversation, so a room can compare panes at the same point.
@@ -452,10 +463,18 @@
     const strip = slide.querySelector(".prompt-strip");
     function simLayout(on) {
       if (h2) {
-        const simT = S.simTitle + " " + (slide.dataset.demo || "").replace(/\D/g, "");
-        if (h2.textContent !== simT) h2.dataset.orig = h2.textContent;
-        if (on && h2.textContent !== simT) h2.textContent = simT;
-        if (!on && h2.dataset.orig && h2.textContent !== h2.dataset.orig) h2.textContent = h2.dataset.orig;
+        // The demo's own title stays after the dot: the questionnaire's
+        // feedback items name each demo by it.
+        const pre = S.simTitle + " " + (slide.dataset.demo || "").replace(/\D/g, "");
+        if (!h2.textContent.startsWith(S.simTitle)) h2.dataset.orig = h2.textContent;
+        const orig = h2.dataset.orig || "";
+        if (on) {
+          if (h2.textContent !== pre + " · " + orig) {
+            h2.textContent = pre + " · ";
+            const sub = document.createElement("span"); sub.className = "rp-subtitle"; sub.textContent = orig;
+            h2.appendChild(sub);
+          }
+        } else if (orig && h2.textContent !== orig) h2.textContent = orig;
       }
       if (on && strip && bar.previousElementSibling !== strip) strip.after(bar);
       if (!on && host.previousElementSibling !== bar) host.before(bar);
