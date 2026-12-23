@@ -121,7 +121,42 @@
 
   const ICON = { utente: "👤", ia: "✦", ragionamento: "💭", strumento: "🛠", risultato: "↩", fonte: "📚",
                  sistema: "📌", nota: "ℹ" };
-  const TOOL_ICON = { list_files: "📁", read_file: "📄", write_file: "✏️", save_memory: "🧠" };
+  const TOOL_ICON = { list_files: "📁", read_file: "📄", write_file: "✏️", save_memory: "🧠",
+                      list_calendar_events: "📅" };
+
+  /* ---------- calendar connector ----------
+   * The tool's real answer drawn as a week: one column per day, every event a
+   * chip that drops into its day, hours booked under each column. Nothing is
+   * added to the result; the plain text stays one click away. */
+  const DAYS = IT ? { Mon: "lun", Tue: "mar", Wed: "mer", Thu: "gio", Fri: "ven", Sat: "sab", Sun: "dom" }
+                  : { Mon: "Mon", Tue: "Tue", Wed: "Wed", Thu: "Thu", Fri: "Fri", Sat: "Sat", Sun: "Sun" };
+  function calendarHtml(text) {
+    const rows = String(text).split("\n");
+    const range = /events from (\d{4}-\d\d-\d\d) to (\d{4}-\d\d-\d\d)/.exec(text);
+    if (!range) return "";
+    const ev = rows.map((l) => /^- (\d{4}-\d\d-\d\d) \((\w+)\) (all day|(\d\d:\d\d)-(\d\d:\d\d)): (.*)$/.exec(l)).filter(Boolean);
+    const days = [];
+    for (let d = new Date(range[1] + "T12:00:00"); d <= new Date(range[2] + "T12:00:00"); d.setDate(d.getDate() + 1)) {
+      const wd = d.getDay(); if (wd === 0 || wd === 6) continue;
+      days.push(d.toISOString().slice(0, 10));
+    }
+    if (!days.length || days.length > 10) return "";
+    const hrs = (a, b) => { const [h1, m1] = a.split(":").map(Number), [h2, m2] = b.split(":").map(Number); return Math.max(0, (h2 * 60 + m2 - h1 * 60 - m1) / 60); };
+    let k = 0;
+    const cols = days.map((iso) => {
+      const mine = ev.filter((e) => e[1] === iso);
+      const wd = mine[0] ? mine[0][2] : ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"][new Date(iso + "T12:00:00").getDay()];
+      const busy = Math.min(9, mine.reduce((t, e) => t + (e[3] === "all day" ? 9 : hrs(e[4], e[5])), 0));
+      const chips = mine.map((e) => `<span class="rp-cal-ev${e[3] === "all day" ? " all" : ""}" style="animation-delay:${(0.55 + 0.18 * k++).toFixed(2)}s"><b>${e[3] === "all day" ? (IT ? "tutto il giorno" : "all day") : esc(e[4] + "–" + e[5])}</b>${esc(e[6])}</span>`).join("");
+      const h = busy.toLocaleString(IT ? "it-IT" : "en-GB", { maximumFractionDigits: 1 });
+      return `<div class="rp-cal-day"><div class="rp-cal-dh">${DAYS[wd] || wd} <span>${+iso.slice(8)}</span></div>${chips}
+        <div class="rp-cal-load"><i style="--w:${Math.round(busy / 9 * 100)}%"></i></div><div class="rp-cal-h">${h} ${IT ? "h occupate" : "h booked"}</div></div>`;
+    }).join("");
+    return `<div class="rp-cal">${cols}</div>`;
+  }
+  function connectorHtml() {
+    return `<div class="rp-conn" aria-hidden="true"><span class="rp-conn-a">✦</span><span class="rp-conn-line"><i></i><i></i><i></i></span><span class="rp-conn-b">📅</span></div>`;
+  }
   function msgNode(m) {
     const d = document.createElement("div");
     if (m.chi === "nota") {
@@ -136,7 +171,10 @@
     const icon = (m.chi === "strumento" || m.chi === "risultato") && TOOL_ICON[m.etichetta]
       ? TOOL_ICON[m.etichetta] : (ICON[m.chi] || "");
     const label = (S.who[m.chi] || m.chi) + (m.etichetta ? " · " + m.etichetta : "");
-    d.innerHTML = `<span class="rp-who"><span class="rp-ico">${icon}</span>${esc(label)}</span><div class="rp-text">${md(m.testo)}</div>` +
+    const cal = m.etichetta === "list_calendar_events"
+      ? (m.chi === "risultato" ? calendarHtml(m.testo) : m.chi === "strumento" ? connectorHtml() : "") : "";
+    if (cal) d.classList.add("rp-calmsg");
+    d.innerHTML = `<span class="rp-who"><span class="rp-ico">${icon}</span>${esc(label)}</span>${cal}<div class="rp-text">${md(m.testo)}</div>` +
       (m.troncato ? `<span class="rp-cut">⚠ ${S.cut}</span>` : "");
     d._m = m;
     return d;
