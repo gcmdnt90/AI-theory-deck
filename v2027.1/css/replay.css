@@ -172,3 +172,37 @@
 .demo-slide.has-sim .rp-inline .rp-box { height: 540px; }
 .demo-slide.has-sim .demo-head h2 .rp-subtitle { font-weight: 500; color: #4a5160; }
 .rp-label { display: inline-block; margin-right: .45em; padding: 1px 9px; border-radius: 999px; background: #14171f; color: #fff; font-size: 12px; font-weight: 800; vertical-align: 1px; }
+
+/* Calendar connector: the call as a moving link, the answer as a week. */
+.rp-strumento.rp-calmsg { display: flex; align-items: center; gap: .6em; flex-wrap: wrap; }
+.rp-conn { display: inline-flex; align-items: center; gap: 6px; }
+.rp-conn-a, .rp-conn-b { display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%;
+  background: #fff; border: 1.5px solid var(--u-linea); font-size: 15px; }
+.rp-conn-a { color: var(--u-acc); }
+.rp-conn-b { animation: rp-cal-pulse 1.6s ease-in-out 3; }
+.rp-conn-line { position: relative; width: 74px; height: 2px; background: var(--u-linea); overflow: hidden; }
+.rp-conn-line i { position: absolute; top: -2px; left: -8px; width: 6px; height: 6px; border-radius: 50%; background: var(--u-acc);
+  animation: rp-cal-run 1.2s linear infinite; }
+.rp-conn-line i:nth-child(2) { animation-delay: .4s; }
+.rp-conn-line i:nth-child(3) { animation-delay: .8s; }
+@keyframes rp-cal-run { from { left: -8px; } to { left: 78px; } }
+@keyframes rp-cal-pulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(27, 86, 198, .0); } 50% { box-shadow: 0 0 0 6px rgba(27, 86, 198, .16); } }
+
+.rp-risultato.rp-calmsg { max-width: 100%; width: 100%; font-family: inherit; background: #fff; padding: 8px 10px 10px; box-sizing: border-box; }
+.rp-risultato.rp-calmsg > .rp-text { display: none; }
+.rp-cal { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.rp-cal-day { display: flex; flex-direction: column; gap: 4px; min-height: 120px; background: var(--u-tenue); border-radius: 8px; padding: 6px; }
+.rp-cal-dh { font-weight: 800; font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--u-grigio); }
+.rp-cal-dh span { color: var(--u-ink, #14171f); font-size: 15px; letter-spacing: 0; }
+.rp-cal-ev { display: block; font-size: 11px; line-height: 1.25; background: #fff; border-left: 3px solid var(--u-acc); border-radius: 4px;
+  padding: 3px 5px; box-shadow: 0 1px 3px rgba(20, 23, 31, .08); opacity: 0; animation: rp-cal-drop .45s cubic-bezier(.22, 1, .36, 1) forwards; }
+.rp-cal-ev.all { border-left-color: #cf3d1a; background: #fff4f1; }
+.rp-cal-ev b { display: block; font-size: 10px; color: var(--u-grigio); font-weight: 700; }
+@keyframes rp-cal-drop { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: none; } }
+.rp-cal-load { margin-top: auto; height: 5px; border-radius: 3px; background: rgba(20, 23, 31, .08); overflow: hidden; }
+.rp-cal-load i { display: block; height: 100%; width: 0; background: var(--u-acc); animation: rp-cal-fill .9s ease-out 1.4s forwards; }
+@keyframes rp-cal-fill { to { width: var(--w); } }
+.rp-cal-h { font-size: 10.5px; color: var(--u-grigio); font-variant-numeric: tabular-nums; }
+/* A demo with seven or more steps needs two rows of step buttons: the
+   windows give up the height of one row so the sector line stays on screen. */
+.demo-slide.has-sim:has(.prompt-strip button:nth-of-type(7)) .rp-inline .rp-box { height: 500px; }
