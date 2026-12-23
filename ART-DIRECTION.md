@@ -69,3 +69,12 @@ built-in image generator, then copied into this project folder.
 Use inline SVG or HTML/CSS for labelled technical diagrams. Image generators are
 fine for mood and concepts, but labels, arrows, counts, and equations stay
 editable in the source modules.
+
+## v2027.1: "Editoriale" (2026-12-23)
+
+`css/looks/a-editoriale.css`, loaded after `theme.css` and `replay.css`, re-skins the
+deck in the Uni3 editorial style: warm paper `#fbfaf7`, ink `#14171f`, Archivo
+(local, OFL), yellow highlighter on `strong`. One accent per module, set from the
+section's `data-nid`: M1 blue `#1b56c6`, M2 orange `#cf3d1a`, M3 green `#187a4b`,
+M4 violet `#693b9e`, M5 teal `#0e7c86`, closing ink. Module covers carry a solid
+accent block with white type; the raster illustrations stay as they are.
